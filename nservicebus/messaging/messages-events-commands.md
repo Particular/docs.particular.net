@@ -6,6 +6,7 @@ reviewed: 2026-09-30
 related:
  - nservicebus/messaging/conventions
  - nservicebus/messaging/unobtrusive-mode
+ - nservicebus/messaging/trimming-safe-messaging-overloads
  - samples/message-assembly-sharing
 redirects:
  - nservicebus/introducing-ievent-and-icommand
