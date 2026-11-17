@@ -202,6 +202,9 @@ Sdk.CreateMeterProviderBuilder()
 #if-version [10,11)
 `nservicebus.messaging.failures` does not count attempts canceled because the endpoint is stopping. With the version 11 behavior, `nservicebus.messaging.processing_attempts` records them with `error.type` set to the type of the cancellation exception, for example `System.OperationCanceledException` or `System.Threading.Tasks.TaskCanceledException`.
 #end-if
+#if-version [11,)
+`nservicebus.messaging.processing_attempts` records attempts canceled because the endpoint is stopping with `error.type` set to the type of the cancellation exception, for example `System.OperationCanceledException` or `System.Threading.Tasks.TaskCanceledException`.
+#end-if
 
 Every deployment or restart therefore records some canceled attempts. Exclude these values from error-rate queries and alerts that should report processing failures only. For example, in PromQL with the default name translation:
 
