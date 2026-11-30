@@ -1,3 +1,5 @@
+using NServiceBus;
+
 public class StartOrder :
     IMessage
 {
