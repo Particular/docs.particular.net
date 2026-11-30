@@ -24,7 +24,7 @@
     {
       "name": "Run All",
       "configurations": [
-        "AuditFilter"
+        "CustomAuditTransport"
       ]
     }
   ]

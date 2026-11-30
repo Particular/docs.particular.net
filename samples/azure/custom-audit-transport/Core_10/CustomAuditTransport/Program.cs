@@ -1,5 +1,3 @@
-using System;
-using System.Threading.Tasks;
 using AuditViaASQ;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -28,6 +26,7 @@ endpointConfiguration.EnableFeature<AuditViaASQFeature>();
 Console.WriteLine("Starting...");
 
 var builder = Host.CreateApplicationBuilder(args);
+builder.Services.AddNServiceBusEndpoint(endpointConfiguration);
 
 var host = builder.Build();
 
@@ -35,7 +34,7 @@ await host.StartAsync();
 
 var messageSession = host.Services.GetRequiredService<IMessageSession>();
 
-Console.WriteLine("Press [s] to send a message, [e] to stimulate failure. Press any other key to exit.");
+Console.WriteLine("Press [s] to send a message, [e] to simulate a failure. Press any other key to exit.");
 
 try
 {

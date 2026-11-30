@@ -5,11 +5,11 @@ namespace AuditViaASQ;
 public class AuditViaASQFeature : Feature
 {
     #region featureSetup
-    AuditViaASQFeature()
+
+    public AuditViaASQFeature()
     {
-        EnableByDefault();
         DependsOn<Audit>();
-    }        
+    }
 
     protected override void Setup(FeatureConfigurationContext context)
     {
