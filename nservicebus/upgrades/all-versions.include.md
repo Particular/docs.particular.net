@@ -195,7 +195,8 @@
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
 |:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
-| [6.5.x](https://www.nuget.org/packages/NServiceBus.Transport.AzureServiceBus/6.5.2)| **Current** | 2026-08-07     | Active            | Active |
+| [6.6.x](https://www.nuget.org/packages/NServiceBus.Transport.AzureServiceBus/6.6.2)| **Current** | 2026-11-27     | Active            | Active |
+| [6.5.x](https://www.nuget.org/packages/NServiceBus.Transport.AzureServiceBus/6.5.2)| Mainstream Support | 2026-08-07     | 2027-02-27        | Ineligible |
 | [~~6.4.x~~](https://www.nuget.org/packages/NServiceBus.Transport.AzureServiceBus/6.4.3)| ~~Unsupported~~ | ~~2026-06-19~~ | ~~2026-11-07~~    | ~~Ineligible~~ |
 | [~~6.3.x~~](https://www.nuget.org/packages/NServiceBus.Transport.AzureServiceBus/6.3.2)| ~~Unsupported~~ | ~~2026-05-04~~ | ~~2026-09-19~~    | ~~Ineligible~~ |
 | [~~6.2.x~~](https://www.nuget.org/packages/NServiceBus.Transport.AzureServiceBus/6.2.3)| ~~Unsupported~~ | ~~2026-03-18~~ | ~~2026-08-04~~    | ~~Ineligible~~ |

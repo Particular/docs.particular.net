@@ -906,6 +906,10 @@
         {
           "Minor": "6.5",
           "SupportLevel": "Mainstream"
+        },
+        {
+          "Minor": "6.6",
+          "SupportLevel": "Mainstream"
         }
       ]
     },
@@ -1087,6 +1091,10 @@
       "Versions": [
         {
           "Minor": "6.22",
+          "SupportLevel": "Mainstream"
+        },
+        {
+          "Minor": "7.0",
           "SupportLevel": "Mainstream"
         }
       ]
