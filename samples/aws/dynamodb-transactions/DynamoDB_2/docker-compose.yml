@@ -4,4 +4,4 @@ services:
     image: "amazon/dynamodb-local:latest"
     container_name: dynamodb-local
     ports:
-      - "127.0.0.1:8000:8000"
+      - "8000:8000"
