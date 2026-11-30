@@ -1,88 +1,80 @@
 ---
 title: Security
-summary: Security features for messages, transports, and persisters
-reviewed: 2025-05-30
+summary: Message encryption and security guidance for NServiceBus transports, persistence, and ServiceControl
+reviewed: 2026-11-30
 isLearningPath: true
 redirects:
  - nservicebus/security/encryption
 ---
 
-As NServiceBus is layered over the top of existing data stores and queuing technologies, the majority of security related tasks involve leveraging the underlying features of those technologies. There are also some shared security concepts that span all technologies.
-
+Use the security controls in your transport and persistence technologies to protect queues and data stores. Use message encryption to protect sensitive data within a message.
 
 ## Shared Security Concepts
 
- * [Message Property Encryption](/nservicebus/security/property-encryption.md) ([Sample](/samples/encryption/basic-encryption/))
- * [Message Body Encryption](/nservicebus/security/body-encryption.md) ([Sample](/samples/encryption/message-body-encryption/))
- * [Generating secure random strong encryption keys](/nservicebus/security/generating-encryption-keys.md)
+- [Message property encryption](/nservicebus/security/property-encryption.md) ([property encryption sample](/samples/encryption/basic-encryption/))
+- [Message body encryption](/nservicebus/security/body-encryption.md) ([transport mutator sample](/samples/encryption/message-body-encryption/))
+- [Generating secure encryption keys](/nservicebus/security/generating-encryption-keys.md)
+
+The body encryption examples show where to add encryption in the message pipeline. The example mutators do not encrypt data.
 
 ## Transports
 
-
 ### [Azure Queue Storage Transport](/transports/azure-storage-queues/)
 
- * [Security Guide](https://learn.microsoft.com/en-us/azure/storage/storage-security-guide)
- * [Azure Storage Service Encryption for Data at Rest](https://learn.microsoft.com/en-us/azure/storage/storage-service-encryption)
+- [Security recommendations for Azure Queue Storage](https://learn.microsoft.com/en-us/azure/storage/queues/security-recommendations)
+- [Azure Storage encryption for data at rest](https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption)
 
+### [Azure Service Bus Transport](/transports/azure-service-bus/)
+
+- [Azure Service Bus authentication and authorization](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-authentication-and-authorization)
+- [Queue-scoped permissions for NServiceBus endpoints](/transports/azure-service-bus/queue-scoped-permissions.md)
 
 ### [SQL Server Transport](/transports/sql/)
 
- * [Overview of SQL Server Security](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql/overview-of-sql-server-security)
- * [SQL Server Encryption](https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/sql-server-encryption)
-
+- [Securing SQL Server](https://learn.microsoft.com/en-us/sql/relational-databases/security/securing-sql-server?view=sql-server-ver17)
+- [SQL Server encryption](https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/sql-server-encryption?view=sql-server-ver17)
 
 ### [MSMQ Transport](/transports/msmq/)
 
- * [Message Queuing Security Overview](https://technet.microsoft.com/en-us/library/cc771268.aspx)
- * [Subscription authorisation](/transports/msmq/subscription-authorisation.md)
- * [Permissions](/transports/msmq/#permissions)
-
+- [Subscription authorization](/transports/msmq/subscription-authorisation.md)
+- [MSMQ permissions](/transports/msmq/#permissions)
 
 ### [RabbitMQ Transport](/transports/rabbitmq/)
 
- * [Transport Layer Security support](/transports/rabbitmq/connection-settings.md#transport-layer-security-support)
- * [RabbitMQ TLS](https://www.rabbitmq.com/ssl.html)
-
+- [Transport Layer Security (TLS) support](/transports/rabbitmq/connection-settings.md#transport-layer-security-support)
 
 ### [Amazon SQS Transport](/transports/sqs/)
 
- * [Authentication and Access Control for Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-authentication-and-access-control.html)
- * [Server-Side Encryption](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html)
-
+- [Identity and access management for Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/security-iam.html)
+- [Encryption at rest in Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html)
 
 ## Persistences
 
-
 ### [SQL Persistence](/persistence/sql/)
 
- * [Overview of SQL Server Security](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql/overview-of-sql-server-security)
- * [SQL Server Encryption](https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/sql-server-encryption)
-
+- [Securing SQL Server](https://learn.microsoft.com/en-us/sql/relational-databases/security/securing-sql-server?view=sql-server-ver17)
+- [SQL Server encryption](https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/sql-server-encryption?view=sql-server-ver17)
 
 ### [Azure Table Persistence](/persistence/azure-table/)
 
- * [Security Guide](https://learn.microsoft.com/en-us/azure/storage/storage-security-guide)
- * [Azure Storage Service Encryption for Data at Rest](https://learn.microsoft.com/en-us/azure/storage/storage-service-encryption)
-
+- [Authorize access to Azure tables with Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/storage/tables/authorize-access-azure-active-directory)
+- [Azure Storage encryption for data at rest](https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption)
 
 ### [RavenDB Persistence](/persistence/ravendb/)
 
- * [RavenDB 'Security'](https://ravendb.net/docs/search/latest/csharp?searchTerm=security)
- * [RavenDB 'Encryption'](https://ravendb.net/docs/search/latest/csharp?searchTerm=encryption)
-
+- [RavenDB security overview](https://docs.ravendb.net/7.2/server/security/overview)
+- [RavenDB encryption at rest](https://docs.ravendb.net/7.2/server/security/encryption/encryption-at-rest)
 
 ### [NHibernate Persistence](/persistence/nhibernate/)
 
- * [Overview of SQL Server Security](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql/overview-of-sql-server-security)
- * [SQL Server Encryption](https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/sql-server-encryption)
-
+- [Securing SQL Server](https://learn.microsoft.com/en-us/sql/relational-databases/security/securing-sql-server?view=sql-server-ver17)
+- [SQL Server encryption](https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/sql-server-encryption?view=sql-server-ver17)
 
 ## [Service Control](/servicecontrol/)
 
- * [Securing Access](/servicecontrol/securing-servicecontrol.md)
- * [Configuring a Non-Privileged Account](/servicecontrol/configure-non-privileged-service-account.md)
-
+- [Securing access to ServiceControl](/servicecontrol/securing-servicecontrol.md)
+- [Configuring a non-privileged service account](/servicecontrol/configure-non-privileged-service-account.md)
 
 ## Security Advisories
 
-All releases that are security related are listed under [Security Advisories](/security-advisories).
+See [published security advisories](/security-advisories/published-advisories/) for affected versions and fixes.
