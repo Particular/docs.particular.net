@@ -2,12 +2,12 @@
 
 #region thesaga
 
-public class OrderSaga(ILogger<OrderSagaData> logger) :
+public class OrderSaga(ILogger<OrderSaga> logger) :
     Saga<OrderSagaData>,
     IAmStartedByMessages<StartOrder>,
     IHandleTimeouts<CompleteOrder>
 {
-   protected override void ConfigureHowToFindSaga(SagaPropertyMapper<OrderSagaData> mapper)
+    protected override void ConfigureHowToFindSaga(SagaPropertyMapper<OrderSagaData> mapper)
     {
         mapper.MapSaga(saga => saga.OrderId).ToMessage<StartOrder>(msg => msg.OrderId);
     }
@@ -24,7 +24,7 @@ public class OrderSaga(ILogger<OrderSagaData> logger) :
             OrderId = message.OrderId
         };
 
-       logger.LogInformation("Order will complete in 5 seconds");
+        logger.LogInformation("Order will complete in 5 seconds");
         var timeoutData = new CompleteOrder
         {
             OrderDescription = orderDescription,
