@@ -1,2 +1,0 @@
-> [!NOTE]
-> In NServiceBus Versions 6 and above First Level Retries (FLR) and Second Level Retries (SLR) have been renamed to [Immediate Retries](/nservicebus/recoverability/#immediate-retries) and [Delayed Retries](/nservicebus/recoverability/#delayed-retries) respectively. See [Upgrading to Recoverability](/nservicebus/upgrades/5to6/recoverability.md).
