@@ -51,7 +51,7 @@ partial: provider
 
 ## Transactions
 
-MongoDB persistence enables and requires transactions by default. Transactions let the persistence use pessimistic locking and commit updates to multiple saga instances atomically during message processing.
+MongoDB persistence enables and requires [transactions](https://www.mongodb.com/docs/manual/core/transactions/) by default. Transactions let the persistence use pessimistic locking and commit updates to multiple saga instances atomically during message processing.
 
 > [!WARNING]
 > MongoDB transactions require a replica set or sharded cluster. See the [MongoDB transaction requirements](https://www.mongodb.com/docs/manual/core/transactions-production-consideration/#feature-compatibility) for the minimum feature compatibility version for each configuration.
