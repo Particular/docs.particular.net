@@ -8,7 +8,10 @@ related:
 reviewed: 2026-11-30
 ---
 
-The `NServiceBus.Storage.MongoDB` package was designed to be fully compatible with the community [`NServiceBus.Persistence.MongoDB`](https://github.com/ParticularLabs/NServiceBus.Persistence.MongoDb) package with some minor configuration.
+You can migrate from the community `NServiceBus.Persistence.MongoDB` package to `NServiceBus.Storage.MongoDB` with the configuration changes below.
+
+> [!NOTE]
+> The community package was originally maintained by [Ryan Hoffman](https://github.com/tekmaven).
 
 include: migration-warning
 
