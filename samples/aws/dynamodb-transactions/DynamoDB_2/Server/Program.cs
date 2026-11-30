@@ -15,7 +15,7 @@ var amazonDynamoDbClient = new AmazonDynamoDBClient(
     new BasicAWSCredentials("localdb", "localdb"),
     new AmazonDynamoDBConfig
     {
-        ServiceURL = "http://localhost:8080"
+        ServiceURL = "http://localhost:8000"
     });
 
 var endpointConfiguration = new EndpointConfiguration("Samples.DynamoDB.Transactions.Server");

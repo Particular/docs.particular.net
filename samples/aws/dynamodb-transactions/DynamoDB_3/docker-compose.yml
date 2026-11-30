@@ -1,4 +1,3 @@
-﻿version: '3.8'
 services:
   dynamodb-local:
     command: "-jar DynamoDBLocal.jar -sharedDb -inMemory true"
