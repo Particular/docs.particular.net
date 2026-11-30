@@ -1,5 +1,5 @@
-Indexes are only created when the installers are enabled.
+MongoDB persistence creates indexes only when the [NServiceBus installers](/nservicebus/operations/installers.md) are enabled.
 
-In non-development environments, where the indexes are managed by other means (e.g. Ops Manager), it may be necessary to explicitly disable the persistence installers if [standard installers](/nservicebus/operations/installers.md) need to be used for other purposes.
+If you manage indexes separately, make sure the required indexes are in place before running the endpoint. To disable the MongoDB persistence installers while leaving other installers enabled:
 
 snippet: MongoDBDisableInstaller

@@ -1,7 +1,7 @@
 ### Disable fallback reads
 
-By default, outbox records are retrieved using the new structured ID format. If no record is found, the persistence falls back to reading entries stored with the previous non-structured ID. This fallback ensures backward compatibility during the transition period.
+By default, the persistence looks up outbox records using a structured ID that includes the endpoint name and the message ID. If that lookup finds no record, the persistence also checks for records stored using only the message ID.
 
-Fallback reads can be disabled once all legacy records have either expired or been dispatched, ensuring that only the structured format is queried. For details and recommendations, see the [upgrade guide](/persistence/upgrades/mongodb-5to6.md).
+Disable fallback reads for new endpoints. For existing endpoints, keep fallback reads enabled until no records in the old format remain. Dispatching a record does not remove it; it remains until it expires. See the [upgrade guide](/persistence/upgrades/mongodb-5to6.md#outbox-record-storage-layout-changes) for how to check for old records.
 
 snippet: MongoDBDisableReadFallback
