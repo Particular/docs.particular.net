@@ -168,7 +168,18 @@ Upgrade guides under `nservicebus/upgrades/` and `transports/upgrades/` are exem
 
 # Terminology
 
-One term per concept. Avoid synonyms that confuse. Use standard industry terms. Keep casing consistent. Fix every occurrence, not some.
+One term per concept. Avoid synonyms that confuse. Use standard industry terms. Fix every occurrence in the page under review, its partials, and its includes. Report other pages that use a different form as a follow-up; do not edit them in a single-page review.
+
+## Casing
+
+- Use the canonical casing below for product and feature names in running text. It does not apply to code identifiers, URLs, file names, or anchors.
+- A label followed by a number is lowercase in running text, the same way the README "Version language" section treats "version 6": step 2, phase 1, option 3. Every label in one reference uses the same casing: "phase 1, step 2", not "Phase 1, step 2". Headings and diagram labels use sentence case, so `### Phase 1` keeps its capital.
+- Do not change the casing of a term that is not in the canonical list. When the page mixes forms of such a term, report it under Suggestions with the count of each form on the page and across the repository, and ask which form is canonical. Usage counts do not decide casing: Outbox is capitalized even though lowercase is more common in the repository.
+
+Canonical casing:
+
+- **NServiceBus, ServiceControl, ServicePulse, ServiceInsight:** product names
+- **Outbox:** the NServiceBus feature, capitalized in running text, including compounds such as "Outbox storage" and "Outbox-enabled endpoint"
 
 ---
 
@@ -196,7 +207,18 @@ When reviewing a code sample, explicitly reference this checklist and note verif
 
 # Link Validation
 
-Internal links resolve. External links work. API links reference correct versions. No broken URLs. Link text describes destination.
+Internal links resolve. API links reference correct versions. Link text describes destination.
+
+Check every external link you change or remove by requesting it. Do not judge a link by its domain or age:
+
+```bash
+curl -sIL -o /dev/null -w '%{http_code} %{url_effective}\n' "URL"
+```
+
+- A link that returns 200 works, even when it redirects or points to archived content, such as a `technet.microsoft.com` link that redirects to `learn.microsoft.com/.../previous-versions/...`. Keep it. If it redirects, change the URL to the final one and drop redirect query strings such as `?redirectedfrom=MSDN`.
+- Replace an outdated target only with a current page that covers the same task. You can add a command or step next to a link, but keep the link.
+- Remove a link only when it is broken and no current page covers the task. Report the removal under Technical Updates with the status code.
+- Some sites reject `HEAD` requests or automated clients with 403 or 405. Retry with a `GET` request (drop `-I`) before treating the link as broken. Report links you could not verify instead of removing them.
 
 ---
 
@@ -208,9 +230,11 @@ Docs engine generates anchors from heading stack. New H2 resets the stack; sub-h
 
 # Review Output
 
-Format: Summary, Critical Issues, Improvements, Technical Updates, Suggestions.
+Format: Summary, Critical Issues, Improvements, Technical Updates, Suggestions, Edit Rationale.
 
 **Distinguish:** broken code/missing imports/deprecated API/wrong config = critical. British spelling/passive voice/missing blank line/awkward phrasing = improvement/suggestion. Do not elevate style to critical.
+
+**Edit Rationale:** when the review edits files, list each edit that removes a link or content, or changes a term's form or casing, with its reason and evidence, such as the link's status code or the rule in this file that requires it. PR reviewers ask about unexplained edits, so write this list so it can be copied into the PR description.
 
 Example:
 ```markdown
