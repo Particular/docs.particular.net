@@ -21,7 +21,7 @@ include: sql-prereq
 
 This sample uses the `NsbSamplesSqlOutbox` database.
 
-The [Outbox](/nservicebus/outbox) feature ensures *exactly-once* delivery guarantees without requiring the [Distributed Transaction Coordinator (DTC)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms684146(v=vs.85)). To prevent warnings in the console, disable the DTC service. If not disabled, a `DtcRunningWarning` will appear when starting the sample.
+The [Outbox](/nservicebus/outbox) feature provides deduplicated message processing and atomic persistence of enlisted business data and outgoing messages without requiring the [Distributed Transaction Coordinator (DTC)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms684146(v=vs.85)). Outgoing messages may be delivered more than once; Outbox-enabled receiving endpoints deduplicate them. To prevent warnings in the console, disable the DTC service. If not disabled, a `DtcRunningWarning` will appear when starting the sample.
 
 ## Running the project
 
