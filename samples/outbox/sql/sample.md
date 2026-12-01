@@ -82,6 +82,6 @@ snippet: Reply
 
 snippet: Timeout
 
-Once the Outbox transaction commits, both business data and outgoing messages are durably persisted. The Outbox messages are then dispatched. The timeout message is stored in the NServiceBus timeout table and sent back to the saga after a 5-second delay.
+Once the Outbox transaction commits, both business data and outgoing messages are durably persisted. The Outbox messages are then dispatched. The timeout message is stored in the SQL Server transport's [native delayed-delivery table](/transports/sql/native-delayed-delivery.md) and becomes eligible for delivery back to the saga after five seconds. Actual delivery may occur later.
 
 For use with other ORMs, see [Accessing the ambient database details](/samples/sqltransport-sqlpersistence/#receiver-project-accessing-the-ambient-database-details).
