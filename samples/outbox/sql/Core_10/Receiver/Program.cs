@@ -6,7 +6,6 @@ using NServiceBus;
 using NServiceBus.Transport.SqlServer;
 
 var host = Host.CreateDefaultBuilder(args)
-    .ConfigureServices((hostContext, services) => { Console.Title = "Server"; })
     .ConfigureServices((_, services) => {
         Console.Title = "Receiver";
 
