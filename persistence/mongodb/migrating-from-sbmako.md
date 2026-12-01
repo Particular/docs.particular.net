@@ -4,16 +4,12 @@ component: mongodb
 versions: '[1,)'
 related:
  - persistence/mongodb/migrating-from-tekmaven
-reviewed: 2025-06-05
+reviewed: 2026-12-01
 ---
 
 This package was designed to be fully compatible with the community [`NServiceBus.MongoDB`](https://github.com/sbmako/NServiceBus.MongoDB) package with some minor configuration.
 
 include: migration-warning
-
-## NServiceBus upgrade
-
-`NServiceBus.Storage.MongoDB` is available for NServiceBus Version 7 and later. It is recommended to upgrade endpoints to NServiceBus Version 7 before migrating to the `NServiceBus.Storage.MongoDB` package.
 
 ## Saga data class changes
 
