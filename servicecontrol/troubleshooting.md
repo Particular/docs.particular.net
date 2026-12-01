@@ -2,7 +2,7 @@
 title: ServiceControl Troubleshooting
 summary: Troubleshooting ServiceControl installation and common issues
 component: ServiceControl
-reviewed: 2025-06-11
+reviewed: 2026-12-01
 ---
 
 > [!NOTE]
@@ -17,15 +17,15 @@ Review the instance configuration for each instance:
 
 ## Service stops unexpectedly
 
-ServiceControl instances are configured to stop when essentialy dependencies (such as the message transport) are unavailable for too long, so that administrators are notified of the problem.
+ServiceControl instances are configured to stop when essential dependencies (such as the message transport) are unavailable for too long, so that administrators are notified of the problem.
 
-ServiceControl Windows Services are configured for automatic restart via Windows Service recoverability policy. The services are restarted after 1 minute of the unplanned shutdown.
+ServiceControl Windows Services are configured for automatic restart via Windows Service recoverability policy. The services are restarted after 1 minute after the unplanned shutdown.
 
 ## Service fails to start
 
-There are various reasons that can cause the ServiceControl Windows Service fail to start. Details can be found in the [ServiceControl logs](logging.md).
+There are various reasons that can cause the ServiceControl Windows Service to fail to start. Details can be found in the [ServiceControl logs](logging.md).
 
-In Windows applications, critical exception thrown at service start up will be reported via an error message in the `Application` Windows Event Log.
+In Windows applications, a critical exception thrown at service startup is reported via an error message in the `Application` Windows Event Log.
 
 ## ServiceControl instance upgrade failure
 
@@ -51,7 +51,7 @@ Contact [Particular support](https://particular.net/support) if the issue persis
 
 When adding a ServiceControl instance the configured port number is checked to ensure it is available. This is not infallible though as another application or service that uses the same port may not be running at the time the service is added.
 
-In the event that the service fails to start to check if the configured port (typically port 33333) is available. To do this open up an elevated command prompt and issue the following command:
+If the service fails to start, check if the configured port (typically port 33333) is available. To do this, open an elevated command prompt and issue the following command:
 
 ```shell
 netstat -a -b
@@ -70,10 +70,10 @@ Some transports have access controls built into them. Ensure the instance has su
 
 ## Service won't start after changing service accounts (Windows)
 
- 1. The service account has access read rights to the directory the service is installed
- 1. The service account has access read/write rights to the database and logs directories specified in the configuration.
+ 1. The service account has read access to the directory the service is installed
+ 1. The service account has access read/write access to the database and logs directories specified in the configuration.
  1. The service account has the logon as a service privilege.
- 1. Confirm that the service account has sufficient writes to manage the configured queues. See [Configuring a Non-Privileged Service Account](configure-non-privileged-service-account.md) for a breakdown of the queues to check.
+ 1. Confirm that the service account has sufficient rights to manage the configured queues. See [Configuring a Non-Privileged Service Account](configure-non-privileged-service-account.md) for a breakdown of the queues to check.
 
 ## Service fails to start: SqlException certificate chain not trusted
 
@@ -112,7 +112,7 @@ The internal *FailedMessageRetries* collection must be purged in order to restor
 1. Ensure that currently there are no retry operations active
 1. [Access the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md)
 1. Select the "FailedMessageRetries" collection in the left tree
-2. Delete all documents in the collection
+1. Delete all documents in the collection
 
 ## SmartScreen blocks the installer (Windows)
 
@@ -132,7 +132,7 @@ Systems are affected by severe index lag when the following custom check message
 
 > At least one index significantly stale. Please run maintenance mode if this custom check persists to ensure index(es) can recover. See log file in `{LogPath}` for more details.
 
-A warning message is seen in the logs when the Indexing lag exceeds the default threshold value of 10,000
+A warning message is seen in the logs when the indexing lag exceeds the default threshold value of 10,000
 
 ```txt
 2023-07-03 09:41:08.4189|6|Warn|ServiceControl.CheckRavenDBIndexLag|Index [ExpiryKnownEndpointsIndex] IndexingLag 22,242 is above warning threshold (10,000). Launch in maintenance mode to let indexes catch up.
@@ -176,7 +176,7 @@ or
 System.InvalidOperationException: Cannot modify indexes while indexing is in progress (already waited full minute). Try again later
 ```
 
-This risk of these error occurring is mitigated by:
+The risk of these errors occurring is mitigated by:
 
 - [Excluding the database storage folder from virus scanning](servicecontrol-in-practice.md#anti-virus-checks)
 - [Ensuring enough storage space is available](capacity-and-planning.md#storage-size)
@@ -188,7 +188,7 @@ To resolve these errors, the affected indexes must be rebuilt:
 
 - [Access the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md)
 - In RavenDB Management Studio, navigate to the Indexes view
-- [Reset the relevant index(es)](https://ravendb.net/docs/article-page/5.4/csharp/indexes/index-administration)
+- [Reset the relevant index(es)](https://docs.ravendb.net/5.4/indexes/index-administration)
 
 
 ## High CPU utilization
@@ -217,16 +217,6 @@ Resolution:
 
 > [!WARNING]
 > Disabling *Full-Text Search* causes text search to be unavailable in ServicePulse.
-
-## Logs contain EsentOutOfLongValueIDsException
-
-If ServiceControl logs contain a `Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)` error similar to the following snippet, its [database must be compacted](storage/ravendb/compaction.md).
-
-```txt
-2022-03-25 18:46:50.6564|287|Warn|ServiceControl.Audit.Auditing.AuditIngestionComponent|OnCriticalError. 'Failed to execute recoverability policy for message with native ID: `4f6d43c9-5a78-4232-8daa-6065201edeac`'
-Raven.Abstractions.Connection.ErrorResponseException: Url: "/bulk_docs"
-Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)
-```
 
 ## API is slow
 
@@ -295,8 +285,8 @@ Ensure that the ServiceControl and ServiceControl Audit database directories, su
 
 ## Unable to connect to ServiceControl
 
-By default, ServiceControl uses "localhost" as the hostname (Eg: http://localhost:33333/api/) to connect as anyone who can access the ServiceControl URL has complete access to the message data stored within ServiceControl. Users who try to connect to ServiceControl either using the machine name or the IP address can get the following error in the browser if the hostname is not configured correctly.
-Eg: Connect to http://my-machine:33333/api/
+By default, ServiceControl uses "localhost" as the hostname (for example, `http://localhost:33333/api/`) to connect as anyone who can access the ServiceControl URL has complete access to the message data stored within ServiceControl. Users who try to connect to ServiceControl either using the machine name or the IP address can get the following error in the browser if the hostname is not configured correctly.
+For example, connect to `http://my-machine:33333/api/`:
 
 ```txt
 Bad Request - Invalid Hostname
@@ -364,7 +354,7 @@ To mitigate growth or not having enough storage:
 
    - [NServiceBus.AuditFilter](https://github.com/NServiceBusCommunity/NServiceBus.AuditFilter)
 
-6. Setup multiple audit instances with different retention periods if retention requirements can vary between endpoints:
+6. Set up multiple audit instances with different retention periods if retention requirements can vary between endpoints:
 
    - [ServiceControl remote instances  Sharding audit messages with split audit queues](/servicecontrol/servicecontrol-instances/remotes.md#overview-sharding-audit-messages-with-split-audit-queues)
 
@@ -377,7 +367,7 @@ To mitigate growth or not having enough storage:
 When the following conditions are met:
 
 - ServiceControl Audit instances are installed on Windows as a service
-- The audit database size is above 100Gb
+- The audit database size is above 100 GB
 - There is a constant load on the database due to:
   - Continuously ingesting messages from the audit queue
   - Deletion of expired audit messages
@@ -393,11 +383,9 @@ To mitigate this situation, migrate the full-text search indexes from Corax to t
 It might be sufficient to migrate only the `MessagesViewIndex` (even though full-text search is enabled), which has the highest load.
 
 > [!NOTE]
-> Starting with ServiceControl version 6.20, new databases use Lucene by default and instances report indexes that still use Corax via a custom check and a start-up warning. Existing databases are not migrated automatically; migrating them is recommended, see [indexes using the Corax search engine](#indexes-using-the-corax-search-engine).
+> New databases use Lucene by default and instances report indexes that still use Corax via a custom check and a start-up warning. Existing databases are not migrated automatically; migrating them is recommended, see [indexes using the Corax search engine](#indexes-using-the-corax-search-engine).
 
 ## Indexes using the Corax search engine
-
-_Available in version 6.20_
 
 Error and audit instances report indexes that still use the Corax search engine with the following custom check message, from the `Error Database Search Engine` or `Audit Database Search Engine` custom check:
 
@@ -411,8 +399,6 @@ Migrating the reported indexes to Lucene is recommended. Corax has shown perform
 The migration requires a full index rebuild and should be planned separately for each environment. See [RavenDB search engine](/servicecontrol/storage/ravendb/search-engine.md) for guidance on planning the migration and for the migration procedure.
 
 ## RavenDB dirty memory
-
-_Available in version 6.5_
 
 Each ServiceControl instance stores its data in a RavenDB database. RavenDB immediately writes data to the journal files and synchronizes writes to the data files in the background. The amount of data that needs to be flushed to disk is called "dirty memory."
 
@@ -432,7 +418,7 @@ Dirty memory issues can be mitigated using one or more of the following strategi
 
 ## Benchmarking storage performance on Linux containers
 
-Storage performance can be tested on containers by using [Flexible I/O tester (fio)](https://fio.readthedocs.io/en/latest/). Use a distro image like `[alpine:latest](https://www.alpinelinux.org/)` which is lightweight.
+Storage performance can be tested on containers by using [Flexible I/O tester (fio)](https://fio.readthedocs.io/en/latest/). Use a distro image like [`alpine:latest`](https://www.alpinelinux.org/) which is lightweight.
 
 Replace `/path/to/test` with the mounted volume.
 
