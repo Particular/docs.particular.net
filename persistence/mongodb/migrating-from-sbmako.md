@@ -1,7 +1,7 @@
 ---
 title: Migrating from NServiceBus.MongoDB
 component: mongodb
-versions: '[1,)'
+versions: '[3,)'
 related:
  - persistence/mongodb/migrating-from-tekmaven
 reviewed: 2026-12-01
