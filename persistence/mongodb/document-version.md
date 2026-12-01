@@ -2,7 +2,7 @@
 title: How document versioning works
 summary: How the NServiceBus.Storage.MongoDB package implements concurrency control
 component: mongodb
-versions: '[2,)'
+versions: '[3,)'
 related:
  - persistence/mongodb
 reviewed: 2026-11-12

@@ -2,7 +2,7 @@
 title: Migrating from NServiceBus.Persistence.MongoDB
 summary: Migrate endpoints from the community NServiceBus.Persistence.MongoDB package to NServiceBus.Storage.MongoDB, including saga data and subscriptions
 component: mongodb
-versions: '[1,)'
+versions: '[3,)'
 related:
  - persistence/mongodb/migrating-from-sbmako
 reviewed: 2026-11-30
