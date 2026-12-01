@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
     <PackageReference Include="Particular.Aspire.Hosting.ServicePlatform" Version="1.*" />
   </ItemGroup>
 

@@ -13,6 +13,8 @@ If you're missing certain capabilities to use Aspire with NServiceBus, [share th
 
 ## Running the sample
 
+Install the [Aspire CLI and .NET SDK](/platform/aspire/#prerequisites) before building or running the sample.
+
 1. Run the AspireDemo.AppHost project
 2. Open the Aspire dashboard
 3. Review the metrics, traces, and structured log entries of each of the resources
