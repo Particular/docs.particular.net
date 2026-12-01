@@ -3,7 +3,7 @@ title: SagaAudit Plugin
 summary: For visualizing and debugging sagas with ServicePulse
 component: SagaAudit
 versions: 'SagaAudit:*'
-reviewed: 2026-01-05
+reviewed: 2026-12-01
 redirects:
  - servicecontrol/plugins/saga-audit
 ---
@@ -52,7 +52,7 @@ AuditQ --> ServiceControl
 > [!NOTE]
 > In versions of ServiceControl before 4.13.0, saga state change data could only be processed via the `ServiceControl Queue` (the input queue of the main ServiceControl instance). Starting with version 4.13.0, the saga state change data should be processed by the ServiceControl audit instance via the `audit` queue.
 
-All this information is sent to and stored in ServiceControl. Note that the saga state audit data is transmitted to ServiceControl via a separate message and is serialized using the built-in JSON Serializer of NServiceBus.
+ServiceControl stores all this information. SagaAudit sends the saga state snapshot to ServiceControl in a separate message.
 
 
 ## Impact on ServiceControl performance
@@ -73,6 +73,10 @@ snippet: SagaAuditNew_Enable
 
 ## Custom serialization
 
-The SagaAudit plugin serializes the saga data objects to json. If needed a custom serialization method can be provided by the user:
+SagaAudit serializes saga state to JSON. For most endpoints, use the default serialization without passing custom options or a custom serialization method.
+
+To supply a custom dictionary of string values instead, pass a custom serialization method:
 
 snippet: SagaAuditNew_CustomSerialization
+
+partial: source-generated-serialization
