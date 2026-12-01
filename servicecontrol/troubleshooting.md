@@ -19,7 +19,7 @@ Review the instance configuration for each instance:
 
 ServiceControl instances are configured to stop when essential dependencies (such as the message transport) are unavailable for too long, so that administrators are notified of the problem.
 
-ServiceControl Windows Services are configured for automatic restart via Windows Service recoverability policy. The services are restarted after 1 minute after the unplanned shutdown.
+ServiceControl Windows Services are configured for automatic restart via Windows Service recoverability policy. The services are restarted 1 minute after the unplanned shutdown.
 
 ## Service fails to start
 
@@ -71,7 +71,7 @@ Some transports have access controls built into them. Ensure the instance has su
 ## Service won't start after changing service accounts (Windows)
 
  1. The service account has read access to the directory the service is installed
- 1. The service account has access read/write access to the database and logs directories specified in the configuration.
+ 1. The service account has read/write access to the database and logs directories specified in the configuration.
  1. The service account has the logon as a service privilege.
  1. Confirm that the service account has sufficient rights to manage the configured queues. See [Configuring a Non-Privileged Service Account](configure-non-privileged-service-account.md) for a breakdown of the queues to check.
 
@@ -247,31 +247,33 @@ The hostname can be configured via the [config file 'ServiceControl/HostName' ](
 
 This indicates a severe issue with the RavenDB database. To recover the database:
 
-1. Go to the [RavenDB download page](https://ravendb.net/download)
-2. Click the `Tools` button to download the `Voron.recover.exe` tool
-3. Once downloaded, extract the archive
-4. Open an admin console (elevated to have write permissions on protected paths)
-5. Navigate to the tool folder
-6. Run
-    ```
-    .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\audit" "C:\DBRecoverFolder"
-    ```
+1. Go to the [RavenDB download page](https://ravendb.net/download).
+2. Click the `Tools` button to download the `Voron.recover.exe` tool.
+3. Extract the archive.
+4. Open an admin console with write permissions on protected paths and navigate to the tool folder.
 
-The `[DBFOLDERPATH]` can be found by opening SCMU and clicking on the DB Path link for the audit instance.
+### Audit instance
 
-To recover an Error instance database instead, replace `audit` in the path above with `primary`, and repeat the recovery for the `throughput` database if it is affected. Use that database name in place of `audit` when importing the recovery files.
+In SCMU, click the Audit instance's **DB Path** link to find `[DBFOLDERPATH]`.
 
-Folder `C:\DBRecoverFolder` will now contain RavenDB recovery files. Rename the original database folder to act as a backup, then start the ServiceControl audit instance again. Once started, a new and empty database will be created. To [import the RavenDB recovery files into the new database](https://ravendb.net/docs/article-page/5.4/csharp/studio/database/tasks/import-data/import-data-file):
+1. Run:
+   ```
+   .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\audit" "C:\DBRecoverFolder"
+   ```
+2. Rename the original `audit` database folder to keep it as a backup, then restart the Audit instance Windows service. ServiceControl creates a new, empty database.
+3. Open RavenDB Studio at `http://localhost:44445`, select the `audit` database, and use **Tasks** > **Import data** to import the recovered files from `C:\DBRecoverFolder`. For details, see the RavenDB [Import data](https://ravendb.net/docs/article-page/5.4/csharp/studio/database/tasks/import-data/import-data-file) documentation.
 
-1. Open a browser
-2. Navigate to: http://localhost:44445
-3. Click on the **"Databases"** link in the bottom left of the screen
-4. Click on the database named **"audit"**
-5. Click on the **"Tasks"** icon near the top left of the screen
-6. Click on **"Import data"**
-7. Click **"browse"**
-8. Navigate to the RavenDB recovery files
-9. Select all of the recovery files to import them
+### Error instance
+
+In SCMU, click the Error instance's **DB Path** link to find `[DBFOLDERPATH]`.
+
+1. Run the command for each affected database, using a separate recovery folder for each. Omit the command for any unaffected database.
+   ```
+   .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\primary" "C:\DBRecoverFolder\primary"
+   .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\throughput" "C:\DBRecoverFolder\throughput"
+   ```
+2. Rename the original folders for the affected databases to keep them as backups, then restart the Error instance Windows service. ServiceControl creates new, empty databases.
+3. Open RavenDB Studio at `http://localhost:33334`. For each affected database (`primary` or `throughput`), select the database and use **Tasks** > **Import data** to import its recovered files from the matching folder. For details, see the RavenDB [Import data](https://ravendb.net/docs/article-page/5.4/csharp/studio/database/tasks/import-data/import-data-file) documentation.
 
 Contact [Particular support](https://particular.net/support) for assistance.
 
@@ -421,7 +423,7 @@ The reported `write: IOPS=` value provides a reasonably accurate estimate on sto
 ## Legacy: RavenDB 3.5
 
 > [!WARNING]
-> This section applies only to ServiceControl version 4 and earlier, which used RavenDB 3.5 and are no longer supported. It is kept to help recognize and troubleshoot these errors on legacy installations. All other sections of this page apply to supported versions.
+> This section applies only to instances using the RavenDB 3.5 storage engine, which is no longer supported. In ServiceControl 4, Error instances use RavenDB 3.5, as do Audit instances created before ServiceControl 4.26. Audit instances created with ServiceControl 4.26 or later use RavenDB 5. This section is kept to help recognize and troubleshoot errors on legacy installations. All other sections of this page apply to supported versions.
 
 ### Corrupted indexes
 
