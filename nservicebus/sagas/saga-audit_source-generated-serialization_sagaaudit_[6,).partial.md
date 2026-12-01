@@ -6,11 +6,15 @@ Similar to the [System.Text.Json serializer](/nservicebus/serialization/system-j
 
 snippet: SagaAuditNew_SagaStateJsonContext
 
-Set that context as the `TypeInfoResolver` when configuring SagaAudit:
+Set that context as the `TypeInfoResolver` of new `JsonSerializerOptions` when configuring SagaAudit:
 
 snippet: SagaAuditNew_ConfigureSerializerOptions
 
+Set only the `TypeInfoResolver` and do not pass the context's `Options` property. Settings declared on the context with `[JsonSourceGenerationOptions]`, such as naming policies or converters, would otherwise change the saga state that ServicePulse displays.
+
 SagaAudit does not fall back to reflection when a resolver is set. If SagaAudit cannot serialize a saga data type with the supplied options, the endpoint fails to start.
+
+Combining several source-generated contexts with `JsonTypeInfoResolver.Combine` is supported, as long as every saga data type is covered. Do not combine them with `DefaultJsonTypeInfoResolver`. It brings back reflection, and SagaAudit can then no longer detect a saga data type that is missing from the contexts at startup.
 
 These options affect only the saga state sent to ServiceControl, not how the saga persister stores saga data. Do not reuse the persister's options or context unless they produce JSON that ServicePulse can display.
 
