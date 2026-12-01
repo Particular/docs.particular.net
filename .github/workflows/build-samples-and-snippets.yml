@@ -17,11 +17,6 @@ jobs:
         uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
-      - name: Install Aspire CLI
-        shell: pwsh
-        run: |
-          dotnet tool install --global Aspire.Cli --version 17.0.0
-          "$HOME/.dotnet/tools" >> $env:GITHUB_PATH
       - name: Restore NuGet Cache
         id: nuget-cache-restore
         uses: actions/cache/restore@v6
