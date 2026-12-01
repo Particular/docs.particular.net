@@ -348,7 +348,7 @@ See the Aspire documentation on [resources](https://aspire.dev/get-started/resou
 
 ## Connecting NServiceBus endpoints to the platform
 
-`WithParticularPlatform(platform)` is an extension on any Aspire resource that exposes environment variables (typically a project resource added with `AddProject<T>(...)`). It injects the platform license and the transport connection string into the resource's environment, so an [NServiceBus endpoint](/nservicebus/endpoints/) reading those values picks up the same license and transport that the platform components use, without further wiring in the AppHost.
+`WithParticularPlatform(platform)` is an extension on any Aspire resource that exposes environment variables (typically a .NET project resource added with `AddDotnetProject(name, path)`). It injects the platform license and the transport connection string into the resource's environment, so an [NServiceBus endpoint](/nservicebus/endpoints/) reading those values picks up the same license and transport that the platform components use, without further wiring in the AppHost.
 
 snippet: aspire-endpoint-connect
 

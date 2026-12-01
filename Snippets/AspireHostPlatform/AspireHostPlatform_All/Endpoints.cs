@@ -10,7 +10,7 @@ public class Endpoints
 
         #region aspire-endpoint-connect
 
-        builder.AddProject<Projects.MyEndpoint>("my-endpoint")
+        builder.AddDotnetProject("my-endpoint", "../MyEndpoint")
             .WithParticularPlatform(platform);
 
         #endregion
@@ -24,7 +24,7 @@ public class Endpoints
 
         #region aspire-endpoint-waitfor
 
-        builder.AddProject<Projects.MyEndpoint>("my-endpoint")
+        builder.AddDotnetProject("my-endpoint", "../MyEndpoint")
             .WithParticularPlatform(platform)
             .WaitFor(platform);
 

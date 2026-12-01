@@ -29,17 +29,17 @@ var platform = builder
     .WithTransportRabbitMQ(RabbitMqRouting.QuorumConventionalRouting, transport)
     .AddDefaultComponents();
 
-builder.AddProject<Projects.Billing>("Billing")
+builder.AddDotnetProject("Billing", "../Billing")
     .WithParticularPlatform(platform);
 
-var sales = builder.AddProject<Projects.Sales>("Sales")
+var sales = builder.AddDotnetProject("Sales", "../Sales")
     .WithParticularPlatform(platform);
 
-builder.AddProject<Projects.ClientUI>("ClientUI")
+builder.AddDotnetProject("ClientUI", "../ClientUI")
     .WaitFor(sales)
     .WithParticularPlatform(platform);
 
-builder.AddProject<Projects.Shipping>("Shipping")
+builder.AddDotnetProject("Shipping", "../Shipping")
     .WithReference(shippingDB)
     .WaitFor(shippingDB)
     .WithParticularPlatform(platform)
