@@ -1,7 +1,7 @@
 ---
 title: Using Outbox with SQL Server
-summary: A sample demonstrating the SQL Server transport with SQL Persistence and ADO.NET user data store using outbox
-reviewed: 2025-05-30
+summary: A sample demonstrating the SQL Server transport with SQL Persistence and ADO.NET user data store using Outbox
+reviewed: 2026-12-01
 component: Core
 related:
  - transports/sql
@@ -13,7 +13,7 @@ redirects:
  - samples/outbox/sqltransport-nhpersistence
 ---
 
-Demonstrates integration of the [SQL Server transport](/transports/sql) with [SQL persistence](/persistence/sql/) and an ADO.NET user data store using the outbox feature.
+Demonstrates integration of the [SQL Server transport](/transports/sql) with [SQL persistence](/persistence/sql/) and an ADO.NET user data store using the Outbox feature.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ include: sql-prereq
 
 This sample uses the `NsbSamplesSqlOutbox` database.
 
-The [outbox](/nservicebus/outbox) feature ensures *exactly-once* delivery guarantees without requiring the [Distributed Transaction Coordinator (DTC)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms684146(v=vs.85)). To prevent warnings in the console, disable the DTC service. If not disabled, a `DtcRunningWarning` will appear when starting the sample.
+The [Outbox](/nservicebus/outbox) feature provides deduplicated message processing and atomic persistence of enlisted business data and outgoing messages without requiring the [Distributed Transaction Coordinator (DTC)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms684146(v=vs.85)). Outgoing messages may be delivered more than once; Outbox-enabled receiving endpoints deduplicate them. To prevent warnings in the console, disable the DTC service. If not disabled, a `DtcRunningWarning` will appear when starting the sample.
 
 ## Running the project
 
@@ -60,17 +60,16 @@ snippet: SenderConfiguration
 
 ### Receiver project
 
-The Receiver simulates a back-end system and is also configured with SQL Server transport, SQL persistence, and the outbox. It uses [ADO.NET](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-overview) to store business data (orders).
+The Receiver simulates a back-end system and is also configured with SQL Server transport, SQL persistence, and Outbox. It uses [ADO.NET](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-overview) to store business data (orders).
 
 snippet: ReceiverConfiguration
 
 When a message arrives:
 
 1. It's dequeued using a native SQL Server transaction.
-2. A separate Outbox SQL transaction begins
+1. A separate Outbox SQL transaction begins.
 
-
-This transaction codes:
+This transaction includes:
 
 * Business data persistence:
 
@@ -83,6 +82,6 @@ snippet: Reply
 
 snippet: Timeout
 
-Once the outbox transaction commits, both business data and outgoing messages are durably persisted. The outbox messages are then dispatched. The timeout message is stored in the NServiceBus timeout table and sent back to the saga after a 5-second delay.
+Once the Outbox transaction commits, both business data and outgoing messages are durably persisted. The Outbox messages are then dispatched. The timeout message is stored in the SQL Server transport's [native delayed-delivery table](/transports/sql/native-delayed-delivery.md) and becomes eligible for delivery back to the saga after five seconds. Actual delivery may occur later.
 
 For use with other ORMs, see [Accessing the ambient database details](/samples/sqltransport-sqlpersistence/#receiver-project-accessing-the-ambient-database-details).
