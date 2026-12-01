@@ -157,28 +157,9 @@ Index issues are usually automatically corrected at start-up time but sometimes 
 
 > Detected RavenDB index errors, please start maintenance mode and resolve the following issues:
 
-Sometimes [indexes get corrupted](#corrupted-indexes). Resolve these errors by [accessing the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md) and inspecting the errors directly.
+Sometimes indexes get corrupted. Resolve these errors by [accessing the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md) and inspecting the errors directly.
 
 Contact [Particular support](https://particular.net/support) for assistance.
-
-## Corrupted indexes
-
-Sometimes indexes become corrupted and must be reset. For log samples from ServiceControl 4 and earlier (RavenDB 3.5), see [Corrupted indexes](#legacy-ravendb-3-5-corrupted-indexes) in the legacy section.
-
-The risk of these errors occurring is mitigated by:
-
-- [Excluding the database storage folder from virus scanning](servicecontrol-in-practice.md#anti-virus-checks)
-- [Ensuring enough storage space is available](capacity-and-planning.md#storage-size)
-- [Setting up server monitoring and proactively monitoring free storage space](servicecontrol-in-practice.md#server-monitoring)
-
-#### Reset selected indexes
-
-To resolve these errors, the affected indexes must be rebuilt:
-
-- [Access the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md)
-- In RavenDB Management Studio, navigate to the Indexes view
-- [Reset the relevant index(es)](https://docs.ravendb.net/5.4/indexes/index-administration)
-
 
 ## High CPU utilization
 
@@ -200,7 +181,7 @@ Resolution:
 
 - Ensure all the latest performance enhancements are available by having the latest version of ServiceControl installed. The most recent version is available at <https://particular.net/downloads>
 - Ensure storage disks are **at least** capable of 7,500 IOPS as stated in the [hardware considerations for ServiceControl](/servicecontrol/servicecontrol-instances/hardware.md). If the system continuously produces messages or generates many or substantial messages (several kilobytes or larger), ServiceControl requires even faster disks than specified by the **minimum** requirements.
-- Ensure no custom checks shown in ServicePulse indicate index issues. The log file could indicate the type of index issues (See [stale indexes](#stale-indexes), [index errors](#index-errors), and [corrupted indexes](#corrupted-indexes))
+- Ensure no custom checks shown in ServicePulse indicate index issues. The log file could indicate the type of index issues (See [stale indexes](#stale-indexes), and [index errors](#index-errors))
 - Ensure the RavenDB indexes use the Lucene search engine. Indexes that still use Corax are reported by the `Error Database Search Engine` or `Audit Database Search Engine` custom check, see [indexes using the Corax search engine](#indexes-using-the-corax-search-engine)
 - Consider disabling message bodies and headers *Full-Text search* as this causes most resource utilization for CPU and disk IO. This can be disabled in the latest version of ServiceControl by configuring each ServiceControl instance: open configuration (gear icon), scroll down to Advanced Configuration and set "Full-Text Search On Message Bodies" to Off, finally select Save, and then restart the instance.
 
@@ -249,14 +230,6 @@ This error is caused if there is no setting for `ServiceControl.Audit/ServiceCon
  ```xml
 <add key="ServiceControl.Audit/ServiceControlQueueAddress" value="[QUEUENAMEGOESHERE]"/>
 ```
-
-## File/Folder used by another process
-
-Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) contain errors stating that a file or folder cannot be accessed because it is being used by another process. For log samples from ServiceControl 4 and earlier (RavenDB 3.5), see [File/Folder used by another process](#legacy-ravendb-3-5-filefolder-used-by-another-process) in the legacy section.
-
-Such errors indicate that another process is using the file or folder. A symptom of this could also be high CPU usage or errors when ServiceControl is starting.
-
-Ensure that the ServiceControl and ServiceControl Audit database directories, sub-directories, and files are [excluded from any anti-virus](servicecontrol-in-practice.md#anti-virus-checks) and anti-malware real-time and scheduled scans. If there are no virus scans on the file or folder, then use [Process Explorer](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) or a similar tool to determine what other application may be opening or loading the file or folder.
 
 ## Unable to connect to ServiceControl
 
@@ -465,7 +438,19 @@ or
 System.InvalidOperationException: Cannot modify indexes while indexing is in progress (already waited full minute). Try again later
 ```
 
-The mitigation and resolution steps in [Corrupted indexes](#corrupted-indexes) apply.
+This risk of these error occurring is mitigated by:
+
+- [Excluding the database storage folder from virus scanning](servicecontrol-in-practice.md#anti-virus-checks)
+- [Ensuring enough storage space is available](capacity-and-planning.md#storage-size)
+- [Setting up server monitoring and proactively monitoring free storage space](servicecontrol-in-practice.md#server-monitoring)
+
+#### Reset selected indexes
+
+To resolve these errors, the affected indexes must be rebuilt:
+
+- [Access the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md)
+- In RavenDB Management Studio, navigate to the Indexes view
+- [Reset the relevant index(es)](https://ravendb.net/docs/article-page/5.4/csharp/indexes/index-administration)
 
 ### Logs contain EsentOutOfLongValueIDsException
 
@@ -495,4 +480,6 @@ Microsoft.Isam.Esent.Interop.EsentFileAccessDeniedException: Cannot access file,
    at Microsoft.Isam.Esent.Interop.Api.JetInit(JET_INSTANCE& instance)
 ```
 
-The resolution steps in [File/Folder used by another process](#filefolder-used-by-another-process) apply.
+Such errors indicate that the file or folder is being used by another process. A symptom of this could also be high CPU usage or errors when ServiceControl is starting.
+
+Ensure that the ServiceControl and ServiceControl Audit database directories, sub-directories, and files are [excluded from any anti-virus](servicecontrol-in-practice.md#anti-virus-checks) and anti-malware real-time and scheduled scans. If there are no virus scans on the file or folder, then use [Process Explorer](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) or a similar tool to determine what other application may be opening or loading the file or folder.
