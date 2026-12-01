@@ -163,7 +163,7 @@ Contact [Particular support](https://particular.net/support) for assistance.
 
 ## Corrupted indexes
 
-Sometimes RavenDB disables an index because of errors, or logs that it cannot create or modify indexes.
+Sometimes indexes become corrupted and must be reset. For log samples from ServiceControl 4 and earlier (RavenDB 3.5), see [Corrupted indexes](#legacy-ravendb-3-5-corrupted-indexes) in the legacy section.
 
 The risk of these errors occurring is mitigated by:
 
@@ -252,7 +252,7 @@ This error is caused if there is no setting for `ServiceControl.Audit/ServiceCon
 
 ## File/Folder used by another process
 
-Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) contain errors stating that a file or folder cannot be accessed because it is being used by another process.
+Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) contain errors stating that a file or folder cannot be accessed because it is being used by another process. For log samples from ServiceControl 4 and earlier (RavenDB 3.5), see [File/Folder used by another process](#legacy-ravendb-3-5-filefolder-used-by-another-process) in the legacy section.
 
 Such errors indicate that another process is using the file or folder. A symptom of this could also be high CPU usage or errors when ServiceControl is starting.
 
@@ -444,3 +444,55 @@ Run status group 0 (all jobs):
 ```
 
 The reported `write: IOPS=` value provides a reasonably accurate estimate on storage performance.
+
+## Legacy: RavenDB 3.5
+
+> [!WARNING]
+> This section applies only to ServiceControl version 4 and earlier, which used RavenDB 3.5 and are no longer supported. It is kept to help recognize and troubleshoot these errors on legacy installations. All other sections of this page apply to supported versions.
+
+### Corrupted indexes
+
+Sometimes the following error may be observed:
+
+```txt
+Raven.Abstractions.Exceptions.IndexDisabledException: The index has been disabled due to errors
+```
+
+or
+
+```txt
+2021-03-23 09:27:50.0593|14|Warn|Raven.Database.DocumentDatabase|Could not create index batch
+System.InvalidOperationException: Cannot modify indexes while indexing is in progress (already waited full minute). Try again later
+```
+
+The mitigation and resolution steps in [Corrupted indexes](#corrupted-indexes) apply.
+
+### Logs contain EsentOutOfLongValueIDsException
+
+If ServiceControl logs contain a `Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)` error similar to the following snippet, its [database must be compacted](storage/ravendb/compaction.md).
+
+```txt
+2022-03-25 18:46:50.6564|287|Warn|ServiceControl.Audit.Auditing.AuditIngestionComponent|OnCriticalError. 'Failed to execute recoverability policy for message with native ID: `4f6d43c9-5a78-4232-8daa-6065201edeac`'
+Raven.Abstractions.Connection.ErrorResponseException: Url: "/bulk_docs"
+Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)
+```
+
+### File/Folder used by another process
+
+Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) could have the following errors:
+
+```txt
+System.IO.IOException: Error during flush for FailedMessageFacetsIndex ---> System.IO.IOException: The process cannot access the file 'D:\ServiceControl-Share\Particular.Servicecontrol\DB\Indexes\10\_49l.cfs' because it is being used by another process.
+```
+
+ or
+
+```txt
+ 2023-06-01 16:58:02.9925|8|Error|Raven.Database.DocumentDatabase|Could not initialize transactional storage, not creating database
+System.InvalidOperationException: Could not write to location: C:\ProgramData\Particular\ServiceControl\Particular.servicecontrol.audit\DB\
+Make sure there is  read/write permissions for this path.
+Microsoft.Isam.Esent.Interop.EsentFileAccessDeniedException: Cannot access file, the file is locked or in use
+   at Microsoft.Isam.Esent.Interop.Api.JetInit(JET_INSTANCE& instance)
+```
+
+The resolution steps in [File/Folder used by another process](#filefolder-used-by-another-process) apply.
