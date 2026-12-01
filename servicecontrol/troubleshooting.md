@@ -77,13 +77,13 @@ Some transports have access controls built into them. Ensure the instance has su
 
 ## Service fails to start: SqlException certificate chain not trusted
 
-If ServiceControl fails to start and the logs contain the following exception, then ServiceControl is not able to connect to the SQL Server instance.
+If ServiceControl fails to start and the logs contain the following exception, then ServiceControl is not able to connect to the SQL Server instance. This applies to the SQL Server transport and, from ServiceControl 7, to SQL Server storage.
 
 ```
-System.Data.SqlClient.SqlException
+Microsoft.Data.SqlClient.SqlException
   HResult=0x80131904
   Message=A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
-  Source=.Net SqlClient Data Provider
+  Source=Core Microsoft SqlClient Data Provider
 ```
 
 When encryption is enabled, SQL Server uses a certificate to encrypt communication between itself and ServiceControl. Version 4 of the `Microsoft.Data.SqlClient` package includes a [breaking change](https://github.com/dotnet/SqlClient/pull/1210) to set `Encrypt=true` by default (the previous default was `false`) which causes this exception.
@@ -163,18 +163,7 @@ Contact [Particular support](https://particular.net/support) for assistance.
 
 ## Corrupted indexes
 
-Sometimes the following error may be observed:
-
-```txt
-Raven.Abstractions.Exceptions.IndexDisabledException: The index has been disabled due to errors
-```
-
-or
-
-```txt
-2021-03-23 09:27:50.0593|14|Warn|Raven.Database.DocumentDatabase|Could not create index batch
-System.InvalidOperationException: Cannot modify indexes while indexing is in progress (already waited full minute). Try again later
-```
+Sometimes RavenDB disables an index because of errors, or logs that it cannot create or modify indexes.
 
 The risk of these errors occurring is mitigated by:
 
@@ -263,23 +252,9 @@ This error is caused if there is no setting for `ServiceControl.Audit/ServiceCon
 
 ## File/Folder used by another process
 
-Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) could have the following errors:
+Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) contain errors stating that a file or folder cannot be accessed because it is being used by another process.
 
-```txt
-System.IO.IOException: Error during flush for FailedMessageFacetsIndex ---> System.IO.IOException: The process cannot access the file 'D:\ServiceControl-Share\Particular.Servicecontrol\DB\Indexes\10\_49l.cfs' because it is being used by another process.
-```
-
- or
-
-```txt
- 2023-06-01 16:58:02.9925|8|Error|Raven.Database.DocumentDatabase|Could not initialize transactional storage, not creating database
-System.InvalidOperationException: Could not write to location: C:\ProgramData\Particular\ServiceControl\Particular.servicecontrol.audit\DB\
-Make sure there is  read/write permissions for this path.
-Microsoft.Isam.Esent.Interop.EsentFileAccessDeniedException: Cannot access file, the file is locked or in use
-   at Microsoft.Isam.Esent.Interop.Api.JetInit(JET_INSTANCE& instance)
-```
-
-Such errors indicate that the file or folder is being used by another process. A symptom of this could also be high CPU usage or errors when ServiceControl is starting.
+Such errors indicate that another process is using the file or folder. A symptom of this could also be high CPU usage or errors when ServiceControl is starting.
 
 Ensure that the ServiceControl and ServiceControl Audit database directories, sub-directories, and files are [excluded from any anti-virus](servicecontrol-in-practice.md#anti-virus-checks) and anti-malware real-time and scheduled scans. If there are no virus scans on the file or folder, then use [Process Explorer](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) or a similar tool to determine what other application may be opening or loading the file or folder.
 
@@ -310,6 +285,8 @@ This indicates a severe issue with the RavenDB database. To recover the database
     ```
 
 The `[DBFOLDERPATH]` can be found by opening SCMU and clicking on the DB Path link for the audit instance.
+
+To recover an Error instance database instead, replace `audit` in the path above with `primary`, and repeat the recovery for the `throughput` database if it is affected. Use that database name in place of `audit` when importing the recovery files.
 
 Folder `C:\DBRecoverFolder` will now contain RavenDB recovery files. Rename the original database folder to act as a backup, then start the ServiceControl audit instance again. Once started, a new and empty database will be created. To [import the RavenDB recovery files into the new database](https://ravendb.net/docs/article-page/5.4/csharp/studio/database/tasks/import-data/import-data-file):
 
