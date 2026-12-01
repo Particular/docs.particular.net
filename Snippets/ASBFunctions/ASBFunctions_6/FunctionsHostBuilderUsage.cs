@@ -43,7 +43,7 @@ namespace ASBFunctions_6_0
     public class FunctionsHostBuilderUsage
     {
         #region asb-configure-error-queue
-        class EnableDiagnosticsOnStartup : FunctionsStartup
+        class ConfigureErrorQueueOnStartup : FunctionsStartup
         {
             public override void Configure(IFunctionsHostBuilder builder)
             {
@@ -55,7 +55,7 @@ namespace ASBFunctions_6_0
         }
         #endregion
 
-        class ConfigureErrorQueueOnStartup : FunctionsStartup
+        class EnableDiagnosticsOnStartup : FunctionsStartup
         {
             #region asb-enable-diagnostics
             public override void Configure(IFunctionsHostBuilder builder)
