@@ -61,7 +61,7 @@ This is the database that backs the ServiceControl instances. It is separate fro
 
 ## Prerequisites
 
-- The [Aspire CLI](https://aspire.dev/get-started/install-cli/) and the .NET 10 SDK, used to build and run the AppHost project.
+- The [Aspire CLI](https://aspire.dev/get-started/install-cli/) version 17 or later and the .NET 10 SDK, used to build and run the AppHost project.
 - A [container runtime](/servicecontrol/hosting.md#containers). The platform components are pulled from Docker Hub as `particular/servicecontrol`, `particular/servicecontrol-audit`, `particular/servicecontrol-monitoring`, `particular/servicecontrol-ravendb`, and `particular/servicepulse`.
 - A Particular Platform license. See [Configuring the license](#configuring-the-license) for the license sources the integration accepts.
 
@@ -69,13 +69,14 @@ This is the database that backs the ServiceControl instances. It is separate fro
 
 If the solution does not yet have an Aspire AppHost project, follow the [Build your first Aspire app](https://aspire.dev/get-started/first-app/) quickstart to scaffold one.
 
-Then add the integration package to the AppHost project:
+Then add the integration packages to the AppHost project:
 
 ```sh
 dotnet add package Particular.Aspire.Hosting.ServicePlatform
+dotnet add package Aspire.Hosting.Dotnet
 ```
 
-Only the AppHost project needs this reference. NServiceBus endpoint projects pick up the platform license and transport connection string from environment variables injected by `WithParticularPlatform(...)`, so they do not need their own reference to this package.
+Only the AppHost project needs these references. `Aspire.Hosting.Dotnet` provides `AddDotnetProject`, which registers projects by their paths relative to the AppHost directory. NServiceBus endpoint projects pick up the platform license and transport connection string from environment variables injected by `WithParticularPlatform(...)`, so they do not need their own reference to these packages.
 
 ## Quick start
 
@@ -348,7 +349,7 @@ See the Aspire documentation on [resources](https://aspire.dev/get-started/resou
 
 ## Connecting NServiceBus endpoints to the platform
 
-`WithParticularPlatform(platform)` is an extension on any Aspire resource that exposes environment variables (typically a project resource added with `AddProject<T>(...)`). It injects the platform license and the transport connection string into the resource's environment, so an [NServiceBus endpoint](/nservicebus/endpoints/) reading those values picks up the same license and transport that the platform components use, without further wiring in the AppHost.
+`WithParticularPlatform(platform)` is an extension on any Aspire resource that exposes environment variables (typically a project resource added with `AddDotnetProject(...)`). It injects the platform license and the transport connection string into the resource's environment, so an [NServiceBus endpoint](/nservicebus/endpoints/) reading those values picks up the same license and transport that the platform components use, without further wiring in the AppHost.
 
 snippet: aspire-endpoint-connect
 

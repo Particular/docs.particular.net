@@ -49,6 +49,11 @@ jobs:
         uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
+      - name: Install Aspire CLI
+        shell: pwsh
+        run: |
+          dotnet tool install --global Aspire.Cli --version 17.0.0
+          "$HOME/.dotnet/tools" >> $env:GITHUB_PATH
       - name: Build affected samples & snippets
         shell: pwsh
         run: pwsh.exe -NoLogo -NonInteractive -File .\tools\build-samples-and-snippets.ps1

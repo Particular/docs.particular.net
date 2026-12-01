@@ -1,7 +1,6 @@
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Particular.Aspire.Hosting.ServicePlatform.ThroughputReporting;
-using Projects;
 
 public class QuickStart
 {
@@ -21,7 +20,7 @@ public class QuickStart
 
             #region aspire-quick-start-endpoint
 
-            builder.AddProject<Projects.MyEndpoint>("my-endpoint")
+            builder.AddDotnetProject("my-endpoint", "../MyEndpoint/MyEndpoint.csproj")
                    .WithParticularPlatform(platform);
             #endregion
         }
