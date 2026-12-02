@@ -9,13 +9,8 @@ class API
 
         var endpointConfiguration = new EndpointConfiguration("MyEndpoint");
 
-        //For ServiceControl 4.13.0 and later
         endpointConfiguration.AuditSagaStateChanges(
             serviceControlQueue: "audit@machine");
-
-        //For previous versions of ServiceControl
-        endpointConfiguration.AuditSagaStateChanges(
-            serviceControlQueue: "particular.servicecontrol@machine");
 
         #endregion
     }
@@ -26,7 +21,7 @@ class API
 
         var endpointConfiguration = new EndpointConfiguration("MyEndpoint");
         endpointConfiguration.AuditSagaStateChanges(
-            serviceControlQueue: "particular.servicecontrol@machine",
+            serviceControlQueue: "audit@machine",
             customSagaEntitySerialization: saga =>
             {
                 var data = (MySagaData) saga;

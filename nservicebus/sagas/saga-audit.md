@@ -3,15 +3,14 @@ title: SagaAudit Plugin
 summary: For visualizing and debugging sagas with ServicePulse
 component: SagaAudit
 versions: 'SagaAudit:*'
-reviewed: 2026-01-05
+reviewed: 2026-12-02
 redirects:
  - servicecontrol/plugins/saga-audit
 ---
 
 > [!NOTE]
 > This plugin can be enabled and configured with the [ServicePlatform Connector plugin](/platform/connecting.md) or by enabling message auditing at the endpoint level
-> `endpointConfiguration.AuditProcessedMessagesTo("audit");
-`
+> `endpointConfiguration.AuditProcessedMessagesTo("audit");`
 
 > [!WARNING]
 > This plugin will result in an increase in the load placed on ServiceControl and the endpoint it is installed in. Make sure the environment is prepared for the increased load. Consider [scaling out audit processing](/servicecontrol/servicecontrol-instances/remotes.md) if necessary.
@@ -31,9 +30,9 @@ It is built specifically to help developers verify saga logic during development
 
 The SagaAudit plugin captures the following information:
 
- * The incoming messages (including timeouts) that initiate change in the saga
- * The outgoing messages that the saga sends
- * A snapshot of the current saga state
+- The incoming messages (including timeouts) that initiate change in the saga
+- The outgoing messages that the saga sends
+- A snapshot of the current saga state
 
 ```mermaid
 graph LR
@@ -49,10 +48,7 @@ Auditing -- Message<br>Audit Data --> AuditQ[audit<br>queue]
 AuditQ --> ServiceControl
 ```
 
-> [!NOTE]
-> In versions of ServiceControl before 4.13.0, saga state change data could only be processed via the `ServiceControl Queue` (the input queue of the main ServiceControl instance). Starting with version 4.13.0, the saga state change data should be processed by the ServiceControl audit instance via the `audit` queue.
-
-All this information is sent to and stored in ServiceControl. Note that the saga state audit data is transmitted to ServiceControl via a separate message and is serialized using the built-in JSON Serializer of NServiceBus.
+ServiceControl stores all this information. SagaAudit sends the saga state snapshot to ServiceControl in a separate message.
 
 
 ## Impact on ServiceControl performance
@@ -61,9 +57,9 @@ This plugin results in an increase in load in several areas:
 
  1. Endpoint load to capture the required information
  1. Network load due to the extra information sent to ServiceControl
- 1. ServiceControl load in the areas of ingestion, correlation and data cleanup
+ 1. ServiceControl load in the areas of ingestion, correlation, and data cleanup
 
-The increase in load is proportional to the size of the saga data multiplied by the number of messages the saga receives. Since both these variables depend on the specific saga implementation, it is impossible to give accurate predictions on the impact of this load in a production system. In versions of ServiceControl before 4.13.0, do not run the SagaAudit plugin in production environments due to the increased load on the main ServiceControl instance. With version 4.13.0, audit instances can process saga state change information from the SagaAudit plugin. If the additional load from the SagaAudit plugin is too big for a single audit instance to handle, consider [scaling out ServiceControl audit processing](/servicecontrol/servicecontrol-instances/remotes.md).
+The increase in load is proportional to the size of the saga data multiplied by the number of messages the saga receives. Since both these variables depend on the specific saga implementation, it is impossible to give accurate predictions on the impact of this load in a production system. ServiceControl audit instances process the saga state change information from the SagaAudit plugin. If the additional load from the SagaAudit plugin is too big for a single audit instance to handle, consider [scaling out ServiceControl audit processing](/servicecontrol/servicecontrol-instances/remotes.md).
 
 ## Configuration
 
@@ -73,6 +69,10 @@ snippet: SagaAuditNew_Enable
 
 ## Custom serialization
 
-The SagaAudit plugin serializes the saga data objects to json. If needed a custom serialization method can be provided by the user:
+SagaAudit serializes saga state to JSON. For most endpoints, use the default serialization without passing custom options or a custom serialization method.
+
+To supply a custom dictionary of string values instead, pass a custom serialization method:
 
 snippet: SagaAuditNew_CustomSerialization
+
+partial: source-generated-serialization

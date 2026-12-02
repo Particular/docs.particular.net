@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using NServiceBus;
 
 class API
@@ -9,13 +11,8 @@ class API
 
         var endpointConfiguration = new EndpointConfiguration("MyEndpoint");
 
-        //For ServiceControl 4.13.0 and later
         endpointConfiguration.AuditSagaStateChanges(
             serviceControlQueue: "audit");
-
-        //For previous versions of ServiceControl
-        endpointConfiguration.AuditSagaStateChanges(
-            serviceControlQueue: "particular.servicecontrol");
 
         #endregion
     }
@@ -26,7 +23,7 @@ class API
 
         var endpointConfiguration = new EndpointConfiguration("MyEndpoint");
         endpointConfiguration.AuditSagaStateChanges(
-            serviceControlQueue: "particular.servicecontrol",
+            serviceControlQueue: "audit",
             customSagaEntitySerialization: saga =>
             {
                 var data = (MySagaData) saga;
@@ -41,9 +38,32 @@ class API
         #endregion
     }
 
-    class MySagaData
+    public void SourceGeneratedSerialization(EndpointConfiguration endpointConfiguration, string auditQueue)
     {
-        public string Name { get; set; }
-        public string Address { get; set; }
+        #region SagaAuditNew_ConfigureSerializerOptions
+
+        endpointConfiguration.AuditSagaStateChanges(
+            serviceControlQueue: auditQueue,
+            serializerOptions: new JsonSerializerOptions
+            {
+                TypeInfoResolver = SagaStateJsonContext.Default
+            });
+
+        #endregion
     }
 }
+
+class MySagaData : ContainSagaData
+{
+    public string Name { get; set; }
+    public string Address { get; set; }
+}
+
+#region SagaAuditNew_SagaStateJsonContext
+
+[JsonSerializable(typeof(MySagaData))]
+partial class SagaStateJsonContext : JsonSerializerContext
+{
+}
+
+#endregion
