@@ -70,7 +70,7 @@ snippet: ps-remove-error-instance
 
 ### Maintenance mode
 
-Use the `Start-ServiceControlMaintenance` cmdlet to stop ingestion while keeping the database available. The cmdlet stops the Windows service, enables [maintenance mode](/servicecontrol/storage/ravendb/accessing-database.md#windows-deployment-maintenance-mode) in the configuration file, and starts the service again:
+Use the `Start-ServiceControlMaintenance` cmdlet to stop ingestion while keeping the database available. The cmdlet stops the Windows service, enables [maintenance mode](/servicecontrol/storage/ravendb/accessing-database.md#windows-deployment-maintenance-mode) in the configuration file, and starts the service again. The cmdlet only works for instances that use embedded RavenDB; for any other instance it writes a warning and changes nothing:
 
 snippet: ps-start-error-maintenance-mode
 
