@@ -11,3 +11,5 @@ To temporarily restore head-of-queue behavior for troubleshooting, set the follo
 ```csharp
 System.AppContext.SetSwitch("NServiceBus.Transport.SqlServer.Receiving.DisableAnchoring", true);
 ```
+
+To verify the switch took effect, check that `Receiving.Anchoring` is `false` in the endpoint's startup diagnostics.
