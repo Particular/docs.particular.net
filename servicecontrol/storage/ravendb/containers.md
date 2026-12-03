@@ -87,6 +87,8 @@ In any of the above cases, the certificate can be password-protected, in which c
 > The [RavenDB container overview on Docker Hub](https://hub.docker.com/r/ravendb/ravendb) is specific to the most recent version of RavenDB which may not match the version used by ServiceControl.
 
 > [!NOTE]
+> Do not run the RavenDB database container in Azure Container Apps. Azure Container Apps can store persistent data only on [Azure Files shares (SMB or NFS)](https://learn.microsoft.com/en-us/azure/container-apps/storage-mounts). RavenDB supports only local file systems, such as ext4 or NTFS, and [does not support network file shares in production](https://docs.ravendb.net/6.2/start/installation/deployment-considerations#storage-considerations).
+>
 > To host ServiceControl and ServicePulse in Azure Container Apps, use ServiceControl v6 with [RavenDB Cloud](https://ravendb.net/cloud) for hosting the database. See [Licensing](#licensing).
 
 ## Troubleshooting
