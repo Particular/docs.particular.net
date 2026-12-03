@@ -1,0 +1,55 @@
+# startcode receiver-deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: receiver
+  namespace: nservicebus-keda
+spec:
+  # No replicas value: the autoscaler controls the number of instances
+  selector:
+    matchLabels:
+      app: receiver
+  template:
+    metadata:
+      labels:
+        app: receiver
+    spec:
+      containers:
+      - name: receiver
+        image: keda-critical-time-receiver:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ConnectionStrings__RabbitMQ
+          value: host=rabbitmq
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://prometheus:9090/api/v1/otlp
+        - name: OTEL_EXPORTER_OTLP_PROTOCOL
+          value: http/protobuf
+        # In milliseconds. The default is 60 seconds, which is too slow for scaling decisions
+        - name: OTEL_METRIC_EXPORT_INTERVAL
+          value: "5000"
+# endcode
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sender
+  namespace: nservicebus-keda
+spec:
+  # Scale to 1 to start the load, and back to 0 to stop it
+  replicas: 0
+  selector:
+    matchLabels:
+      app: sender
+  template:
+    metadata:
+      labels:
+        app: sender
+    spec:
+      containers:
+      - name: sender
+        image: keda-critical-time-sender:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ConnectionStrings__RabbitMQ
+          value: host=rabbitmq

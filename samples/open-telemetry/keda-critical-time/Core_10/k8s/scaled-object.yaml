@@ -1,0 +1,39 @@
+# startcode scaled-object
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: receiver
+  namespace: nservicebus-keda
+spec:
+  scaleTargetRef:
+    name: receiver
+  minReplicaCount: 1
+  maxReplicaCount: 8
+  triggers:
+  - type: prometheus
+    metricType: Value
+    metadata:
+      serverAddress: http://prometheus.nservicebus-keda.svc.cluster.local:9090
+      # Target critical time in seconds
+      threshold: "5"
+      query: >-
+        histogram_quantile(0.95, sum by (le) (rate(
+        nservicebus_messaging_critical_time_seconds_bucket{nservicebus_queue="Samples.KedaCriticalTime.Receiver"}[1m])))
+# endcode
+  # startcode scaling-behavior
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          policies:
+          - type: Pods
+            value: 2
+            periodSeconds: 30
+        scaleDown:
+          # Short values to keep the sample responsive. Use a longer window in production
+          stabilizationWindowSeconds: 60
+          policies:
+          - type: Pods
+            value: 1
+            periodSeconds: 30
+  # endcode
