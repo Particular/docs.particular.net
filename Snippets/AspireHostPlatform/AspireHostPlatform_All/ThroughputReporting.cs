@@ -1,6 +1,7 @@
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Particular.Aspire.Hosting.ServicePlatform.ThroughputReporting;
+using Particular.Aspire.Hosting.ServicePlatform.Transport;
 
 public class ThroughputReporting
 {
@@ -33,15 +34,12 @@ public class ThroughputReporting
 
         #region aspire-throughput-rabbitmq
 
-        var apiUrl = builder.AddParameter("rabbit-api-url");
-        var username = builder.AddParameter("rabbit-username");
-        var password = builder.AddParameter("rabbit-password", secret: true);
+        var rabbit = builder.AddRabbitMQ("rabbit")
+            .WithManagementPlugin();
 
-        platform.AddServiceControlErrorInstance("servicecontrol", serviceControlDb)
-            .WithThroughputReporting(new ThroughputReportingRabbitMq(
-                ReferenceExpression.Create($"{apiUrl.Resource}"),
-                ReferenceExpression.Create($"{username.Resource}"),
-                ReferenceExpression.Create($"{password.Resource}")));
+        platform
+            .WithTransportRabbitMQ(RabbitMqRouting.QuorumConventionalRouting, rabbit)
+            .AddServiceControlErrorInstance("servicecontrol", serviceControlDb);
 
         #endregion
     }

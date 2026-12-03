@@ -1,7 +1,7 @@
 ---
 title: Aspire
 summary: Describes how to orchestrate the Particular Platform via an Aspire AppHost
-reviewed: 2026-10-27
+reviewed: 2026-12-03
 component: AspireHostPlatform
 related:
 - samples/aspire/platform
@@ -396,11 +396,15 @@ See [Usage reporting when using the Azure Service Bus transport](/servicecontrol
 
 ### RabbitMQ
 
-`ThroughputReportingRabbitMq` supplies RabbitMQ management API credentials so the Error instance can query broker statistics. All parameters are optional; ServiceControl falls back to the broker connection string for any value not supplied.
+RabbitMQ does not need a throughput reporting provider. ServiceControl 6.5 and later read queue statistics from the RabbitMQ management API of the transport, so the Error instance must be able to reach that API.
+
+When the broker is modeled with `AddRabbitMQ`, call `WithManagementPlugin()` on the resource. ServiceControl derives the management API URL from the broker host (port 15672, or 15671 with TLS) and reuses the broker credentials. If a RabbitMQ container used as the transport does not appear to expose the management API, the AppHost logs a warning at startup.
 
 snippet: aspire-throughput-rabbitmq
 
-See [Usage reporting when using the RabbitMQ transport](/servicecontrol/servicecontrol-instances/configuration.md#usage-reporting-when-using-the-rabbitmq-transport) for what each value is used for in ServiceControl.
+For a broker supplied with `AddConnectionString`, ServiceControl derives the management API URL the same way. To use a different URL or different credentials, add the `ManagementApiUrl`, `ManagementApiUserName`, and `ManagementApiPassword` options to a key/value connection string. ServiceControl ignores these options when the connection string is an `amqp://` URI. See [RabbitMQ transport configuration](/servicecontrol/transports.md#rabbitmq) for all connection string options.
+
+`ThroughputReportingRabbitMq` is obsolete because ServiceControl 6.5 and later ignore the settings it supplies.
 
 ### Amazon SQS
 
