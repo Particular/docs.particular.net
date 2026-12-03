@@ -6,10 +6,16 @@ While the queue stays busy, each receiver uses its own position in the queue ind
 
 `QueuePeekerOptions.HeadSweepInterval` defaults to five seconds. The transport raises values below one second to one second. A periodic sweep starts when the receive loop next gets a processing slot after the interval has elapsed. The interval is not a maximum wait for a row behind the anchor.
 
+To use a different head sweep interval, set it on the transport:
+
+snippet: sqlserver-head-sweep-interval
+
 To temporarily restore head-of-queue behavior for troubleshooting, set the following AppContext switch before starting the endpoint. It disables both receive and peek anchoring and logs a warning at startup.
 
-```csharp
-System.AppContext.SetSwitch("NServiceBus.Transport.SqlServer.Receiving.DisableAnchoring", true);
-```
+snippet: sqlserver-disable-anchoring-switch
+
+Alternatively, set the switch in the application's project file:
+
+snippet: sqlserver-disable-anchoring-msbuild
 
 To verify the switch took effect, check that `Receiving.Anchoring` is `false` in the endpoint's startup diagnostics.

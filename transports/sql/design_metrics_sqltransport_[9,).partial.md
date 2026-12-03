@@ -2,9 +2,7 @@
 
 Starting with SQL Server transport version 9.3.0, the `NServiceBus.Transport.SqlServer` meter (version `1.0.0`) reports receive and [native delayed delivery](/transports/sql/native-delayed-delivery.md) activity. To collect these metrics, add the transport meter to the `MeterProviderBuilder` in the [OpenTelemetry meter configuration](/nservicebus/operations/opentelemetry.md#meters), before calling `Build()`:
 
-```csharp
-.AddMeter("NServiceBus.Transport.SqlServer")
-```
+snippet: sqlserver-transport-meter
 
 Set up the meter provider before starting the endpoint to capture the initial zero values for counters. The transport seeds sweep counters when anchoring is enabled and the moved-message counter when native delayed delivery is enabled.
 

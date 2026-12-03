@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Project>
+  <!--startcode sqlserver-disable-anchoring-msbuild-->
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="NServiceBus.Transport.SqlServer.Receiving.DisableAnchoring" Value="true" />
+  </ItemGroup>
+  <!--endcode-->
+</Project>

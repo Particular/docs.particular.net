@@ -11,6 +11,7 @@
     <PackageReference Include="NUnit" Version="4.*" />
     <PackageReference Include="NUnit.Analyzers" Version="4.*" />
     <PackageReference Include="NUnit3TestAdapter" Version="5.*" />
+    <PackageReference Include="OpenTelemetry" Version="1.*" />
   </ItemGroup>
 
   <ItemGroup Label="Resolves vulnerabilities">

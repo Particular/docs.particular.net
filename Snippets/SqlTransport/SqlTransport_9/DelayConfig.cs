@@ -17,4 +17,28 @@ class DelayConfig
 
         #endregion
     }
+
+    void ConfigureHeadSweepInterval()
+    {
+        #region sqlserver-head-sweep-interval
+
+        var transport = new SqlServerTransport("connectionString")
+        {
+            QueuePeeker =
+            {
+                HeadSweepInterval = TimeSpan.FromSeconds(10)
+            }
+        };
+
+        #endregion
+    }
+
+    void DisableAnchoring()
+    {
+        #region sqlserver-disable-anchoring-switch
+
+        AppContext.SetSwitch("NServiceBus.Transport.SqlServer.Receiving.DisableAnchoring", true);
+
+        #endregion
+    }
 }

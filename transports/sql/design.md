@@ -1,7 +1,7 @@
 ---
 title: SQL Transport Design
 summary: The design and implementation details of SQL Server Transport
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 component: SqlTransport
 redirects:
  - nservicebus/sqlserver/design
