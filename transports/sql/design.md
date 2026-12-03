@@ -1,7 +1,7 @@
 ---
 title: SQL Transport Design
 summary: The design and implementation details of SQL Server Transport
-reviewed: 2026-06-29
+reviewed: 2026-12-03
 component: SqlTransport
 redirects:
  - nservicebus/sqlserver/design
@@ -67,7 +67,7 @@ partial: messageBodyString-column
 
 ### RowVersion
 
-The `RowVersion` column is used to define the FIFO order of the queue. It is auto-incremented by SQL Server (`identity(1,1)`). The receive message T-SQL query returns a message with the lowest value of `RowVersion` that is not locked by any other concurrent receive operation.
+SQL Server increments the `RowVersion` column automatically (`identity(1,1)`). The transport uses it to order rows in the queue index. `RowVersion` reflects allocation order, not transaction commit order.
 
 A non-clustered index on the `RowVersion` column allows the receive query to efficiently locate the message with the lowest `RowVersion`. If this index is missing, the transport logs a warning recommending that it be created. Systems created with earlier transport versions may still use a clustered index; see the [non-clustered index upgrade guide](/transports/upgrades/sqlserver-non-clustered-idx.md) for migration steps.
 
@@ -84,7 +84,10 @@ Messages are sent by executing an `insert` command against the queue table.
 
 ### Receiving
 
-Messages are received by executing a `delete` command against the queue table. The `delete` is limited to a row with the lowest `RowVersion` not locked by other concurrent `delete`. This ensures that multiple threads within an endpoint instance and multiple instances of the same scaled-out endpoint can operate at full speed without conflicts.
- 
+A receive deletes and returns one row from the queue table. The query looks for the lowest `RowVersion` in its search range and skips rows locked by other receivers. This lets concurrent receives within and across endpoint instances claim different rows from the same queue. Without anchoring, receive and peek queries always start at the head of the queue.
 
 partial: concurrency
+
+partial: anchoring
+
+partial: metrics
