@@ -52,6 +52,9 @@ kubectl apply --server-side -f https://github.com/kedacore/keda/releases/downloa
 kubectl wait --for=condition=available deployment --all --namespace keda --timeout=180s
 ```
 
+> [!NOTE]
+> By default, Kubernetes 1.35 and later does not start on a host that uses [cgroup v1](https://kubernetes.io/docs/concepts/architecture/cgroups/), which can be the case for Docker Desktop on WSL 2. If `docker info` shows `Cgroup Version: 1`, use the `kindest/node:v1.34.11` image instead.
+
 ### Build the container images
 
 Publish the projects one at a time. Publishing the solution builds both images in parallel, which can fail while the base image is downloaded for the first time.
