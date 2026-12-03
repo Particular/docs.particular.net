@@ -404,7 +404,6 @@ snippet: aspire-throughput-rabbitmq
 
 For a broker supplied with `AddConnectionString`, ServiceControl derives the management API URL the same way. To use a different URL or different credentials, add the `ManagementApiUrl`, `ManagementApiUserName`, and `ManagementApiPassword` options to a key/value connection string. ServiceControl ignores these options when the connection string is an `amqp://` URI. See [RabbitMQ transport configuration](/servicecontrol/transports.md#rabbitmq) for all connection string options.
 
-`ThroughputReportingRabbitMq` is obsolete because ServiceControl 6.5 and later ignore the settings it supplies.
 
 ### Amazon SQS
 
