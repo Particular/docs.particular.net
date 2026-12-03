@@ -59,7 +59,7 @@ builder
 ```
 
 > [!NOTE]
-> Aspire can also run the Azure Service Bus emulator locally (`RunAsEmulator`), but it is not suitable for this sample. The emulator only serves a limited number of queues, topics, and subscriptions that must be declared up front in its configuration; it does not create entities on demand. NServiceBus instead relies on [installers](/nservicebus/operations/installers.md) to create its topology at runtime, and this sample's topology exceeds the emulator's entity limits. For these reasons the sample uses a real Azure Service Bus namespace.
+> Aspire can also run the [Azure Service Bus emulator](/transports/azure-service-bus/#azure-service-bus-emulator) locally with `RunAsEmulator`. This sample uses a real Azure Service Bus namespace instead. It needs all ten connections the emulator allows, and ServiceControl cannot monitor queue lengths against the emulator.
 
 #### ServiceControl Database
 
