@@ -398,7 +398,7 @@ See [Usage reporting when using the Azure Service Bus transport](/servicecontrol
 
 RabbitMQ does not need a throughput reporting provider. ServiceControl 6.5 and later read queue statistics from the RabbitMQ management API of the transport, so the Error instance must be able to reach that API.
 
-When the broker is modeled with `AddRabbitMQ`, call `WithManagementPlugin()` on the resource. ServiceControl derives the management API URL from the broker host (port 15672, or 15671 with TLS) and reuses the broker credentials. If a RabbitMQ container used as the transport does not appear to expose the management API, the AppHost logs a warning at startup.
+When the broker is modeled with `AddRabbitMQ`, call `WithManagementPlugin()` on the resource. ServiceControl derives the management API URL from the broker host (port 15672, or 15671 with TLS) and reuses the broker credentials.
 
 snippet: aspire-throughput-rabbitmq
 
