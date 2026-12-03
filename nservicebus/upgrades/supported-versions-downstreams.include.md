@@ -490,7 +490,8 @@
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
 |:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
-| [6.0.x](https://www.nuget.org/packages/NServiceBus.SagaAudit/6.0.1)| **Current** | 2026-01-30     | Active            | Active |
+| [6.1.x](https://www.nuget.org/packages/NServiceBus.SagaAudit/6.1.0)| **Current** | 2026-12-02     | Active            | Active |
+| [6.0.x](https://www.nuget.org/packages/NServiceBus.SagaAudit/6.0.1)| Mainstream Support | 2026-01-30     | 2027-03-02        | Ineligible |
 | [5.0.x](https://www.nuget.org/packages/NServiceBus.SagaAudit/5.0.3)| Mainstream Support | 2024-04-16     | 2028-01-29        | 2030-01-29 |
 | [4.0.x](https://www.nuget.org/packages/NServiceBus.SagaAudit/4.0.2)| Extended Support | 2022-11-17     | 2026-04-16        | 2028-04-16 |
 
