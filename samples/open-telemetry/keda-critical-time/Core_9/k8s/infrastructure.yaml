@@ -24,7 +24,7 @@ spec:
         ports:
         - containerPort: 5672
         - containerPort: 15672
-        # Not rabbitmq-diagnostics: run as root before the broker starts, it creates an Erlang cookie the broker cannot read
+        # rabbitmq-diagnostics as a probe can crash the broker during startup
         readinessProbe:
           tcpSocket:
             port: 5672
