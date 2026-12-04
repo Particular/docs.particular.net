@@ -12,11 +12,14 @@ class LoadGenerator(IMessageSession messageSession, ILogger<LoadGenerator> logge
     {
         logger.LogInformation("Sending {MessagesPerSecond} messages per second", MessagesPerSecond);
 
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1.0 / MessagesPerSecond));
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
 
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
-            await messageSession.Send(new ProcessOrder { OrderId = Guid.NewGuid() }, stoppingToken);
+            var sends = Enumerable.Range(0, MessagesPerSecond)
+                .Select(_ => messageSession.Send(new ProcessOrder { OrderId = Guid.NewGuid() }, stoppingToken));
+
+            await Task.WhenAll(sends);
         }
     }
 }

@@ -125,7 +125,7 @@ kind delete cluster --name nservicebus-keda
 
 ### Load
 
-The sender sends messages at a constant rate:
+Once per second, the sender sends a batch of messages concurrently, so the rate holds even when individual sends are slow:
 
 snippet: load-generator
 
