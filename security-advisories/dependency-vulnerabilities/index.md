@@ -4,6 +4,8 @@ reviewed: 2026-07-31
 suppressRelated: true
 ---
 
+* [GHSA-f7vh-h5g3-7jrh (2026-12-04)](ghsa-f7vh-h5g3-7jrh.md)
+  * Microsoft Security Advisory CVE-2026-120006 - Aspire Elevation of Privilege Vulnerability
 * [GHSA-846f-f764-76mx (2026-10-28)](ghsa-846f-f764-76mx.md)
   * Microsoft Security Advisory CVE-2026-84008 - .NET Denial of Service Vulnerability
 * [GHSA-2fmv-rv2c-59x7 (2026-10-28)](ghsa-2fmv-rv2c-59x7.md)
