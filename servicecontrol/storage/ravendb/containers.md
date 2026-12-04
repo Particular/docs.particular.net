@@ -59,7 +59,7 @@ A volume must be mounted to `/var/lib/ravendb/data` to provide persistent storag
 > [!NOTE]
 > RavenDB has specific requirements about the types of storage it supports. See the [RavenDB deployment storage considerations documentation](https://ravendb.net/docs/article-page/6.2/csharp/start/installation/deployment-considerations#storage-considerations) for more information.
 > 
-> If these storage requirements can't be met, an external RavenDB server can be used starting with ServiceControl version 6.0.
+> If these storage requirements can't be met, an external RavenDB server can be used or consider using a different [storage](/servicecontrol/storage/index.md).
 
 ## Additional settings
 
