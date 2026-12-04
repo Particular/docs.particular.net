@@ -22,6 +22,7 @@ Initially, it can be challenging to decide which queuing technology is best for 
 - [Azure Service Bus](/transports/azure-service-bus/)
 - [Azure Queue Storage](/transports/azure-storage-queues/)
 - [Amazon SQS](/transports/sqs/)
+- [Google Pub/Sub](/transports/google-pub-sub/)
 - [RabbitMQ](/transports/rabbitmq/)
 - [SQL Server](/transports/sql/)
 - [PostgreSQL](/transports/postgresql/)

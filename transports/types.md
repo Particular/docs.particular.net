@@ -35,6 +35,7 @@ Broker transports include:
 - [PostgreSQL](/transports/postgresql/)
 - [RabbitMQ](/transports/rabbitmq/)
 - [IBM MQ](/transports/ibmmq/)
+- [Google Pub/Sub](/transports/google-pub-sub/)
 
 ## Unicast-only transports
 
@@ -61,3 +62,4 @@ Multicast-enabled transports include:
 - [Amazon SQS version 5 and above](/transports/sqs/)
 - [Azure Queue Storage version 10 and above](/transports/azure-storage-queues/)
 - [IBM MQ](/transports/ibmmq/)
+- [Google Pub/Sub](/transports/google-pub-sub/)

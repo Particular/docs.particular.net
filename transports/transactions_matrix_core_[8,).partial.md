@@ -5,6 +5,7 @@
 | [SQL Server](/transports/sql/transactions.md) | &#10004; | &#10004; | &#10004; | &#10004; |
 | [RabbitMQ](/transports/rabbitmq/transactions-and-delivery-guarantees.md) | &#10006; | &#10006; | &#10004; | &#10006; |
 | [Amazon SQS](/transports/sqs/transaction-support.md) | &#10006; | &#10006; | &#10004; | &#10004; |
+| [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md) | &#10006; | &#10006; | &#10004; | &#10004; |
 | [Azure Queue Storage](/transports/azure-storage-queues/transaction-support.md)| &#10006; | &#10006; | &#10004; | &#10004; |
 | [Azure Service Bus](/transports/azure-service-bus/transaction-support.md) | &#10006; | &#10004; | &#10004; | &#10004; |
 | [IBM MQ](/transports/ibmmq/transactions.md) | &#10006; | &#10004; | &#10004; | &#10004; |

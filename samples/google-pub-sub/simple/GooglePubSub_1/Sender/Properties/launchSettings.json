@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "Sender": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "PUBSUB_EMULATOR_HOST": "localhost:8085"
+      }
+    }
+  }
+}
