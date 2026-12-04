@@ -228,7 +228,7 @@ Azure Queue Storage does not support native querying of metrics. Use [audit and 
 
 ### Google Pub/Sub
 
-ServiceControl does not collect usage data directly from Google Pub/Sub. Use [audit and monitoring data](#audit-and-monitoring-data) instead.
+ServiceControl does not collect usage data directly from Google Pub/Sub. Call `endpointConfiguration.ReportUsageInformationToServiceControl()` on every endpoint, so that each endpoint reports its own usage. Alternatively, use [audit and monitoring data](#audit-and-monitoring-data).
 
 ## Audit and monitoring data
 
