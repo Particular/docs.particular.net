@@ -62,6 +62,15 @@
   NugetOrder:
     - NServiceBus.Transport.IBMMQ
 
+- Key: GooglePubSub
+  Name: Google Pub/Sub Transport
+  DocsUrl: /transports/google-pub-sub
+  GitHubOwner: Particular
+  Category: Transport
+  ProjectUrl: https://github.com/Particular/NServiceBus.Transport.GooglePubSub
+  NugetOrder:
+    - NServiceBus.Transport.GooglePubSub
+
 - Key: ASB
   Name: Azure Service Bus Transport (Legacy)
   DocsUrl: /transports/azure-service-bus

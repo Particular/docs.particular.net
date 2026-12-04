@@ -1035,6 +1035,18 @@
       Title: Local development
     - Url: transports/sqs/troubleshooting
       Title: Troubleshooting
+  - Title: Google Pub/Sub
+    Articles:
+    - Url: transports/google-pub-sub
+      Title: Google Pub/Sub transport
+    - Url: transports/google-pub-sub/configuration
+      Title: Configuration
+    - Url: transports/google-pub-sub/topology
+      Title: Topology
+    - Url: transports/google-pub-sub/transaction-support
+      Title: Transaction support and recoverability
+    - Url: transports/google-pub-sub/operations-scripting
+      Title: Operations and scripting
 
 - Name: Persistence
   Topics:
