@@ -48,6 +48,13 @@ Some of these tasks apply to every endpoint. The rest are best reviewed from the
 * [Scripting](/transports/sqs/operations-scripting.md)
 * [Troubleshooting](/transports/sqs/troubleshooting.md)
 
+### [Google Pub/Sub Transport](/transports/google-pub-sub/)
+
+* [Scripting](/transports/google-pub-sub/operations-scripting.md)
+* [Permissions](/transports/google-pub-sub/operations-scripting.md#permissions)
+* [Subscription retention](/transports/google-pub-sub/topology.md#subscription-retention)
+* [Dead-letter topics](/transports/google-pub-sub/topology.md#dead-letter-topics)
+
 ### [RabbitMQ Transport](/transports/rabbitmq/)
 
 * [Routing topology](/transports/rabbitmq/routing-topology.md)
