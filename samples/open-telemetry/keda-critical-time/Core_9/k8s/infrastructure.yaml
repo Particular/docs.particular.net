@@ -1,0 +1,86 @@
+# RabbitMQ and Prometheus, configured for local use only: no authentication, no persistent storage
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nservicebus-keda
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq
+  namespace: nservicebus-keda
+spec:
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:4-management
+        ports:
+        - containerPort: 5672
+        - containerPort: 15672
+        # rabbitmq-diagnostics as a probe can crash the broker during startup
+        readinessProbe:
+          tcpSocket:
+            port: 5672
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: nservicebus-keda
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+  - name: amqp
+    port: 5672
+  - name: management
+    port: 15672
+---
+# startcode prometheus-otlp-receiver
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: nservicebus-keda
+spec:
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v3.16.0
+        args:
+        - --config.file=/etc/prometheus/prometheus.yml
+        - --web.enable-otlp-receiver
+        ports:
+        - containerPort: 9090
+        readinessProbe:
+          httpGet:
+            path: /-/ready
+            port: 9090
+# endcode
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: nservicebus-keda
+spec:
+  selector:
+    app: prometheus
+  ports:
+  - name: http
+    port: 9090
