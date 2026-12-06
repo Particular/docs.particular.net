@@ -16,7 +16,7 @@ The transport supports the following [`TransportTransactionMode` levels](/transp
 
 Pub/Sub cannot acknowledge a received message and send messages in one atomic operation. The `SendsAtomicWithReceive` and `TransactionScope` modes are therefore not available, and selecting one of them throws an exception.
 
-In both supported modes, the transport delivers each message at least once. An endpoint can process a message, and send its outgoing messages, more than once. Enable the [Outbox](/nservicebus/outbox/) to deduplicate messages, or make every message handler idempotent.
+In both supported modes, the transport delivers each message at least once. An endpoint can process a message, and send its outgoing messages, more than once. In `ReceiveOnly` mode, enable the [Outbox](/nservicebus/outbox/) to deduplicate messages, or make every message handler idempotent. In `None` mode, make every message handler idempotent; the Outbox is not supported.
 
 ## Receive only
 

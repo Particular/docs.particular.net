@@ -3,15 +3,15 @@
     "Name": "All",
     "Projects": [
       {
-        "Path": "Billing\Billing.csproj",
+        "Path": "Billing\\Billing.csproj",
         "Action": "Start"
       },
       {
-        "Path": "Shipping\Shipping.csproj",
+        "Path": "Shipping\\Shipping.csproj",
         "Action": "Start"
       },
       {
-        "Path": "Publisher\Publisher.csproj",
+        "Path": "Publisher\\Publisher.csproj",
         "Action": "Start"
       }
     ]
