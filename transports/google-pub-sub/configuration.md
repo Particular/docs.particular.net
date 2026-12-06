@@ -99,7 +99,9 @@ One endpoint uses one address for all of its connections.
 
 ## Publish batching
 
-The transport sends outgoing messages to Pub/Sub in batches, with one batch for each destination topic. It sends a batch as soon as one of these limits is reached:
+The transport sends outgoing messages to Pub/Sub in batches, with one batch for each destination topic. This is separate from [batched message dispatch](/nservicebus/messaging/batched-dispatch.md). NServiceBus hands the outgoing messages of one incoming message to the transport together, and the transport adds each message to the batch of its destination topic. A batch can contain messages from several incoming messages, and the outgoing messages of one incoming message can go out in several batches.
+
+The transport sends a batch as soon as one of these limits is reached:
 
 - `PublishBatchMaxMessages`: the number of messages in the batch
 - `PublishBatchMaxBytes`: the total size of the messages in the batch, in bytes
