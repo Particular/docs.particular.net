@@ -106,3 +106,15 @@ Give a header that only marks a message a value that is not empty. Code that rea
 Pub/Sub accepts at most 100 attributes for each message, with a name of at most 256 bytes and a value of at most 1,024 bytes. When the headers of a message exceed one of these limits, the transport sends the headers that do not fit inside the message body. The receiving endpoint gets them as normal headers.
 
 Headers that travel in the body count toward the Pub/Sub limit of 10 MB for each message. Sending a message whose body and headers together exceed that limit fails with an exception. Large header values, such as long exception stack traces on failed messages, therefore reduce the space available for the message body.
+
+### Reading messages without NServiceBus
+
+A consumer that reads a subscription without NServiceBus must check each message for the `NServiceBus.Transport.GooglePubSub.OverflowHeadersLength` attribute. When the attribute is present:
+
+1. Read its value, a decimal number, as a length in bytes.
+2. Parse that many bytes from the start of the message data as a UTF-8 JSON object. Each property is a header name with its string value.
+3. Use the remaining bytes as the message body.
+
+Without the attribute, the attributes are the headers and the message data is the body. The same header can be an attribute in one message and in the body of another, so do not rely on finding a header among the attributes.
+
+A message sent with a [time to be received](#time-to-be-received) also carries the `NServiceBus.Transport.GooglePubSub.TimeToBeReceived` attribute. The transport uses it to discard expired messages. Other consumers can ignore it.
