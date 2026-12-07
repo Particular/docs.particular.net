@@ -19,7 +19,9 @@ snippet: opentelemetry-enabletracing-all-sources
 
 All three sources report version `0.1.0` in version 10, and `1.0.0` when the version 11 behavior is enabled. Use the version to tell the two sets of span names and tags apart.
 
-Subscribing to `NServiceBus.Core.Handler` without subscribing to `NServiceBus.Core` suppresses handler spans - `Activity.Current` inside handlers and behaviors becomes the pipeline span. This enables a flattened trace view where handler work appears directly on the process span.
+When the version 11 behavior is enabled, subscribing to `NServiceBus.Core` without subscribing to `NServiceBus.Core.Handler` suppresses handler spans. `Activity.Current` inside a handler is then the process span. This enables a flattened trace view where handler work appears directly on the process span.
+
+Subscribing to `NServiceBus.Core.Handler` without subscribing to `NServiceBus.Core` emits no handler spans, because NServiceBus starts a handler span only inside a process span.
 
 ### Version 11 behavior opt-in
 
