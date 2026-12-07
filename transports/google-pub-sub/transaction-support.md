@@ -88,7 +88,7 @@ This has the following effects:
 - The endpoint measures the difference between its own clock and the Pub/Sub clock, and corrects the current time for it. The correction is accurate to about 1 second, and a difference of less than 1 second is not corrected. Do not use a time to be received of only a few seconds.
 - The endpoint measures the difference while it receives messages. The first messages after the endpoint starts are checked against the clock of the receiving machine alone. When that clock is ahead of the Pub/Sub clock, those messages are discarded early. When it is behind, they are processed after they should have expired. Synchronize the clock of every machine that hosts an endpoint.
 - The check runs on every delivery. A message that fails and is retried is discarded when its time to be received passes before a retry.
-- An expired message stays in the subscription, and uses its storage, until an endpoint receives it.
+- An expired message stays in the subscription, and uses its storage, until an endpoint receives it and discards it.
 - A message moved to the error queue, and an audited copy, do not keep the time to be received of the original message.
 
 ## Message headers
