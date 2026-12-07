@@ -320,7 +320,11 @@ The headers are:
 * [`traceparent`](https://www.w3.org/TR/trace-context/#traceparent-header)
 #end-if
 * [`tracestate`](https://www.w3.org/TR/trace-context/#tracestate-header)
-* [`baggage`](https://www.w3.org/TR/baggage/#baggage-http-header-format)
+* [`baggage`](https://www.w3.org/TR/baggage/#baggage-http-header-format) - the baggage of the activity that sent the message
+
+#if-version [10.3,)
+Receivers read `tracestate` and `baggage` only from a message that also carries `NServiceBus.TraceParent` or `traceparent`. See [OpenTelemetry](/nservicebus/operations/opentelemetry.md) for details.
+#end-if
 
 #if-version [10.3,)
 ### NServiceBus.TraceParent
