@@ -16,7 +16,7 @@ ServiceControl supports the SQL Server versions that are in mainstream support; 
 
 ## Prepare the database
 
-Create a database before configuring the instance as ServiceControl does not create the database. Setup creates the instance's schema if it does not exist. If the identity that runs setup cannot create schemas, create the schema in advance and grant that identity rights on it. Error and Audit instances can use the same database but not the same schema; see [sharing a database](/servicecontrol/storage/#sharing-a-database).
+Create a database before configuring the instance, because ServiceControl does not create the database. Setup creates the instance's schema if it does not exist. If the identity that runs setup cannot create schemas, create the schema in advance and grant that identity rights on it. Error and Audit instances can use the same database but not the same schema; see [sharing a database](/servicecontrol/storage/#sharing-a-database).
 
 > [!IMPORTANT]
 > SQL Server Full-Text Search must be installed on the server. Error and Audit instance setup fail without it. The `mcr.microsoft.com/mssql/server` container images do not include it; on Linux, including custom container images, install the `mssql-server-fts` package as described in [Install SQL Server Full-Text Search on Linux](https://learn.microsoft.com/en-us/sql/linux/install-upgrade/setup-full-text-search).
@@ -64,7 +64,7 @@ SERVICECONTROL_MESSAGEBODY_FILESYSTEM_STORAGEPATH=/var/servicecontrol/bodies
 SERVICECONTROL_ERRORRETENTIONPERIOD=15
 ```
 
-See the [Error instance settings reference](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage) for the complete reference.
+See the [Error instance settings](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage) for the complete reference.
 
 To share the ingestion load across several processes, see [Scaling out error ingestion](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md). Workers use this instance's database, schema, and message body store, and only this instance runs setup.
 
@@ -95,7 +95,7 @@ SERVICECONTROL_AUDIT_MESSAGEBODY_FILESYSTEM_STORAGEPATH=/var/servicecontrol/audi
 SERVICECONTROL_AUDIT_AUDITRETENTIONPERIOD=30
 ```
 
-See the [Audit instance settings reference](/servicecontrol/audit-instances/configuration.md#sql-server-and-postgresql-storage) for the complete reference.
+See the [Audit instance settings](/servicecontrol/audit-instances/configuration.md#sql-server-and-postgresql-storage) for the complete reference.
 
 ## Run setup
 
