@@ -58,7 +58,7 @@ Session-enabled endpoints don't support `TransportTransactionMode.None`. The end
 
 Immediate retries are supported and don't break the processing order.
 
-[Delayed retries](/nservicebus/recoverability/#delayed-retries) would break the processing order, so session-enabled endpoints don't support them. The endpoint fails to start unless delayed retries are [disabled](/nservicebus/recoverability/configure-delayed-retries.md#disabling-through-code).
+[Delayed retries](/nservicebus/recoverability/#delayed-retries) work by acknowledging the failing incoming message and sending a copy of the message with a retry delay back to the incoming queue to retry at a later point. In a session-enabled endpoint, this would break processing order and therefore is not supported. The endpoint fails to start unless delayed retries are [disabled](/nservicebus/recoverability/configure-delayed-retries.md#disabling-through-code).
 
 This applies only to delayed retries. Session-enabled endpoints support [delayed delivery](/nservicebus/messaging/delayed-delivery.md), including [saga timeouts](/nservicebus/sagas/timeouts.md).
 
