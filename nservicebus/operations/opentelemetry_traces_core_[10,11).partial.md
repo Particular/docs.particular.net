@@ -27,13 +27,7 @@ Some OpenTelemetry behaviors change in version 11. Version 10 keeps the version 
 
 snippet: opentelemetry-v11-behavior-switch
 
-The switch can also be set without code. With an environment variable:
-
-```text
-DOTNET_NServiceBus_Core_OpenTelemetry_UseV11Behavior=true
-```
-
-Or in the project file:
+The switch can also be set without code, in the project file:
 
 ```xml
 <ItemGroup>
