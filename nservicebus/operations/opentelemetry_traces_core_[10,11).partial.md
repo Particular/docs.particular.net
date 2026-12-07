@@ -293,7 +293,7 @@ Including trace information in the log entries enables correlating failing spans
 
 #### Exception recording mode
 
-The `ExceptionRecordingMode` property on `InstrumentationOptions` controls whether the exception details are also recorded in the trace. It does not affect logging.
+The exception recording mode controls whether the exception details are also recorded in the trace. It does not affect logging.
 
 | Mode | Exception details in the trace |
 |---|---|
@@ -303,22 +303,18 @@ The `ExceptionRecordingMode` property on `InstrumentationOptions` controls wheth
 > [!NOTE]
 > The [OpenTelemetry semantic conventions for exceptions](https://opentelemetry.io/docs/specs/semconv/exceptions/exceptions-logs/) are moving exception details from span events to log records. NServiceBus follows this transition. In version 11, exception details are recorded only in the log. See the [version 10 to 11 upgrade guide](/nservicebus/upgrades/10to11/).
 
-`Logs` mode avoids storing the exception details twice. It is a good fit when log aggregation is the primary tool for investigating failures, or when span event storage is expensive or not supported by the observability backend. To use it, configure `ExceptionRecordingMode`:
+`Logs` mode avoids storing the exception details twice. It is a good fit when log aggregation is the primary tool for investigating failures, or when span event storage is expensive or not supported by the observability backend.
 
-```csharp
-var options = endpointConfiguration.Tracing();
-options.ExceptionRecordingMode = ExceptionRecordingMode.Logs;
-```
+The mode is set with the [`OTEL_SEMCONV_EXCEPTION_SIGNAL_OPT_IN`](https://opentelemetry.io/docs/specs/semconv/exceptions/exceptions-logs/) environment variable, which is part of the standard OpenTelemetry transition mechanism from span events to log records. There is no API to set the mode in code. Operators can change the mode per environment through deployment configuration, without a code change.
 
-#### Environment variable override
-
-The exception recording mode can also be set with the [`OTEL_SEMCONV_EXCEPTION_SIGNAL_OPT_IN`](https://opentelemetry.io/docs/specs/semconv/exceptions/exceptions-logs/) environment variable, which is part of the standard OpenTelemetry transition mechanism from span events to log records. The environment variable takes precedence over the value configured in code, so operators can change the mode per environment through deployment configuration, without a code change or redeploy.
-
-| Environment variable value | Equivalent `ExceptionRecordingMode` |
+| Environment variable value | Mode |
 |---|---|
+| Not set | `SpanAndLogs` |
 | `logs` | `Logs` |
 | `logs/dup` | `SpanAndLogs` |
 
-When the environment variable is not set, the value configured in code is used, defaulting to `SpanAndLogs`. Any other value is ignored without a warning, and the value configured in code is used.
+Any other value is ignored without a warning, and the `SpanAndLogs` mode is used.
+
+When the [version 11 behavior](#traces-version-11-behavior-opt-in) is enabled, the mode is always `Logs` and the environment variable has no effect.
 
 See the [OpenTelemetry samples](/samples/open-telemetry/) for instructions on how to send trace information to different tools.
