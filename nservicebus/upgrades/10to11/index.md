@@ -258,7 +258,7 @@ If an endpoint must keep a specific host identifier beyond version 11, configure
 
 Version 11 changes what the OpenTelemetry instrumentation of NServiceBus emits. Span names, the parent of the process span, the span status, some span attributes, the baggage wire format, the meter name, several metric instruments and tags, and the exception recording mode all change. These changes break dashboards, alerts and queries that match on the old output.
 
-All the changes below are available on version 10 behind a single opt-in switch, so the new output can be adopted and verified before the upgrade to version 11. The default trace mode for published events is the one exception: it has its own option, described in [Published events continue the trace](#opentelemetry-published-events-continue-the-trace).
+All the changes below are available in version 10.3 and later behind a single opt-in switch, so the new output can be adopted and verified before the upgrade to version 11. The default trace mode for published events is the one exception: it has its own option, described in [Published events continue the trace](#opentelemetry-published-events-continue-the-trace).
 
 ### Adopting the new behavior on version 10
 
@@ -278,8 +278,8 @@ Or via MSBuild in the project file:
 
 | NServiceBus version | Behaviors available | Default | App switch |
 |:-:|:-:|:-:|:-:|
-| 10.x before the switch | version 10 only | version 10 | - |
-| 10.x with the switch | version 10 + version 11 | version 10 | Can opt in |
+| < 10.3 | version 10 only | version 10 | - |
+| >= 10.3 && < 11.0 | version 10 + version 11 | version 10 | Can opt in |
 | >= 11.0 | version 11 only | version 11 | - |
 
 The switch enables/disables all the changes at once. The switch is read once, before the endpoint starts, and applies to the whole process, so two endpoints in one process cannot use different modes.
@@ -534,7 +534,7 @@ Dashboards, alerts, and queries that read the `exception` span event must switch
 
 In version 10, the receiver of a published event starts a new trace, with a link to the publish span. In version 11, the receiver continues the trace by default: the process span is a child of the publish span. Sent messages continue the trace in both versions.
 
-This change is not part of the `UseV11Behavior` switch, because version 11 keeps the option. To adopt the version 11 default on version 10, set it in code:
+This change is not part of the `UseV11Behavior` switch, because version 11 keeps the option. To adopt the version 11 default in version 10.3 and later, set it in code:
 
 ```csharp
 var tracing = endpointConfiguration.Tracing();
