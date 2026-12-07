@@ -26,7 +26,7 @@ To drop the tag on version 10, use an OpenTelemetry view.
 
 #### Default behavior
 
-NServiceBus emits its core metrics from the `NServiceBus.Core.Pipeline.Incoming` meter, version `0.4.0`.
+NServiceBus emits its core metrics from the `NServiceBus.Core.Pipeline.Incoming` meter, version `0.4.0`. Before version 10.3, the meter version is `0.2.0`.
 
 #### Version 11 behavior
 
@@ -74,6 +74,8 @@ An OpenTelemetry view on the `MeterProvider` overrides these boundaries.
 NServiceBus metrics do not include an endpoint name tag. The endpoint is identified by the `service.name` attribute of the OpenTelemetry resource, which the application sets when it configures the OpenTelemetry SDK. The resource applies to the whole process, so this identifies the endpoint only when the process hosts a single endpoint. The `nservicebus.queue` tag correlates measurements with the queue that the endpoint receives from. See the [Prometheus and Grafana sample](/samples/open-telemetry/prometheus-grafana/#identifying-the-endpoint) for an example.
 
 #if-version [10,11)
+The `nservicebus.messaging.active_messages`, `nservicebus.messaging.deserialize_time`, `nservicebus.messaging.serialize_time`, `nservicebus.sagas.fetch_time`, `nservicebus.outbox.duplicates`, `nservicebus.outbox.fetch_time`, `nservicebus.outbox.store_time`, and `nservicebus.persistence.commit_time` instruments are available in version 10.3 and later.
+
 Meter source `NServiceBus.Core.Pipeline.Incoming`, version `0.4.0`, or `NServiceBus.Core`, version `1.0.0`, when the version 11 behavior is enabled:
 #end-if
 #if-version [11,)
@@ -94,7 +96,7 @@ Meter source `NServiceBus.Core`, version `1.0.0`:
 - [`nservicebus.messaging.critical_time`](/monitoring/metrics/definitions.md#metrics-captured-critical-time) - The time between when a message is sent and when it is fully processed
 - [`nservicebus.messaging.active_messages`](/monitoring/metrics/definitions.md#metrics-captured-active-messages) (UpDownCounter) - Number of messages currently being processed by the endpoint. Tags: `nservicebus.queue`, `nservicebus.discriminator`, `nservicebus.enclosed_message_types`
 - [`nservicebus.messaging.deserialize_time`](/monitoring/metrics/definitions.md#metrics-captured-deserialization-time) - The time in seconds for deserializing an incoming message. Tags: `nservicebus.queue`, `nservicebus.discriminator`, `nservicebus.enclosed_message_types`, `error.type`
-- [`nservicebus.messaging.serialize_time`](/monitoring/metrics/definitions.md#metrics-captured-serialization-time) - The time in seconds for serializing an outgoing message. Tags: `nservicebus.message_type`, `error.type`
+- [`nservicebus.messaging.serialize_time`](/monitoring/metrics/definitions.md#metrics-captured-serialization-time) - The time in seconds for serializing an outgoing message. Tags: `nservicebus.queue`, `nservicebus.discriminator`, `nservicebus.message_type`, `error.type`
 - [`nservicebus.recoverability.immediate`](/monitoring/metrics/definitions.md#metrics-captured-immediate-retries) - Total number of immediate retries requested
 - [`nservicebus.recoverability.delayed`](/monitoring/metrics/definitions.md#metrics-captured-delayed-retries) - Total number of delayed retries requested
 - [`nservicebus.recoverability.error`](/monitoring/metrics/definitions.md#metrics-captured-moved-to-error-queue) - Total number of messages sent to the error queue
