@@ -1,7 +1,7 @@
 ---
 title: Messaging Bridge
 summary: Connect endpoints in a system that use different transports with the messaging bridge
-reviewed: 2025-06-13
+reviewed: 2026-12-07
 component: Bridge
 related:
  - samples/bridge/simple
@@ -63,7 +63,7 @@ The life cycle of the bridge is managed by the .NET Generic Host. For details, s
 partial: errors
 
 > [!NOTE]
-> The messages in the `bridge.error` queue are not compatible with ServiceControl at this moment.
+> ServiceControl can't process messages in the `bridge.error` queue, because the bridge records the original queue in the `NServiceBus.MessagingBridge.FailedQ` header instead of `NServiceBus.FailedQ`.
 
 ## Consistency
 
