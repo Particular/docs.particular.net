@@ -133,24 +133,19 @@ An empty `ttl` means that the subscription never expires.
 
 ## Permissions
 
-The credentials of the endpoint need the following [IAM permissions](https://docs.cloud.google.com/pubsub/docs/access-control), whether or not installers are enabled:
+The credentials of the endpoint need the following [IAM permissions](https://docs.cloud.google.com/pubsub/docs/access-control):
 
-| Operation | Permission | Granted on |
+| Permission | Granted on | Needed for |
 |:---|:---|:---|
-| Sending and publishing messages | `pubsub.topics.publish` | The topic of each destination queue and each published event, including the error queue and the audit queue |
-| Receiving messages | `pubsub.subscriptions.consume` | Each subscription of the endpoint |
-| Starting an endpoint that receives messages | `pubsub.subscriptions.list` | The project |
-| Starting the endpoint, and subscribing to an event | `pubsub.subscriptions.get` | Each subscription of the endpoint |
-| Subscribing to an event when the subscription does not exist | `pubsub.subscriptions.create` and `pubsub.topics.attachSubscription` | The project, and the event topic |
-| Unsubscribing from an event | `pubsub.subscriptions.delete` | The event subscription |
-
-With installers enabled, the endpoint also needs:
-
-| Operation | Permission | Granted on |
-|:---|:---|:---|
-| Starting the endpoint | `pubsub.topics.create` and `pubsub.subscriptions.create` | The project |
-| Starting the endpoint | `pubsub.topics.attachSubscription` | The topic of each queue that installers create |
-| Starting the endpoint, publishing, and subscribing | `pubsub.topics.get` | Each event topic the endpoint declares, maps, publishes to, or subscribes to |
+| `pubsub.topics.publish` | The topic of each destination queue and each published event, including the error queue and the audit queue | Sending and publishing messages |
+| `pubsub.subscriptions.consume` | Each subscription of the endpoint | Receiving messages |
+| `pubsub.subscriptions.list` | The project | Starting an endpoint that receives messages |
+| `pubsub.subscriptions.get` | Each subscription of the endpoint | Starting the endpoint, and subscribing to an event |
+| `pubsub.subscriptions.create` | The project | Subscribing to an event when the subscription does not exist, and starting the endpoint with installers enabled |
+| `pubsub.topics.attachSubscription` | Each event topic, and with installers enabled, the topic of each queue that installers create | Subscribing to an event when the subscription does not exist, and starting the endpoint with installers enabled |
+| `pubsub.subscriptions.delete` | The event subscription | Unsubscribing from an event |
+| `pubsub.topics.create` | The project | Starting the endpoint with installers enabled |
+| `pubsub.topics.get` | Each event topic the endpoint declares, maps, publishes to, or subscribes to | Starting the endpoint, publishing, and subscribing, with installers enabled |
 
 When a permission is missing, Pub/Sub rejects the operation, and the operation throws an `RpcException` with the status `PermissionDenied`. An endpoint that is not allowed to receive from a subscription logs an error and raises a [critical error](configuration.md#connection-failures) after the time set in `TimeToWaitBeforeTriggeringCircuitBreaker`.
 
@@ -163,7 +158,7 @@ The predefined [Pub/Sub roles](https://docs.cloud.google.com/iam/docs/roles-perm
 | Pub/Sub Publisher (`roles/pubsub.publisher`) | `pubsub.topics.publish` |
 | Pub/Sub Subscriber (`roles/pubsub.subscriber`) | `pubsub.subscriptions.consume` and `pubsub.topics.attachSubscription` |
 | Pub/Sub Viewer (`roles/pubsub.viewer`) | `pubsub.topics.get`, `pubsub.subscriptions.get`, and `pubsub.subscriptions.list` |
-| Pub/Sub Editor (`roles/pubsub.editor`) | All permissions in the tables above |
+| Pub/Sub Editor (`roles/pubsub.editor`) | All permissions in the table above |
 
 Choose the roles by what the endpoint does:
 
