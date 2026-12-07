@@ -203,22 +203,22 @@ A recoverability span covers the recoverability decision and carrying out the ac
 
 ### Span names
 
-In version 10, NServiceBus uses generic operation names for spans, such as `process message` and `publish event`. When the version 11 behavior is enabled, the names follow the OpenTelemetry messaging semantic convention format `{operation} {target}`. The target is the queue for receive and recoverability spans, and the message type name for outgoing spans:
+In version 10, NServiceBus uses generic operation names for spans, such as `process message` and `publish event`. When the version 11 behavior is enabled, the names follow the OpenTelemetry messaging semantic convention format `{operation} {target}`. The target is the queue for receive and recoverability spans, and the message type name for outgoing spans. Send and reply spans also name the destination queue:
 
 | Operation | Version 10 | Version 11 |
 |---|---|---|
 | Process | `process message` | `process {receiveAddress}` |
-| Send | `send message` | `send message {MessageType}` |
+| Send | `send message` | `send {MessageType} to {destination}` |
 | Publish | `publish event` | `publish {EventType}` |
-| Reply | `reply` | `reply {MessageType}` |
-| Subscribe | `subscribe event` | `subscribe event {EventType}` |
-| Unsubscribe | `unsubscribe event` | `unsubscribe event {EventType}` |
+| Reply | `reply` | `reply {MessageType} to {destination}` |
+| Subscribe | `subscribe event` | `subscribe {EventType}` |
+| Unsubscribe | `unsubscribe event` | `unsubscribe {EventType}` |
 | Immediate retry | `immediate retry` | `immediate retry {receiveAddress}` |
 | Delayed retry | `delayed retry` | `delayed retry {receiveAddress}` |
 | Move to error | `move to error` | `move to {errorQueue}` |
 | Discard | `discard` | `discard` |
 
-A subscribe span for several event types lists the type names separated by spaces. Message type names are short names, not full type names.
+A subscribe span for several event types lists the type names separated by spaces. Message type names are short names, not full type names. A send or reply span name includes the destination only when the message is routed to exactly one destination. See the [version 10 to 11 upgrade guide](/nservicebus/upgrades/10to11/#opentelemetry-span-names) for details.
 
 ### Dispatching events
 
