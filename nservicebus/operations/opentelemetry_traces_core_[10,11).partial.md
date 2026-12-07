@@ -250,6 +250,21 @@ Custom `RecoverabilityAction` and `AuditAction` implementations that forward the
 
 In version 10, NServiceBus uses a custom propagator. Propagation moves to the built-in .NET `DistributedContextPropagator` when the version 11 behavior is enabled, and the custom propagator is removed in version 11. The `baggage` header format changes with it. See the [version 10 to 11 upgrade guide](/nservicebus/upgrades/10to11/) for the serialization details and for the effect on a rolling upgrade.
 
+#### Trace state
+
+The `tracestate` header carries vendor data about the trace, for example a sampling decision. NServiceBus sends the trace state of the current activity with a message and applies it to the process span on receive. A message that starts a new trace, for example a delayed message, gets no trace state, because the value belongs to the trace that recorded it. With the version 11 behavior, the link to the span of the sender carries it.
+
+NServiceBus reads the trace state and the baggage of a message only when the message also carries NServiceBus trace context, that is a `NServiceBus.TraceParent` or a `traceparent` header.
+
+#### Baggage
+
+The `baggage` header carries key and value pairs of the application, for example a tenant identifier. NServiceBus sends the baggage of the current activity with a message and applies it to the process span on receive, on every transport. Baggage follows the message, so a message that starts a new trace keeps it.
+
+Read baggage with `Activity.Current.GetBaggageItem` and set it with `Activity.Current.SetBaggage`. The `Baggage` API of the `OpenTelemetry.Api` package is a separate store that NServiceBus does not read or write.
+
+> [!NOTE]
+> Baggage travels with every message to every receiver, including subscribers, the audit queue and the error queue, and it is never removed along a conversation. Keep it to a few small values and do not put sensitive data in it. Other systems may drop baggage above the W3C limits of 64 members and 8,192 bytes.
+
 ### Span status
 
 NServiceBus sets the span status to `Ok` when an operation completes without an error. 
