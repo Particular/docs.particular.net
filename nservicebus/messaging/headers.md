@@ -308,9 +308,7 @@ The NServiceBus version number.
 
 ## OpenTelemetry-related headers
 
-These headers are added when [OpenTelemetry](/nservicebus/operations/opentelemetry.md) is enabled for an endpoint, in accordance with the [W3C Trace Context specification](https://www.w3.org/TR/trace-context). They are written for messages sent through the outgoing pipeline. Messages forwarded to the error queue, audit queue, or a delayed retry keep the values of the original message.
-
-The headers are:
+These headers are added when [OpenTelemetry](/nservicebus/operations/opentelemetry.md) is enabled for an endpoint, in accordance with the [W3C Trace Context specification](https://www.w3.org/TR/trace-context):
 
 #if-version [10,)
 * `NServiceBus.TraceParent` - in version 10.3 and later
@@ -323,7 +321,12 @@ The headers are:
 * [`baggage`](https://www.w3.org/TR/baggage/#baggage-http-header-format) - the baggage of the activity that sent the message
 
 #if-version [10,)
-In version 10.3 and later, receivers read `tracestate` and `baggage` only from a message that also carries `NServiceBus.TraceParent` or `traceparent`. See [OpenTelemetry](/nservicebus/operations/opentelemetry.md) for details.
+In version 10.3 and later:
+
+* The headers are written for messages sent through the outgoing pipeline. Messages forwarded to the error queue, the audit queue, or a delayed retry keep the values of the original message.
+* Receivers read `tracestate` and `baggage` only from a message that also carries `NServiceBus.TraceParent` or `traceparent`.
+
+The format of the `baggage` value and the validation of the `tracestate` value depend on whether the endpoint uses the default behavior or the version 11 behavior. See [context propagation](/nservicebus/operations/opentelemetry.md#traces-context-propagation) for details.
 #end-if
 
 #if-version [10,)
