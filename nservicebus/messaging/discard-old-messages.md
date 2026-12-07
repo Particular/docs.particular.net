@@ -78,7 +78,7 @@ The Azure transports evaluate the TTBR for a message only when the client reques
 
 ### Google Pub/Sub transport
 
-The Google Pub/Sub transport evaluates the TTBR when an endpoint receives the message. It compares the current time, corrected for clock skew, with the time Pub/Sub published the message. Expired messages stay in the subscription until an endpoint receives them. See [time to be received](/transports/google-pub-sub/transaction-support.md#time-to-be-received) for details.
+The Google Pub/Sub transport evaluates the TTBR when an endpoint receives the message. It compares the current time, corrected for clock skew, with the time Pub/Sub published the message. Expired messages stay in the subscription until they are received by an endpoint and discarded. See [time to be received](/transports/google-pub-sub/transaction-support.md#time-to-be-received) for details.
 
 ### SQL transport
 
