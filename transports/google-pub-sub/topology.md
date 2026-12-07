@@ -188,12 +188,7 @@ Set up the following for a dead-letter topic to work:
 
 ## Resource names
 
-Queue names, topic IDs, and subscription IDs must follow the Pub/Sub [resource name rules](https://docs.cloud.google.com/pubsub/docs/pubsub-basics#resource_names):
-
-- 3 to 255 characters
-- Start with a letter
-- Contain only letters, numbers, and the characters `-`, `_`, `.`, `~`, `+`, and `%`
-- Not start with `goog`
+Queue names, topic IDs, and subscription IDs must follow the Pub/Sub [resource name rules](https://docs.cloud.google.com/pubsub/docs/pubsub-basics#resource_names).
 
 The transport throws an `ArgumentException` that names the invalid ID. For a queue, a declared event, and a mapped topic, this happens when the endpoint is configured or started. For the default topic of another event, it happens when the event is published or subscribed to.
 
