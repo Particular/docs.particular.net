@@ -1,6 +1,6 @@
 ### Trace sources
 
-NServiceBus emits spans from three ActivitySources:
+In version 10.3 and later, NServiceBus emits spans from three ActivitySources. Earlier versions emit all spans from `NServiceBus.Core`.
 
 | Source | Description |
 |---|---|
@@ -25,7 +25,7 @@ Subscribing to `NServiceBus.Core.Handler` without subscribing to `NServiceBus.Co
 
 ### Version 11 behavior opt-in
 
-Some OpenTelemetry behaviors change in version 11. Version 10 keeps the version 10 behavior by default. One AppContext switch enables all of the changes together, so an endpoint can adopt the version 11 telemetry before it upgrades:
+Some OpenTelemetry behaviors change in version 11. Version 10 keeps the version 10 behavior by default. In version 10.3 and later, one AppContext switch enables all of the changes together, so an endpoint can adopt the version 11 telemetry before it upgrades:
 
 snippet: opentelemetry-v11-behavior-switch
 
@@ -167,7 +167,7 @@ If no listener is subscribed to the SDK's ActivitySource, no SDK span exists and
 
 When a message is delayed - whether by explicit delay (`SendOptions.DelayDeliveryWith`), saga timeout, or delayed retry - a new linked trace is started at delivery time by default. This reflects that the receive operation happens at a different moment in time than the send or retry decision.
 
-The trace behavior for each category of delayed message is configurable independently:
+In version 10.3 and later, the trace behavior for each category of delayed message is configurable independently:
 
 ```csharp
 var options = endpointConfiguration.Tracing();
@@ -186,7 +186,7 @@ options.Recoverability.DelayedRetryTraceMode = TraceMode.ContinueExisting;
 
 ### Recoverability spans
 
-When a message cannot be processed successfully, NServiceBus emits a recoverability span from the `NServiceBus.Core.Recoverability` ActivitySource. The span carries a `nservicebus.recoverability_action` tag indicating the outcome:
+In version 10.3 and later, when a message cannot be processed successfully, NServiceBus emits a recoverability span from the `NServiceBus.Core.Recoverability` ActivitySource. The span carries a `nservicebus.recoverability_action` tag indicating the outcome:
 
 | Tag value | Meaning |
 |---|---|
@@ -229,11 +229,11 @@ These events are emitted in version 10. They are not emitted when the version 11
 
 NServiceBus propagates the [W3C Trace Context](https://www.w3.org/TR/trace-context/) and [W3C Baggage](https://www.w3.org/TR/baggage/) headers between endpoints.
 
-In addition to the W3C `traceparent` header, NServiceBus writes the context of the send or publish span to the `NServiceBus.TraceParent` header. Transport SDKs that emit their own spans overwrite `traceparent` on the message with the context of their native send span, and the NServiceBus-specific header keeps the NServiceBus send span reachable for the receiver. Receivers use `NServiceBus.TraceParent` when present and fall back to `traceparent`, so messages from endpoints on versions that only write the W3C header continue the trace as before.
+In version 10.3 and later, in addition to the W3C `traceparent` header, NServiceBus writes the context of the send or publish span to the `NServiceBus.TraceParent` header. Transport SDKs that emit their own spans overwrite `traceparent` on the message with the context of their native send span, and the NServiceBus-specific header keeps the NServiceBus send span reachable for the receiver. Receivers use `NServiceBus.TraceParent` when present and fall back to `traceparent`, so messages from endpoints on versions that only write the W3C header continue the trace as before.
 
 #### Which messages carry trace context
 
-Only messages that flow through the outgoing pipeline - sends, publishes, replies, and delayed messages - receive the context of the current activity. Messages that NServiceBus forwards on behalf of a received message keep the trace headers of that message unchanged:
+In version 10.3 and later, only messages that flow through the outgoing pipeline - sends, publishes, replies, and delayed messages - receive the context of the current activity. Messages that NServiceBus forwards on behalf of a received message keep the trace headers of that message unchanged:
 
 - Messages moved to the error queue
 - Delayed retries
@@ -250,7 +250,7 @@ In version 10, NServiceBus uses a custom propagator. Propagation moves to the bu
 
 The `tracestate` header carries vendor data about the trace, for example a sampling decision. NServiceBus sends the trace state of the current activity with a message and applies it to the process span on receive. A message that starts a new trace, for example a delayed message, gets no trace state, because the value belongs to the trace that recorded it. With the version 11 behavior, the link to the span of the sender carries it.
 
-NServiceBus reads the trace state and the baggage of a message only when the message also carries NServiceBus trace context, that is a `NServiceBus.TraceParent` or a `traceparent` header.
+In version 10.3 and later, NServiceBus reads the trace state and the baggage of a message only when the message also carries NServiceBus trace context, that is a `NServiceBus.TraceParent` or a `traceparent` header.
 
 #### Baggage
 
@@ -267,11 +267,11 @@ NServiceBus sets the span status to `Ok` when an operation completes without an 
 
 ### Failed spans and the error.type tag
 
-When an operation fails, NServiceBus sets the status of every span the exception passes through to `Error` and adds an `error.type` tag containing the fully qualified exception type name. For example, an exception thrown by a handler marks the handler span and the process span, and an exception from a send inside a handler also marks the send span. The status and the tag are not exception details, so marking every span does not record the exception more than once.
+When an operation fails, NServiceBus sets the status of every span the exception passes through to `Error`. In version 10.3 and later, it also adds an `error.type` tag containing the fully qualified exception type name. For example, an exception thrown by a handler marks the handler span and the process span, and an exception from a send inside a handler also marks the send span. The status and the tag are not exception details, so marking every span does not record the exception more than once.
 
 ### Exception recording
 
-NServiceBus logs each exception once and, depending on the exception recording mode, records it as an event on the failing span.
+In version 10.3 and later, NServiceBus logs each exception once and, depending on the exception recording mode, records it as an event on the failing span.
 
 #### Logging
 
