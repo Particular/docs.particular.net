@@ -52,6 +52,9 @@ This metric measures the total number of messages that the endpoint has failed t
 
 This metric measures the total number of message processing attempts by the endpoint. An attempt is counted once, when the receive pipeline completes or fails. A failed attempt carries the `error.type` tag. A message that the outbox detects as a duplicate counts as an attempt without `error.type`. An attempt that is canceled, typically at shutdown, counts with `error.type` set to `System.OperationCanceledException`. In NServiceBus version 11, this metric replaces the number of messages pulled from the queue, successfully processed, and failed.
 
+> [!NOTE]
+> Processing attempts are captured through [OpenTelemetry](/nservicebus/operations/opentelemetry.md) only. On NServiceBus version 10, the metric requires version 10.3 or later with the [version 11 behavior](/nservicebus/operations/opentelemetry.md#traces-version-11-behavior-opt-in) enabled. Without the opt-in, an endpoint on version 10 emits the number of messages pulled from the queue, successfully processed, and failed.
+
 ### Critical time
 
 Critical time is the amount of time between when a message is sent and when it is fully processed. It is a sum of the amounts of time it takes to perform all of the following :
