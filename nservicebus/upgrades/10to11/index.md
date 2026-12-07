@@ -268,12 +268,6 @@ Set the following AppContext switch before endpoint startup:
 AppContext.SetSwitch("NServiceBus.Core.OpenTelemetry.UseV11Behavior", true);
 ```
 
-Or via environment variable:
-
-```text
-DOTNET_NServiceBus_Core_OpenTelemetry_UseV11Behavior=true
-```
-
 Or via MSBuild in the project file:
 
 ```xml
