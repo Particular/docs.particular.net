@@ -312,22 +312,24 @@ These headers are added when [OpenTelemetry](/nservicebus/operations/opentelemet
 
 The headers are:
 
-#if-version [10.3,)
-* `NServiceBus.TraceParent`
-* [`traceparent`](https://www.w3.org/TR/trace-context/#traceparent-header) - used by the receiver only when a message lacks the `NServiceBus.TraceParent` header
+#if-version [10,)
+* `NServiceBus.TraceParent` - in version 10.3 and later
+* [`traceparent`](https://www.w3.org/TR/trace-context/#traceparent-header) - in version 10.3 and later, used by the receiver only when a message lacks the `NServiceBus.TraceParent` header
 #end-if
-#if-version [,10.3)
+#if-version [,10)
 * [`traceparent`](https://www.w3.org/TR/trace-context/#traceparent-header)
 #end-if
 * [`tracestate`](https://www.w3.org/TR/trace-context/#tracestate-header)
 * [`baggage`](https://www.w3.org/TR/baggage/#baggage-http-header-format) - the baggage of the activity that sent the message
 
-#if-version [10.3,)
-Receivers read `tracestate` and `baggage` only from a message that also carries `NServiceBus.TraceParent` or `traceparent`. See [OpenTelemetry](/nservicebus/operations/opentelemetry.md) for details.
+#if-version [10,)
+In version 10.3 and later, receivers read `tracestate` and `baggage` only from a message that also carries `NServiceBus.TraceParent` or `traceparent`. See [OpenTelemetry](/nservicebus/operations/opentelemetry.md) for details.
 #end-if
 
-#if-version [10.3,)
+#if-version [10,)
 ### NServiceBus.TraceParent
+
+_Added in version 10.3._
 
 The span ID value of the NServiceBus send or publish operation in the same format as W3C `traceparent` header.
 
