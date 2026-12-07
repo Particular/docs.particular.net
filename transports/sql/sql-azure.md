@@ -8,7 +8,7 @@ versions: '[6.0.1,)'
 
 Using the SQL Server transport with Azure SQL allows building messaging systems that provide exactly-once message processing guarantees. The same instance of Azure SQL is used both as an application data store and as messaging infrastructure.
 
-This article discusses throughput characteristics of the SQL Server transport in Azure SQL. Numbers presented here are *rough estimates* of what can be expected when running on Azure SQL. All measurements were made on an [Azure SQL Managed Instance](https://learn.microsoft.com/en-us/azure/sql-database/sql-database-managed-instance) database running in the [vCore General Purpose](https://learn.microsoft.com/en-us/azure/sql-database/sql-database-service-tiers-vcore?tabs=azure-portal) service tier.
+This article discusses throughput characteristics of the SQL Server transport in Azure SQL. Numbers presented here are *rough estimates* of what can be expected when running on Azure SQL. All measurements were made on an [Azure SQL Managed Instance](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview) database running in the [vCore General Purpose](https://learn.microsoft.com/en-us/azure/sql-database/sql-database-service-tiers-vcore?tabs=azure-portal) service tier.
 
 ## Testing methodology
 
