@@ -96,7 +96,7 @@ The subscription ID is the name of the endpoint's input queue, a hyphen, and the
 
 The endpoint creates a missing subscription when it subscribes to the event, whether or not installers are enabled.
 
-When the endpoint starts, it also receives from every existing subscription that has one of its subscription IDs. This includes a subscription for an event that the endpoint has stopped handling. Removing a message handler does not remove the subscription, so [unsubscribe](#events-unsubscribing) or delete the subscription when an endpoint stops handling an event.
+When the endpoint starts, it also receives from every existing subscription on Pub/Sub that has one of its subscription IDs. This includes a subscription for an event that the endpoint has stopped handling. Removing a message handler does not remove the subscription, so [unsubscribe](#events-unsubscribing) or delete the subscription when an endpoint stops handling an event.
 
 ### Unsubscribing
 
