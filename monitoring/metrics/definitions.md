@@ -130,7 +130,7 @@ When the [outbox](/nservicebus/outbox/) is enabled, the following metrics are ca
 Storage session commit time is the amount of time it takes to complete the [synchronized storage session](/nservicebus/handlers/accessing-data.md#synchronized-storage-session).
 
 > [!NOTE]
-> Active messages, deserialization time, serialization time, saga fetch time, the outbox metrics, and storage session commit time are captured through [OpenTelemetry](/nservicebus/operations/opentelemetry.md) only, starting with NServiceBus version 10.
+> Active messages, deserialization time, serialization time, saga fetch time, the outbox metrics, and storage session commit time are captured through [OpenTelemetry](/nservicebus/operations/opentelemetry.md) only, starting with NServiceBus version 10.3.
 
 ### Transactional Session metrics
 
