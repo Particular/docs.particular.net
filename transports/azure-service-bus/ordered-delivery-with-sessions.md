@@ -99,4 +99,5 @@ If a logical endpoint needs to process some message types in order while allowin
 
 The two endpoints can also be [hosted in one process](/nservicebus/hosting/core-hosting.md#hosting-multiple-endpoints).
 
-These endpoints should have distinct names, such as `Sales.Ordered` and `Sales.Unordered`. However, they will be treated as a single logical endpoint for licensing purposes and will count as one licensed endpoint.
+These endpoints will be treated as a single logical endpoint for licensing purposes. Therefore, their names should reflect this to make it easy to identify related queues during renewal. 
+To that end,  it is recommended to use the `.Ordered` suffix for session-enabled endpoints that also have an unordered endpoint.
