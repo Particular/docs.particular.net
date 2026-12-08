@@ -1,7 +1,7 @@
 ---
 title: Transport configuration
 summary: ServiceControl can be configured to use one of the supported message transports, which are configured for each instance type
-reviewed: 2026-11-17
+reviewed: 2026-12-08
 component: ServiceControl
 ---
 
@@ -22,6 +22,7 @@ The value for the `TransportType` settings can be any of the following:
 | [SQL Server](#sql) | `SQLServer` |
 | [PostgreSQL](#postgresql) | `PostgreSQL` |
 | [IBM MQ](#ibm-mq) | `IBMMQ` |
+| [Google Pub/Sub](#google-pubsub) | `GooglePubSub` |
 | [Microsoft Message Queuing (MSMQ)](#msmq) | `MSMQ` |
 
 ## Azure Service Bus
@@ -299,6 +300,56 @@ mq://admin:passw0rd@mq-server.example.com:1414/QM1?channel=APP.SVRCONN&topicpref
 ```
 
 See the [IBM MQ transport connection settings](/transports/ibmmq/connection-settings.md) for details on individual settings.
+
+## Google Pub/Sub
+
+### Connection string
+
+The connection string accepts these keys, and all of them are optional:
+
+| Key | Maps to |
+|-|-|
+| `ProjectId` | The transport's [`ProjectId`](/transports/google-pub-sub/configuration.md#project) |
+| `ResourceNamePrefix` | The transport's [`ResourceNamePrefix`](/transports/google-pub-sub/configuration.md#resource-name-prefix) |
+| `ServiceEndpoint` | The transport's [`ServiceEndpoint`](/transports/google-pub-sub/configuration.md#service-endpoint) |
+| `EmulatorDetection` | The transport's [`EmulatorDetection`](/transports/google-pub-sub/configuration.md#emulator) |
+
+Without `ProjectId`, the transport reads the `GOOGLE_CLOUD_PROJECT` or `GCLOUD_PROJECT` environment variable, then the Google Cloud metadata server. The metadata server only answers on a Google Cloud resource, so set `ProjectId`, or one of the environment variables, on an instance that does not run on Google Cloud.
+
+### Credentials
+
+ServiceControl uses [Application Default Credentials (ADC)](/transports/google-pub-sub/configuration.md#credentials) for every instance. Credentials cannot be placed in the connection string.
+
+An instance that runs as a Windows service needs the `GOOGLE_APPLICATION_CREDENTIALS` environment variable set, to the service account or the machine, as a system environment variable. Credentials created by `gcloud auth application-default login` are stored for the signed-in user and are not visible to a Windows service.
+
+### Resource name prefix
+
+Set the same `ResourceNamePrefix` on ServiceControl and on every endpoint. Endpoints and ServiceControl use the prefix to build the same topic names; with different prefixes, endpoints send failed and audited messages to topics ServiceControl does not read.
+
+Endpoints that subscribe to [ServiceControl's integration events](/servicecontrol/contracts.md) must also use the same prefix.
+
+### Permissions
+
+[Setup](/servicecontrol/queues.md#queue-setup) creates the topics and subscriptions each instance needs. At run time, an instance lists the project's subscriptions, reads and consumes its own, and publishes to the topics of the queues it sends to. See the transport's [permissions](/transports/google-pub-sub/operations-scripting.md#permissions) for the roles each operation needs.
+
+### Emulator
+
+For local development, point an instance at the [Pub/Sub emulator](/transports/google-pub-sub/configuration.md#emulator) by setting the connection string to `EmulatorDetection=EmulatorOnly` and the `PUBSUB_EMULATOR_HOST` environment variable to the emulator's address. Do not use the emulator in production.
+
+### Behavior and limitations
+
+* ServiceControl uses `ReceiveOnly`, the strongest [transaction mode](/transports/google-pub-sub/transaction-support.md) the transport supports. The retry dequeuer requests `SendsAtomicWithReceive` and falls back to `ReceiveOnly`, so forwarding a retried message and acknowledging its staged copy are separate operations, and a retry can forward a message twice.
+* After turning on [`EnableExternalIntegrationsPublishing`](/servicecontrol/servicecontrol-instances/configuration.md#host-settings-servicecontrolenableexternalintegrationspublishing), run setup again so it creates the topics of the integration events.
+* The transport drops headers with an empty value, including a header a user empties while [editing a failed message](/servicepulse/intro-editing-messages.md).
+* A subscription keeps messages for 7 days by default. A failed or audited message that waits in the error or audit queue longer than that, for example while an instance is down, is lost.
+* The Monitoring instance reports no [queue length](/monitoring/metrics/definitions.md#metrics-captured-queue-length) for this transport.
+* ServiceControl has no broker query for usage reporting on this transport. See [usage reporting setup](/servicepulse/usage-reporting-setup.md#connection-setup-google-pubsub).
+
+### Example connection string
+
+```text
+ProjectId=<PROJECTID>;ResourceNamePrefix=<PREFIX>;ServiceEndpoint=<HOST:PORT>;EmulatorDetection=<ProductionOnly|EmulatorOnly|EmulatorOrProduction>
+```
 
 ## MSMQ
 

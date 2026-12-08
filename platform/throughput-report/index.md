@@ -1,7 +1,7 @@
 ---
 title: Usage Report Requirements
 summary: Minimal setup required for generating a usage report for licensing of the Particular Service Platform.
-reviewed: 2026-10-27
+reviewed: 2026-12-08
 related:
   - nservicebus/licensing
   - servicepulse/usage-reporting-with-servicepulse
@@ -28,7 +28,7 @@ ServiceControl can be installed in the following ways, each running ServicePulse
 - [Windows](#windows-installation), using the ServiceControl Management Utility or PowerShell
 
 > [!NOTE]
-> When installing ServiceControl, a connection string to a [transport](/transports/) is required. Since this may differ in format from the native connection string for the underlying queuing technology, please check the associated `Configuration` or `Connection Settings` page for your selected transport.
+> When installing ServiceControl, a connection string to a [transport](/transports/) is generally required. Since this may differ in format from the native connection string for the underlying queuing technology, please check the associated `Configuration` or `Connection Settings` page for your selected transport.
 >
 > - [Azure Service Bus](/transports/azure-service-bus/configuration.md)
 > - [Azure Queue Storage](/transports/azure-storage-queues/configuration.md)
@@ -36,6 +36,7 @@ ServiceControl can be installed in the following ways, each running ServicePulse
 > - [RabbitMQ](/transports/rabbitmq/connection-settings.md)
 > - [SQL Server](/transports/sql/connection-settings.md)
 > - [PostgreSQL](/transports/postgresql/connection-settings.md)
+> - [Google Pub/Sub](/transports/google-pub-sub/configuration.md)
 
 ## Container Installation
 

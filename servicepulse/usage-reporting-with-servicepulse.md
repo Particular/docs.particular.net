@@ -1,7 +1,7 @@
 ---
 title: Usage reporting with ServicePulse
 summary: Use ServicePulse to view usage and download a report for licensing NServiceBus
-reviewed: 2026-09-27
+reviewed: 2026-12-08
 redirects:
 - nservicebus/usage
 - servicepulse/usage
@@ -35,7 +35,7 @@ Changes made to the endpoint type are automatically saved for future reporting, 
 
 For [NServiceBus transports](./../transports) that allow querying the broker, there may be additional information on the `Detected Broker Queues` tab. These are queues detected on the broker that cannot be automatically linked to an NServiceBus endpoint. These queues will be included in the usage report, but their corresponding endpoints can also be [marked to indicate their type](#endpoint-type-indicators).
 
-This feature will not be displayed for non-broker transports like MSMQ and Azure Queue Storage.
+This feature will not be displayed for [transports without a broker query](/servicepulse/usage-reporting-setup.md#audit-and-monitoring-data).
 
 ## Downloading a usage report
 
