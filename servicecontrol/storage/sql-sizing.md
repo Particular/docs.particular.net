@@ -77,6 +77,22 @@ Managed database services set I/O, memory, and log throughput limits by tier. Ch
 - In Azure Database for PostgreSQL flexible server, the IOPS available are the lower of the compute size's limit and the storage's limit. Larger compute sizes allow more IOPS, and storage IOPS depend on the disk type and size, or on provisioned IOPS.
 - In Amazon RDS, the IOPS available are likewise the lower of the instance class's limit and the storage's limit, and storage IOPS depend on the volume type and size, or on provisioned IOPS.
 
+### Scaling up during upgrades
+
+Some ServiceControl upgrades add or rebuild database indexes. The instance applies these changes during setup, before it starts ingesting again. On a large database, each index build reads the whole table, so on a tier with limited I/O the upgrade can take a long time. To shorten it:
+
+1. Before upgrading, move the database to a tier with more vCores and I/O.
+2. Upgrade the instance.
+3. When the upgrade has finished, move the database back to its original tier. With SQL Server, if the upgrade rebuilt the full-text index, wait until the index has been populated as well. The population runs in the background after the instance starts, and searches miss older messages until it finishes.
+
+To check the full-text population in SQL Server, run the following query against the instance's table. It returns `0` when the population has finished. For an Audit instance, use `AuditMessages` in the instance's schema (`sc_audit` by default). For an Error instance, use `FailedMessages` in the instance's schema (the connection's default schema, usually `dbo`).
+
+```sql
+SELECT OBJECTPROPERTYEX(OBJECT_ID('sc_audit.AuditMessages'), 'TableFullTextPopulateStatus');
+```
+
+Changing the tier can briefly disconnect the database, and in Azure Database for PostgreSQL flexible server, changing the compute size restarts the server. Change it while the instance is stopped, or expect a short interruption.
+
 ## Signs that the database is under-sized
 
 For both instance types:
