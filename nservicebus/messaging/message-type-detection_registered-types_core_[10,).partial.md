@@ -1,3 +1,1 @@
 Registered message types are the message types that the endpoint knows about, for example the message types of [registered message handlers](/nservicebus/handlers-and-sagas-registration.md) and the message types that [assembly scanning](/nservicebus/hosting/assembly-scanning.md) finds.
-
-In version 10.3 and later, types registered with `AddMessageType<TMessage>()` are registered message types too. NServiceBus does not load types by name when the endpoint runs in strict registered-only mode, which is on when assembly scanning is disabled and the endpoint is published with trimming or Native AOT.
