@@ -113,8 +113,11 @@ A consumer that reads a subscription without NServiceBus must check each message
 
 1. Read its value, a decimal number, as a length in bytes.
 2. Parse that many bytes from the start of the message data as a UTF-8 JSON object. Each property is a header name with its string value.
-3. Use the remaining bytes as the message body.
+3. Combine those headers with the other attributes, except `NServiceBus.Transport.GooglePubSub.OverflowHeadersLength`. When a header is in both, use the value from the JSON object.
+4. Use the remaining bytes as the message body.
 
 Without the attribute, the attributes are the headers and the message data is the body. The same header can be an attribute in one message and in the body of another, so do not rely on finding a header among the attributes.
+
+When the transport cannot read a message, it moves the message to the error queue and renames the attribute to `NServiceBus.Transport.GooglePubSub.UnreadableOverflowHeadersLength`. The data of that copy still starts with the headers the transport could not read, and the attribute gives their length.
 
 A message sent with a [time to be received](#time-to-be-received) also carries the `NServiceBus.Transport.GooglePubSub.TimeToBeReceived` attribute. The transport uses it to discard expired messages. Other consumers can ignore it.

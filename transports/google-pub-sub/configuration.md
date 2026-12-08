@@ -72,7 +72,7 @@ The credential needs the [permissions](operations-scripting.md#permissions) for 
 
 `EmulatorDetection` controls whether the transport connects to Google Cloud or to the [Pub/Sub emulator](https://docs.cloud.google.com/pubsub/docs/emulator). The address of the emulator comes from the `PUBSUB_EMULATOR_HOST` environment variable, for example `localhost:8085`.
 
-The transport passes the setting to the Google client library, which decides where to connect. For the behavior of each value, see [`EmulatorDetection`](https://docs.cloud.google.com/dotnet/docs/reference/Google.Api.Gax/latest/Google.Api.Gax.EmulatorDetection) in the Google API reference. The library also checks `ServiceEndpoint` and a registered [credential](#credentials) against the setting.
+The transport passes the setting to the Google client library, which decides where to connect. For the behavior of each value, see [`EmulatorDetection`](https://docs.cloud.google.com/dotnet/docs/reference/Google.Api.Gax/latest/Google.Api.Gax.EmulatorDetection) in the Google API reference. The library also applies the setting to `ServiceEndpoint` and to a registered [credential](#credentials), which that page does not describe: `EmulatorOnly` throws when either is set, and `EmulatorOrProduction` ignores both while `PUBSUB_EMULATOR_HOST` is set.
 
 When the setting conflicts with the environment or with those settings, the library throws an `InvalidOperationException` when the transport creates a Pub/Sub client. An endpoint that receives messages then fails to start.
 
