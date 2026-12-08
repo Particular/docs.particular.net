@@ -74,6 +74,8 @@ The transport does not support [delayed delivery](/nservicebus/messaging/delayed
 
 Delayed retries do not use delayed delivery and are [supported](#retries-delayed-retries).
 
+To request delayed delivery support, describe the delays and storage your system needs on the [feature request](https://github.com/Particular/NServiceBus.Transport.GooglePubSub/issues/62).
+
 ## Time to be received
 
 The transport supports [time to be received](/nservicebus/messaging/discard-old-messages.md). Pub/Sub does not expire individual messages, so the receiving endpoint enforces it.

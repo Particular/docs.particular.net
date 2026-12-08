@@ -23,6 +23,7 @@ Choose this transport for systems that run on Google Cloud and do not need [dela
 |Time to be received        |Supported, [enforced by the receiving endpoint](transaction-support.md#time-to-be-received)
 |Large message bodies       |Up to 10 MB for each message, including its headers. Use the [claim check pattern](/nservicebus/messaging/claimcheck/) for larger bodies
 |Scale-out                  |Competing consumer
+|Message ordering           |Not guaranteed. The transport does not use Pub/Sub [ordering keys](https://docs.cloud.google.com/pubsub/docs/ordering)
 |Scripted Deployment        |Supported using [gcloud or Terraform](operations-scripting.md#provisioning-without-installers)
 |Installers                 |Optional
 |ServiceControl             |Supported

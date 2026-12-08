@@ -193,3 +193,9 @@ Queue names, topic IDs, and subscription IDs must follow the Pub/Sub [resource n
 The transport throws an `ArgumentException` that names the invalid ID. For a queue, a declared event, and a mapped topic, this happens when the endpoint is configured or started. For the default topic of another event, it happens when the event is published or subscribed to.
 
 Endpoint names become queue names, so choose endpoint names that follow these rules. The default topic ID of an event contains the full type name. For a generic event type, or a type with a long name, [map the event](#events-mapping-events-to-topics) to a valid topic ID.
+
+## Resource counts
+
+An endpoint uses one topic and one subscription for each queue, including the error queue it sends to, one topic for each event type it publishes or subscribes to, and one subscription for each event it subscribes to. All of them count toward the Pub/Sub [quotas and limits](https://docs.cloud.google.com/pubsub/quotas) of the project.
+
+Reading, creating, and deleting topics and subscriptions count toward the quota for administrator operations. This matters when many endpoints start or subscribe at the same time.
