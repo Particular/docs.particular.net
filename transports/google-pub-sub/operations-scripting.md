@@ -186,12 +186,12 @@ With enforce-in-transit, Pub/Sub rejects publish and receive requests that arriv
 
 Set [`ServiceEndpoint`](configuration.md#service-endpoint) to the locational endpoint of an allowed region, such as `us-central1-pubsub.googleapis.com:443`. The transport uses it for sending, receiving, and creating resources.
 
-An endpoint with installers disabled that runs outside Google Cloud and uses the global endpoint starts, but cannot send or receive messages:
+An endpoint with installers disabled starts, but cannot send or receive messages, when its requests reach a Pub/Sub server in a region that the topic does not allow, for example through the global endpoint:
 
 - Sending and publishing throw an `RpcException` with the status `FailedPrecondition` and the detail "The topic's message storage policy requires enforcement in transit, but the Publish request was received by a Pub/Sub server in a non-allowed region."
 - Receiving fails with the status `FailedPrecondition` and the detail "The subscription's topic's message storage policy requires enforcement in transit, but the subscribe request was received by a Pub/Sub server in a non-allowed region." The endpoint logs an error for each subscription, keeps reconnecting, and raises a [critical error](configuration.md#connection-failures) after the time set in `TimeToWaitBeforeTriggeringCircuitBreaker`.
 
-The same rule applies to the gcloud CLI. Pulling messages through the global endpoint, for example to inspect the error queue, fails with `FAILED_PRECONDITION`. Set the `CLOUDSDK_API_ENDPOINT_OVERRIDES_PUBSUB` environment variable to send Pub/Sub commands to the locational endpoint:
+The same rule applies to the gcloud CLI. Pulling messages, for example to inspect the error queue, fails with `FAILED_PRECONDITION` when the request reaches a region that the topic does not allow, which can happen through the global endpoint. Set the `CLOUDSDK_API_ENDPOINT_OVERRIDES_PUBSUB` environment variable to send Pub/Sub commands to the locational endpoint:
 
 ```bash
 CLOUDSDK_API_ENDPOINT_OVERRIDES_PUBSUB=https://us-central1-pubsub.googleapis.com/ \
