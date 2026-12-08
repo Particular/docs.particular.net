@@ -1,87 +1,81 @@
-﻿namespace Core.Container;
+namespace Core.Container;
 
+using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using NServiceBus;
 
 class Usage
 {
-#pragma warning disable CS0618 // Type or member is obsolete
-    void InstancePerCall(EndpointConfiguration endpointConfiguration)
+    async Task RegisterServicesOnHost()
+    {
+        #region RegisterServicesOnHost
+
+        var builder = Host.CreateApplicationBuilder();
+
+        builder.Services.AddSingleton<MyService>();
+
+        var endpointConfiguration = new EndpointConfiguration("Sales");
+        // configure transport, persistence, etc.
+
+        builder.Services.AddNServiceBusEndpoint(endpointConfiguration);
+
+        await builder.Build().RunAsync();
+
+        #endregion
+    }
+
+    void InstancePerCall(HostApplicationBuilder builder)
     {
         #region InstancePerCall
 
-        endpointConfiguration.RegisterComponents(
-            registration: configureComponents =>
-            {
-                configureComponents.AddTransient<MyService>();
-            });
+        builder.Services.AddTransient<MyService>();
 
         #endregion
     }
 
-    void DelegateInstancePerCall(EndpointConfiguration endpointConfiguration)
+    void DelegateInstancePerCall(HostApplicationBuilder builder)
     {
         #region DelegateInstancePerCall
 
-        endpointConfiguration.RegisterComponents(
-            registration: configureComponents =>
-            {
-                configureComponents.AddTransient(serviceProvider => new MyService());
-            });
+        builder.Services.AddTransient(serviceProvider => new MyService());
 
         #endregion
     }
 
-    void InstancePerUnitOfWork(EndpointConfiguration endpointConfiguration)
+    void InstancePerUnitOfWork(HostApplicationBuilder builder)
     {
         #region InstancePerUnitOfWork
 
-        endpointConfiguration.RegisterComponents(
-            registration: configureComponents =>
-            {
-                configureComponents.AddScoped<MyService>();
-            });
+        builder.Services.AddScoped<MyService>();
 
         #endregion
     }
 
-    void DelegateInstancePerUnitOfWork(EndpointConfiguration endpointConfiguration)
+    void DelegateInstancePerUnitOfWork(HostApplicationBuilder builder)
     {
         #region DelegateInstancePerUnitOfWork
 
-        endpointConfiguration.RegisterComponents(
-            registration: configureComponents =>
-            {
-                configureComponents.AddScoped(serviceProvider => new MyService());
-            });
+        builder.Services.AddScoped(serviceProvider => new MyService());
 
         #endregion
     }
 
-    void SingleInstance(EndpointConfiguration endpointConfiguration)
+    void SingleInstance(HostApplicationBuilder builder)
     {
         #region SingleInstance
 
-        endpointConfiguration.RegisterComponents(
-            registration: configureComponents =>
-            {
-                configureComponents.AddSingleton<MyService>();
-            });
+        builder.Services.AddSingleton<MyService>();
 
         #endregion
     }
 
-    void DelegateSingleInstance(EndpointConfiguration endpointConfiguration)
+    void DelegateSingleInstance(HostApplicationBuilder builder)
     {
         #region DelegateSingleInstance
 
-        endpointConfiguration.RegisterComponents(
-            registration: configureComponents =>
-            {
-                configureComponents.AddSingleton(serviceProvider => new MyService());
-            });
+        builder.Services.AddSingleton(serviceProvider => new MyService());
 
         #endregion
     }
-#pragma warning restore CS0618 // Type or member is obsolete
 }

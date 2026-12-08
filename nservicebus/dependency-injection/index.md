@@ -3,7 +3,7 @@ title: Dependency Injection
 summary: NServiceBus automatically registers components, handlers, and sagas.
 component: Core
 isLearningPath: true
-reviewed: 2025-06-17
+reviewed: 2026-12-08
 redirects:
  - nservicebus/containers
  - nservicebus/dependency-injection/msdependencyinjection
