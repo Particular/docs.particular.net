@@ -311,6 +311,10 @@
       Articles:
       - Url: nservicebus/upgrades/community-system-json
         Title: From community package
+    - Title: Protocol Buffers Serializer
+      Articles:
+      - Url: nservicebus/upgrades/community-protobuf
+        Title: From community package
     - Title: Newtonsoft Serializer
       Articles:
       - Url: nservicebus/upgrades/newtonsoft-2to3
@@ -568,6 +572,8 @@
       Title: System.Text.Json
     - Url: nservicebus/serialization/newtonsoft
       Title: Json.NET
+    - Url: nservicebus/serialization/protobuf
+      Title: Protocol Buffers
     - Url: nservicebus/serialization/xml
       Title: Xml
     - Url: nservicebus/serialization/custom-serializer

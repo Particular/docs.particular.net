@@ -22,7 +22,6 @@ redirects:
  - nservicebus/upgrades/messagepack-changes
  - nservicebus/serialization/msgpack
  - nservicebus/serialization/protobufgoogle
- - nservicebus/serialization/protobufnet
  - nservicebus/serialization/utf8json
  - nservicebus/serialization/zeroformatter
  - samples/attachments-fileshare

@@ -374,6 +374,15 @@
   NugetOrder:
     - NServiceBus.Newtonsoft.Json
 
+- Key: ProtoBuf
+  Name: Protocol Buffers Serializer
+  DocsUrl: /nservicebus/serialization/protobuf
+  GitHubOwner: Particular
+  Category: Serializer
+  ProjectUrl: https://github.com/Particular/NServiceBus.ProtoBufNet
+  NugetOrder:
+    - NServiceBus.ProtoBuf
+
 - Key: NHibernate
   Name: NHibernate Persistence
   DocsUrl: /persistence/nhibernate
