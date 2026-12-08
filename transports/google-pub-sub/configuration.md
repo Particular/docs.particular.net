@@ -64,7 +64,7 @@ The transport uses a credential that is registered for [dependency injection](/n
 
 snippet: googlepubsub-credentials
 
-When no credential is registered, the transport uses [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials). They come from the environment of the endpoint, for example from the service account attached to the Google Cloud resource that hosts it.
+When no credential is registered, the transport uses [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials). On Google Cloud, they come from the service account attached to the resource that hosts the endpoint, for example through [Workload Identity Federation for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity), or the service account of a Cloud Run service or a Compute Engine VM. No key file is needed.
 
 The credential needs the [permissions](operations-scripting.md#permissions) for the operations the endpoint performs.
 
