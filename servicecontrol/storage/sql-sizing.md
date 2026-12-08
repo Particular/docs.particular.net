@@ -1,0 +1,100 @@
+---
+title: Sizing SQL Server and PostgreSQL storage
+summary: Choose and size a SQL Server or PostgreSQL database for ServiceControl Error and Audit instances
+component: ServiceControl
+reviewed: 2026-12-08
+---
+
+With [SQL Server](/servicecontrol/storage/sqlserver/) or [PostgreSQL](/servicecontrol/storage/postgresql/) storage, the database runs on its own server or managed database service, not on the ServiceControl machine. This article covers how to choose between them and how to size the database for Audit and Error instances. For recommendations that apply to every ServiceControl machine, see [ServiceControl hardware considerations](/servicecontrol/servicecontrol-instances/hardware.md).
+
+Audit and Error instances load the database differently:
+
+- An Audit instance ingests a steady stream of messages, often at high rates, and deletes them when the retention period ends. Its database is usually much larger.
+- An Error instance ingests failed messages, which tend to arrive in bursts, for example when a dependency is down. It keeps them until they are retried or archived, and bulk retries read and update many messages at once.
+
+## Database location and operations
+
+* Size, monitor, and back up the database server following the database vendor's guidance, or use a managed database service from the cloud provider.
+* Keep the database close to the ServiceControl instance, in the same region or data center, as every ingested message is written to it.
+* Plan capacity for the [external message body store](/servicecontrol/storage/external-body/) as well as the database.
+* Use [separate databases](/servicecontrol/storage/#sharing-a-database) for Audit and Error instances in production, so that each can be sized for its own load.
+
+## Choosing SQL Server or PostgreSQL
+
+### Audit instances
+
+PostgreSQL is recommended for Audit instances that ingest 100 messages per second or more for sustained periods. At these rates, removing expired audit data takes a large share of the database's I/O, and PostgreSQL does it far more cheaply than SQL Server:
+
+- PostgreSQL stores audit data in daily partitions. The [retention sweep](/servicecontrol/how-purge-expired-data.md) removes expired data by dropping whole partitions, which takes about the same time however many messages a partition holds.
+- SQL Server can't partition the audit tables, because a full-text index can't be aligned with a partition scheme. The retention sweep deletes expired rows in batches, and these deletes compete with ingestion and ServicePulse queries for I/O and transaction log throughput.
+
+Particular Software tested both databases in Azure at a sustained 150 messages per second:
+
+| | Azure Database for PostgreSQL flexible server | Azure SQL Database |
+| --- | --- | --- |
+| Compute | General Purpose, Standard_D2ds_v5: 2 vCores, 8 GiB of memory | General Purpose, standard-series (Gen5), provisioned: 4 vCores |
+| Storage | 500 GiB Premium SSD v2: 12,000 IOPS, 500 MB/s | 400 GB data, 120 GB log |
+| Ingestion | Kept up | Kept up |
+| Retention sweep | Kept up | Fell behind; kept up after the database was moved to a larger tier |
+
+Both databases can sustain this load. PostgreSQL did it on a smaller and less expensive instance. These tests measured ingestion and retention, not ServicePulse query response times. Treat them as a starting point and validate the chosen size with a representative load.
+
+### Error instances
+
+Either database is suitable for Error instances. With both, the retention sweep deletes expired failed messages in batches, so PostgreSQL has no retention advantage here. Choose the database that the team already runs and monitors.
+
+## Sizing an Audit instance database
+
+The database requirements of an Audit instance depend on how many messages it ingests, how long it keeps them, and how they are queried:
+
+- Ingestion rate determines write I/O and transaction log throughput. Each message adds a row, entries in several indexes, and an entry in the full-text index.
+- Data size is approximately messages per day × [retention period](/servicecontrol/audit-instances/configuration.md#data-retention-servicecontrol-auditauditretentionperiod) in days × stored size per message. The stored size includes the headers, the body if it is stored inline, the indexes, and the full-text index. For example, messages with 3.5 KB of headers and a 1.5 KB inline body on average take about 11 KB each in SQL Server. At 50,000 messages per day and a 30-day retention period, that is about 16.5 GB.
+- Memory determines query response times. ServicePulse lists, counts, and searches audit messages across the whole retention period. When the indexes and frequently read data fit in memory, these queries are served from memory. When the database is much larger than the available memory, each query reads from storage, and its response time depends on the storage IOPS.
+
+Retention adds load that differs by database:
+
+- In SQL Server, the hourly retention sweep deletes the rows that expired in the past hour, in addition to the ingestion load. Leave I/O and transaction log headroom for it.
+- In PostgreSQL, the retention sweep drops expired daily partitions, which adds little load.
+
+Message bodies that are binary, or larger than [`MaxBodySizeToStore`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditmaxbodysizetostore), are stored in the [external message body store](/servicecontrol/storage/external-body/#inline-storage-and-compression), not in the database. Headers are always stored in the database.
+
+## Sizing an Error instance database
+
+Size an Error instance database for its peak load:
+
+- Ingestion bursts determine write I/O and transaction log throughput. An outage in one dependency can send thousands of failed messages to the error queue within minutes. If the database can't keep up, the messages wait in the error queue until ingestion catches up. Each failed message adds a row, entries in several indexes and the full-text index, and a row for each failure group it belongs to.
+- Bulk retries read each message in the retried group, together with its body from the database or the external message body store, and update its status. Retrying a group of thousands of messages adds this load on top of ingestion, which may still be running if the failures continue.
+- Data size depends on how many failed messages are kept. Unresolved failed messages are never deleted automatically, so the database grows with the number of failures that nobody has retried or archived. Resolved and archived messages are deleted once the [error retention period](/servicecontrol/servicecontrol-instances/configuration.md#data-retention-servicecontrolerrorretentionperiod) has passed.
+- Memory determines how quickly ServicePulse lists, groups, and searches failed messages, in the same way as for Audit instances.
+
+The hourly retention sweep deletes expired resolved and archived messages in batches, along with their bodies in the external message body store. After a large retry or archive operation, the next sweeps have correspondingly more to delete once the retention period has passed.
+
+## Cloud database services
+
+Managed database services set I/O, memory, and log throughput limits by tier. Check these limits for the chosen tier as well as its storage size, and use provisioned compute. Burstable compute tiers use CPU credits, and sustained Audit ingestion uses them up. They can absorb short Error ingestion bursts, but a long outage or a large bulk retry can also use up the credits.
+
+- In Azure SQL Database, memory, IOPS, and log throughput scale with the number of vCores. In an elastic pool, a per-database vCore limit also limits that database's memory and IOPS.
+- In Azure Database for PostgreSQL flexible server, the IOPS available are the lower of the compute size's limit and the storage's limit. Larger compute sizes allow more IOPS, and storage IOPS depend on the disk type and size, or on provisioned IOPS.
+- In Amazon RDS, the IOPS available are likewise the lower of the instance class's limit and the storage's limit, and storage IOPS depend on the volume type and size, or on provisioned IOPS.
+
+## Signs that the database is under-sized
+
+For both instance types:
+
+- The [SQL storage retention health check](/servicecontrol/servicecontrol-instances/#notifications-health-monitoring-sql-storage-retention) fails: "ServiceControl Retention" for Error instances and "Audit retention" for Audit instances.
+- The audit or error queue keeps growing because ingestion can't keep up. For an Error instance, a queue that grows during a burst and then drains is expected.
+- Database commands fail with timeouts. See [`ServiceControl/Database/CommandTimeout`](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontroldatabasecommandtimeout) for Error instances and [`ServiceControl.Audit/Database/CommandTimeout`](/servicecontrol/audit-instances/configuration.md#sql-server-and-postgresql-storage-servicecontrol-auditdatabasecommandtimeout) for Audit instances.
+- In SQL Server, the database reaches its data I/O, log throughput, or memory limits, and Query Store wait statistics are dominated by buffer I/O or log rate waits.
+- In PostgreSQL, the database reaches its IOPS or memory limits. Use `pg_stat_statements` to find the slowest queries, and the cloud provider's metrics for IOPS.
+
+For Audit instances:
+
+- The database keeps growing after the retention period has passed.
+- ServicePulse is slow to show audit messages, or doesn't show all of them. When an Audit instance doesn't respond in time, the Error instance logs a remote instance timeout and returns only the results it has, with the `X-Particular-Incomplete-Results` response header.
+
+For Error instances:
+
+- ServicePulse is slow to show failed messages or failure groups.
+- Bulk retries take a long time to start or to finish.
+
+Raising the query timeouts lets slow queries finish, so results are complete, but pages stay just as slow. To make them faster, add memory or I/O capacity to the database.

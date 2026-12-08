@@ -1762,6 +1762,8 @@
       Url: servicecontrol/storage/sqlserver
     - Title: PostgreSQL
       Url: servicecontrol/storage/postgresql
+    - Title: Sizing SQL Server and PostgreSQL storage
+      Url: servicecontrol/storage/sql-sizing
     - Title: External message body storage
       Url: servicecontrol/storage/external-body
       Articles:
@@ -1774,6 +1776,8 @@
     - Title: RavenDB
       Url: servicecontrol/storage/ravendb
       Articles:
+      - Title: Hardware
+        Url: servicecontrol/storage/ravendb/hardware
       - Title: RavenDB location
         Url: servicecontrol/storage/ravendb/configure-ravendb-location
       - Title: Accessing ServiceControl database

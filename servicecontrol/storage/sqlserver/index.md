@@ -5,7 +5,7 @@ reviewed: 2026-10-29
 component: ServiceControl
 ---
 
-From ServiceControl 7, Error and Audit instances can use SQL Server instead of [RavenDB storage](/servicecontrol/storage/ravendb/). Select SQL Server when an instance should use an existing SQL Server deployment. Storage is configured separately for each instance.
+From ServiceControl 7, Error and Audit instances can use SQL Server instead of [RavenDB storage](/servicecontrol/storage/ravendb/). Select SQL Server when an instance should use an existing SQL Server deployment. Storage is configured separately for each instance. To size the database, see [sizing SQL Server and PostgreSQL storage](/servicecontrol/storage/sql-sizing.md). For Audit instances with high message throughput, PostgreSQL is [recommended](/servicecontrol/storage/sql-sizing.md#choosing-sql-server-or-postgresql-audit-instances).
 
 > [!IMPORTANT]
 > When using SQL Server, Error instances require [external message body storage](/servicecontrol/storage/external-body/) in addition to the database, even when message bodies fit inline. Audit instances start without it, but then [do not store large or binary bodies](/servicecontrol/storage/external-body/#storage-providers-servicecontrol-auditmessagebodystoragetype).
