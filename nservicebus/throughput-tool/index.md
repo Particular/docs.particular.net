@@ -1,5 +1,5 @@
 ---
-title: Collecting usage data using legacy Endpoint Throughput Counter tool
+title: Report usage with the legacy Endpoint Throughput Counter tool
 summary: Use the Particular endpoint throughput counter tool to measure the usage of an NServiceBus system.
 reviewed: 2026-07-14
 related:
