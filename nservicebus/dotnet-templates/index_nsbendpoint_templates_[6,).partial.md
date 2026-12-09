@@ -16,7 +16,7 @@ Once the package is installed, the template can be found in the Visual Studio **
 
 After naming the project and selecting a location for it on disk, the **Additional information** screen will allow customizing the template:
 
-![Customizing endpoint properties in the additional information dialog](endpoint-additional-info.png)
+![Customizing endpoint properties in the additional information dialog](endpoint-additional-info-net10.png)
 
 ### Command-line usage
 
