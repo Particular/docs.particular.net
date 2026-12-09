@@ -72,11 +72,11 @@ The hourly retention sweep deletes expired resolved and archived messages in bat
 
 ## Cloud database services
 
-Managed database services set I/O, memory, and log throughput limits by tier. Check these limits for the chosen tier as well as its storage size, and use provisioned compute. Burstable compute tiers use CPU credits, and sustained Audit ingestion uses them up. They can absorb short Error ingestion bursts, but a long outage or a large bulk retry can also use up the credits.
+Managed database services set I/O, memory, and log throughput limits by compute size. Check these limits for the chosen size as well as its storage size, and choose compute that keeps its performance under sustained load. Audit ingestion runs continuously, and an Error instance can stay busy through a long outage or a large bulk retry.
 
-- In Azure SQL Database, memory, IOPS, and log throughput scale with the number of vCores. In an elastic pool, a per-database vCore limit also limits that database's memory and IOPS.
-- In Azure Database for PostgreSQL flexible server, the IOPS available are the lower of the compute size's limit and the storage's limit. Larger compute sizes allow more IOPS, and storage IOPS depend on the disk type and size, or on provisioned IOPS.
-- In Amazon RDS, the IOPS available are likewise the lower of the instance class's limit and the storage's limit, and storage IOPS depend on the volume type and size, or on provisioned IOPS.
+- In Azure SQL Database, use the [provisioned compute tier](https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview?view=azuresql#scenarios), which suits steady usage. In the vCore purchasing model, [memory and IOPS limits rise with the number of vCores](https://learn.microsoft.com/en-us/azure/azure-sql/database/resource-limits-vcore-single-databases?view=azuresql), and so does log throughput, up to a maximum set by the service tier. In an elastic pool, the [per-database vCore limit](https://learn.microsoft.com/en-us/azure/azure-sql/database/resource-limits-vcore-elastic-pools?view=azuresql#database-properties-for-pooled-databases) also limits that database's memory and IOPS.
+- In Azure Database for PostgreSQL flexible server, use the General Purpose or Memory Optimized tier. The [Burstable tier](https://learn.microsoft.com/en-us/azure/postgresql/compute-storage/concepts-compute) uses CPU credits, and Microsoft doesn't recommend it for production workloads. The IOPS available are the lower of the compute size's limit and the storage's limit. Larger compute sizes allow more IOPS, and storage IOPS depend on the disk type and size, or on provisioned IOPS.
+- In Amazon RDS, [burstable T instance classes](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.Types.html) run in Unlimited mode, so sustained load above their baseline CPU is billed as an extra charge. The IOPS available are the lower of the [instance class's limit and the storage's limit](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html), and storage IOPS depend on the volume type and size, or on provisioned IOPS.
 
 ### Scaling up during upgrades
 
