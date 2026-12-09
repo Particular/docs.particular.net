@@ -10,7 +10,7 @@ Each message dispatched from an [Endpoint](/nservicebus/endpoints/) has a global
 Many features take advantage of message identity. For example, the [Outbox](/nservicebus/outbox) uses message identity to deduplicate messages and [recoverability](/nservicebus/recoverability/) uses message identity to keep track of how many times the endpoint has tried to process a message.
 
 > [!NOTE]
-> The identity belongs to the dispatched message, not to each time the message is processed. For example, the message identity of a published event will always be the same for all subscribers. In cases where a unique identity is required for each processing of a message, the name of the processing [logical endpoint](/nservicebus/endpoints/#logical-endpoints) should be combined with the message identity.
+> The identity belongs to the dispatched message, not to each time the message is processed. For example, the message identity of a published event will always be the same for all subscribers. In cases where a unique identity is required for each processing of a message, the name of the processing [logical endpoint](/nservicebus/endpoints/#logical-endpoints) should be combined with the message identity. The [outbox](/nservicebus/outbox/#message-identity) does this to deduplicate messages per endpoint.
 
 ## Specifying message identity
 
