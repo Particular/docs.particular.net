@@ -15,6 +15,8 @@ The endpoint shares these registrations with the rest of the application, such a
 
 snippet: InjectServiceIntoHandler
 
+In version 10.2 and later, a [convention-based handler](/nservicebus/handlers/convention-based.md#handler-structure) can also request services as additional parameters of its `Handle` method. These parameters follow the same service lifetimes as constructor dependencies.
+
 ## Service lifetimes
 
 NServiceBus creates a service scope for each incoming message and disposes the scope when the processing of that message completes. The [service lifetime](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes) of a registration determines which instance a handler receives:
