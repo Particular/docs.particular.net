@@ -60,7 +60,7 @@ Since version 6.22.2, the instance log reports at every start-up:
 - the search engine setting of the database, or that none is set
 - the search engine of each index, and whether it is set on the index or inherited from the database
 - a warning for each index that RavenDB rebuilds because its definition changed, with the differences causing the rebuild
-- a warning for each locked index, and an error when the definition of a locked index changed and, therefore, cannot be deployed
+- a warning for each locked index, or an error when the definition of a locked index changed and therefore cannot be deployed
 
 ## Should existing indexes be migrated?
 
@@ -137,7 +137,7 @@ A locked index is left untouched when ServiceControl recreates its index definit
 > [!WARNING]
 > A locked index does not receive index definition changes from new ServiceControl versions. Before upgrading, check the release notes and the upgrade guide of each new version for changes to the locked indexes. If an index definition changes, unlock the index before upgrading, let ServiceControl update it, and do this migration again for it. See [Unlock locked indexes before upgrading](/servicecontrol/upgrades/#upgrades-that-rebuild-indexes-unlock-locked-indexes-before-upgrading).
 >
-> Prior to 6.22.2, instances don't report locked indexes. An index with lock mode `Locked (ignore)` keeps the old definition without a log message. An index with lock mode `Locked (error)` stops the start-up with a RavenDB exception that does not name the index. From version 6.22.2, the instance logs a warning for each locked index, and a locked index with a changed definition stops the start-up with an error that names the index. Unlock the index to continue and allow ServiceControl to update the index definition. Starting with version 6.21.1, keep migrated indexes unlocked.
+> Prior to 6.22.2, instances do not report locked indexes. An index with lock mode `Locked (ignore)` keeps the old definition without a log message. An index with lock mode `Locked (error)` stops the start-up with a RavenDB exception that does not name the index. From version 6.22.2, the instance logs a warning for each locked index, and a locked index with a changed definition stops the start-up with an error that names the index. Unlock the index to continue and allow ServiceControl to update the index definition. Starting with version 6.21.1, keep migrated indexes unlocked.
 
 ### 5. Restart the instance
 
@@ -174,10 +174,10 @@ On versions 6.20.0 and 6.21.0:
 
 ## Migrating the whole database
 
-Instead of migrating indexes one by one, the database default can be changed so that all indexes, including future ones, use Lucene without locking:
-
 > [!IMPORTANT]
 > On ServiceControl versions 6.20.0 to 6.22.1, this procedure does not work when the default search engine of the RavenDB server is Lucene. RavenDB Studio removes a database setting that matches the server default. ServiceControl then adds the Corax setting again at the next start-up, and an index uses Corax again after a reset or a definition change. Upgrade to version 6.22.2 or later before you use this procedure. From version 6.22.2, ServiceControl no longer writes a database-level search engine setting.
+
+Instead of migrating indexes one by one, the database default can be changed so that all indexes, including future ones, use Lucene without locking:
 
 1. In RavenDB Studio, open **Settings** > **Database Settings** for the ServiceControl database.
 2. Set both `Indexing.Static.SearchEngineType` and `Indexing.Auto.SearchEngineType` to `Lucene` and save.
