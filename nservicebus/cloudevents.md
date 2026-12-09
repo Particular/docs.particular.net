@@ -84,14 +84,14 @@ snippet: cloudevents-json-permissive
 
 ## Message identity
 
-The CloudEvent [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id) becomes the [message identity](/nservicebus/messaging/message-identity.md) of the unwrapped message, in every content mode. Features that use the message identity, such as the [outbox](/nservicebus/outbox/) and [auditing](/nservicebus/operations/auditing.md), see the CloudEvent `id`.
+The CloudEvent [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id) becomes the [message identity](/nservicebus/messaging/message-identity.md) of the unwrapped message, in every content mode. Features that use the message identity, such as the [Outbox](/nservicebus/outbox/) and [auditing](/nservicebus/operations/auditing.md), see the CloudEvent `id`.
 
 NServiceBus expects message identities to be globally unique. The CloudEvents specification requires only the combination of [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1) and `id` to be unique, so two producers can send different events with the same `id`, for example when they use a counter or a business key as the `id`.
 
-When the outbox is enabled, an event whose `id` matches an event from a different `source` that the endpoint has already processed is treated as a duplicate. Its handlers do not run, it is not audited, and it is not moved to the error queue. The only log entry is `Outbox duplicate detected` at the Info level. This applies for as long as the outbox keeps the record of the first event. An event that is delivered again with the same `source` and `id` is deduplicated as expected.
+When the Outbox is enabled, an event whose `id` matches an event from a different `source` that the endpoint has already processed is treated as a duplicate. Its handlers do not run, it is not audited, and it is not moved to the error queue. The only log entry is `Outbox duplicate detected` at the Info level. This applies for as long as the Outbox keeps the record of the first event. An event that is delivered again with the same `source` and `id` is deduplicated as expected.
 
 > [!WARNING]
-> Before enabling the outbox on an endpoint that receives CloudEvents, make sure that every producer sends globally unique `id` values, such as UUIDs. Do not enable the outbox on an endpoint that receives events from producers that reuse `id` values across different sources.
+> Before enabling the Outbox on an endpoint that receives CloudEvents, make sure that every producer sends globally unique `id` values, such as UUIDs. Do not enable the Outbox on an endpoint that receives events from producers that reuse `id` values across different sources.
 
 ## Metrics and logging
 
