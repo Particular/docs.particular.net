@@ -54,7 +54,7 @@ In general, [the smaller the messages](https://particular.net/blog/putting-your-
 For audit messages, lower the [`ServiceControl.Audit/MaxBodySizeToStore`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditmaxbodysizetostore) setting to reduce the size of the data stored in the database. This setting will only reduce load if non-binary [serialization](/nservicebus/serialization/) is used. What happens to larger bodies depends on the storage type:
 
 - With RavenDB storage, larger bodies are not stored, and ServicePulse cannot show the message body for messages that exceed the limit.
-- With SQL Server and PostgreSQL storage, larger bodies are stored in the [external message body store](/servicecontrol/storage/external-body/) instead and remain viewable.
+- With SQL Server and PostgreSQL storage, larger bodies are stored in the [external message body store](/servicecontrol/storage/external-body/) and remain viewable. Their first `MaxBodySizeToStore` bytes are also kept in the database for full-text search. Audit instances without an external store [do not store large or binary bodies](/servicecontrol/storage/external-body/#storage-providers-servicecontrol-auditmessagebodystoragetype).
 
 ### Tune ingestion concurrency and writers
 

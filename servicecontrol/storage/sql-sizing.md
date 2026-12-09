@@ -56,7 +56,7 @@ Retention adds load that differs by database:
 - In SQL Server, the hourly retention sweep deletes the rows that expired in the past hour, in addition to the ingestion load. Leave I/O and transaction log headroom for it.
 - In PostgreSQL, the retention sweep drops expired daily partitions, which adds little load.
 
-Message bodies that are binary, or larger than [`MaxBodySizeToStore`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditmaxbodysizetostore), are stored in the [external message body store](/servicecontrol/storage/external-body/#inline-storage-and-compression), not in the database. Headers are always stored in the database.
+Binary message bodies are stored in the [external message body store](/servicecontrol/storage/external-body/#inline-storage-and-compression), not in the database. Text bodies larger than [`MaxBodySizeToStore`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditmaxbodysizetostore) are stored there too, but their first `MaxBodySizeToStore` bytes are also kept in the database so that full-text search can match them. Count that prefix in the stored size per message. Headers are always stored in the database.
 
 ## Sizing an Error instance database
 
