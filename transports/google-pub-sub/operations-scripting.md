@@ -137,7 +137,7 @@ A Pub/Sub topic can have a [message storage policy](https://docs.cloud.google.co
 
 ### Topics that the transport creates
 
-The transport creates a topic with its ID only. This applies to the topics that installers create and to the event topics that an endpoint creates while it runs. Pub/Sub gives such a topic the [storage policy that the organization policies of the project determine](https://docs.cloud.google.com/pubsub/docs/resource-location-restriction#message_storage_policies_for_new_topics): the Resource Location Restriction policy (`gcp.resourceLocations`) sets the allowed regions, and the Enforce in-transit regions for Pub/Sub messages policy sets enforce-in-transit. Without these organization policies, the topic allows all regions. The topic has no encryption key, so Pub/Sub encrypts its messages with Google's default encryption.
+The transport creates a topic with its ID only. This applies to the topics that installers create and to the event topics that an endpoint creates while it runs. Pub/Sub gives such a topic the [storage policy that the organization policies of the project determine](https://docs.cloud.google.com/pubsub/docs/resource-location-restriction#message_storage_policies_for_new_topics). The Resource Location Restriction policy (`gcp.resourceLocations`) sets the allowed regions. The Enforce in-transit regions for Pub/Sub messages policy sets enforce-in-transit. Without these organization policies, the topic allows all regions. The topic has no encryption key, so Pub/Sub encrypts its messages with Google's default encryption.
 
 Installers do not change a topic that exists. A topic that was created with a storage policy and a key keeps both when an endpoint with installers enabled starts.
 
@@ -172,7 +172,7 @@ Create the subscriptions as described in [using the gcloud CLI](#provisioning-wi
 
 ### Key permissions
 
-Pub/Sub uses the key as the Pub/Sub service agent of the project, `service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com`. Before creating the topics, grant the service agent the Cloud KMS CryptoKey Encrypter/Decrypter role on the key:
+Pub/Sub accesses the key through the Pub/Sub service agent of the project, `service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com`. Before creating the topics, grant the service agent the Cloud KMS CryptoKey Encrypter/Decrypter role on the key:
 
 ```bash
 gcloud kms keys add-iam-policy-binding projects/my-project/locations/us-central1/keyRings/my-key-ring/cryptoKeys/my-key \
