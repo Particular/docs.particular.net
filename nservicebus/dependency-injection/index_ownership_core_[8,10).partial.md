@@ -84,7 +84,7 @@ snippet: DelegateInstancePerCall
 
 #### Instance per unit of work
 
-The instance will be a singleton for the duration of the [unit of work](/nservicebus/pipeline/unit-of-work.md). In practice, this means the processing of a single transport message.
+The instance will be a singleton for the duration of the [unit of work](/nservicebus/pipeline/unit-of-work.md). In practice, this means the processing of a single transport message. Instances that implement `IDisposable` are disposed when the processing of the message completes.
 
 Represented by the enum value `ServiceLifetime.Scoped`.
 

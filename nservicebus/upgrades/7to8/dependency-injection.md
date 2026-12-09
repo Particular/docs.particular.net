@@ -11,13 +11,17 @@ upgradeGuideCoreVersions:
 
 NServiceBus no longer provides adapters for external dependency injection containers. Instead, NServiceBus version 8 provides the ability to use any container that conforms to the `Microsoft.Extensions.DependencyInjection` abstraction.
 
-The following adapter packages will no longer be provided:
+The following packages are no longer needed:
 
-* [Autofac](/nservicebus/dependency-injection/autofac.md)
-* [Castle](/nservicebus/dependency-injection/castlewindsor.md)
-* [StructureMap](/nservicebus/dependency-injection/structuremap.md)
-* [Ninject](/nservicebus/dependency-injection/ninject.md)
-* [Unity](/nservicebus/dependency-injection/unity.md)
+* NServiceBus.Autofac
+* NServiceBus.CastleWindsor
+* NServiceBus.Ninject
+* NServiceBus.Spring
+* NServiceBus.StructureMap
+* NServiceBus.Unity
+* NServiceBus.Extensions.DependencyInjection
+
+The versions of these packages that depend on NServiceBus version 8 contain no functionality. Their APIs are marked as obsolete and cause compilation errors that refer to the externally managed container mode. Remove the package references as part of the upgrade.
 
 Instead of the container adapter packages, use the [NServiceBus.Extensions.Hosting](/nservicebus/hosting/extensions-hosting.md) package. To use a third party dependency injection container refer to the [externally managed container mode](/nservicebus/dependency-injection/?version=core_8#modes-of-operation-externally-managed-mode). See the [migrating to the Generic Host](#microsoft-generic-host) or [migrating to externally managed mode](#externally-managed-container-mode) sections for further information.
 
@@ -32,9 +36,13 @@ The behavior has been aligned with the expectations of the `Microsoft.Extensions
 
 Property injection is not covered by `Microsoft.Extensions.DependencyInjection`. Therefore, the NServiceBus default dependency injection container no longer supports property injection. Property injection might still be supported by the third party containers.
 
+The container adapter packages enabled property injection automatically. After the upgrade, property injection must be configured on the third party container.
+
 ## UseContainer is deprecated
 
 The `UseContainer` API to integrate third party containers with NServiceBus has been removed as it does not align with the `Microsoft.Extensions.DependencyInjection` model. To use a custom dependency injection container with NServiceBus, use the [externally managed container mode](/nservicebus/dependency-injection/?version=core_8#modes-of-operation-externally-managed-mode).
+
+This also applies to the `UseContainer` API of the `NServiceBus.Extensions.DependencyInjection` package. Endpoints that use `EndpointWithExternallyManagedServiceProvider.Create` from that package must change to `EndpointWithExternallyManagedContainer.Create`.
 
 ## RegisterComponents changes
 
@@ -68,6 +76,8 @@ See the following table for recommended replacements. See the [IServiceCollectio
 | `ConfigureComponent<MyService>(DependencyLifecyle.InstancePerCall)`       | `AddTransient<MyService>()`  |
 | `ConfigureComponent<MyService>(DependencyLifecyle.SingleInstance)`        | `AddSingleton<MyService>()`  |
 | `ConfigureComponent<MyService>(DependencyLifecyle.InstancePerUnitOfWork)` | `AddScoped<MyService>()`     |
+
+NServiceBus.Ninject bindings that use `InUnitOfWorkScope()` correspond to `InstancePerUnitOfWork` and become scoped registrations. The `WhenInUnitOfWork()` and `WhenNotInUnitOfWork()` binding conditions are removed with the package.
 
 The former `ConfigureComponents` would automatically register all interfaces of a given type. The `IServiceCollection.Add` method, however, would not do this and all the inherited interfaces must be registered explicitly. The registrations may be forwarded to the inheriting type, for example:
 

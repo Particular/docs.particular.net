@@ -582,22 +582,6 @@
     Articles:
     - Url: nservicebus/dependency-injection
       Title: About NServiceBus and dependency injection
-    - Url: nservicebus/dependency-injection/child-lifetime
-      Title: Child Lifetimes
-    - Url: nservicebus/dependency-injection/extensions-dependencyinjection
-      Title: Microsoft.Extensions.DependencyInjection
-    - Url: nservicebus/dependency-injection/autofac
-      Title: Autofac
-    - Url: nservicebus/dependency-injection/castlewindsor
-      Title: Castle Windsor
-    - Url: nservicebus/dependency-injection/ninject
-      Title: Ninject
-    - Url: nservicebus/dependency-injection/spring
-      Title: Spring
-    - Url: nservicebus/dependency-injection/structuremap
-      Title: StructureMap
-    - Url: nservicebus/dependency-injection/unity
-      Title: Unity
   - Title: Logging
     Articles:
     - Url: nservicebus/logging
