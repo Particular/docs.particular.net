@@ -43,7 +43,7 @@ From a performance perspective, ServiceControl is similar to a database installa
 
 For this reason, it is best to store ServiceControl data on a disk with low latency for I/O operations. RavenDB indexes are continuously updated and keeping them in memory requires significant RAM. Indexes that cannot be stored fully in RAM are more likely to be stale. If full-text indexing is enabled, messages are added to full-text search, which requires the CPU to have sufficient capacity for updating indexes. Full-text search for ServiceControl Error or Audit instances can be configured in the ServiceControl Management Utility.
 
-For more details, see [Hardware Considerations](servicecontrol-instances/hardware.md).
+For more details, see [hardware for RavenDB storage](/servicecontrol/storage/ravendb/hardware.md).
 
 ## Accessing data and audited messages
 

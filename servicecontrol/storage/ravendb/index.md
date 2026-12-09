@@ -13,6 +13,7 @@ When deploying with PowerShell or the ServiceControl Management Utility, Service
 
 ## RavenDB operations
 
+- [Size the machine that runs RavenDB](/servicecontrol/storage/ravendb/hardware.md).
 - [Choose the embedded database location](/servicecontrol/storage/ravendb/configure-ravendb-location.md).
 - [Access the database](/servicecontrol/storage/ravendb/accessing-database.md).
 - [Back up and restore the database](/servicecontrol/storage/ravendb/backup-sc-database.md).

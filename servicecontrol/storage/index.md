@@ -1,7 +1,7 @@
 ---
 title: ServiceControl Storage
 summary: Storage options for ServiceControl Error and Audit instances.
-reviewed: 2026-11-24
+reviewed: 2026-12-08
 component: ServiceControl
 redirects:
   - servicecontrol/ravendb
@@ -19,6 +19,8 @@ SQL Server and PostgreSQL storage, and the `StorageType` setting, are available 
 
 - **RavenDB** needs no separate database server when deploying with PowerShell or the ServiceControl Management Utility, which embed it. It suits teams that do not already run SQL Server or PostgreSQL.
 - **SQL Server** and **PostgreSQL** suit teams that already run, monitor, and back up one of these database servers and want ServiceControl data managed with the same tools.
+
+For Audit instances that ingest 100 messages per second or more for sustained periods, PostgreSQL is recommended over SQL Server. PostgreSQL removes expired audit data by dropping whole partitions, while SQL Server deletes expired rows in batches, which needs considerably more database I/O. See [choosing SQL Server or PostgreSQL for Audit instances](/servicecontrol/storage/sql-sizing.md#choosing-sql-server-or-postgresql-audit-instances) and [sizing SQL Server and PostgreSQL storage](/servicecontrol/storage/sql-sizing.md).
 
 Before choosing SQL Server or PostgreSQL, check how they differ from RavenDB:
 
