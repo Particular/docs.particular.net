@@ -141,6 +141,14 @@ The transport creates a topic with its ID only. This applies to the topics that 
 
 Installers do not change a topic that exists. A topic that was created with a storage policy and a key keeps both when an endpoint with installers enabled starts.
 
+An organization can [require a key for every new Pub/Sub topic](https://docs.cloud.google.com/kms/docs/cmek-org-policy) with the `gcp.restrictNonCmekServices` organization policy. Pub/Sub then rejects a request to create a topic without a key with the status `FailedPrecondition`. A request to create a topic that exists still returns `AlreadyExists`, so an endpoint with installers enabled starts when every topic it creates exists. With installers enabled and a topic missing:
+
+- The endpoint fails to start when the topic of a queue is missing.
+- Subscribing to an event fails when its topic is missing. NServiceBus logs the error, and the endpoint starts without the subscription.
+- Publishing an event throws an `RpcException` with the status `FailedPrecondition` when its topic is missing.
+
+Under this policy, create every topic with a key, including the event topics.
+
 To choose the storage policy and the key of every topic, disable installers and create the topics during deployment, as described in [provisioning without installers](#provisioning-without-installers). With installers disabled, the endpoint does not create topics.
 
 ### Creating topics with a storage policy and a key
@@ -186,7 +194,7 @@ With enforce-in-transit, Pub/Sub rejects publish and receive requests that arriv
 
 Set [`ServiceEndpoint`](configuration.md#service-endpoint) to the locational endpoint of an allowed region, such as `us-central1-pubsub.googleapis.com:443`. The transport uses it for sending, receiving, and creating resources.
 
-An endpoint with installers disabled starts, but cannot send or receive messages, when its requests reach a Pub/Sub server in a region that the topic does not allow, for example through the global endpoint:
+An endpoint starts, but cannot send or receive messages, when its requests reach a Pub/Sub server in a region that the topic does not allow, for example through the global endpoint:
 
 - Sending and publishing throw an `RpcException` with the status `FailedPrecondition` and the detail "The topic's message storage policy requires enforcement in transit, but the Publish request was received by a Pub/Sub server in a non-allowed region."
 - Receiving fails with the status `FailedPrecondition` and the detail "The subscription's topic's message storage policy requires enforcement in transit, but the subscribe request was received by a Pub/Sub server in a non-allowed region." The endpoint logs an error for each subscription, keeps reconnecting, and raises a [critical error](configuration.md#connection-failures) after the time set in `TimeToWaitBeforeTriggeringCircuitBreaker`.
