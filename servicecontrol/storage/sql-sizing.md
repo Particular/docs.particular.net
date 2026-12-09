@@ -50,6 +50,7 @@ The database requirements of an Audit instance depend on how many messages it in
 
 - Ingestion rate determines write I/O and transaction log throughput. Each message adds a row, entries in several indexes, and an entry in the full-text index.
 - Data size is approximately messages per day × [retention period](/servicecontrol/audit-instances/configuration.md#data-retention-servicecontrol-auditauditretentionperiod) in days × stored size per message. The stored size includes the headers, the body if it is stored inline, the indexes, and the full-text index. For example, messages with 3.5 KB of headers and a 1.5 KB inline body on average take about 11 KB each in SQL Server. At 50,000 messages per day and a 30-day retention period, that is about 16.5 GB.
+- Endpoints that use the [SagaAudit plugin](/nservicebus/sagas/saga-audit.md) add a saga snapshot row for each saga change. Each row holds the saga data after the change, and details of the message that caused it and the messages it sent, but not their bodies. Saga snapshots expire with the same retention period as audit messages, so add them to the data size.
 - Memory determines query response times. ServicePulse lists, counts, and searches audit messages across the whole retention period. When the indexes and frequently read data fit in memory, these queries are served from memory. When the database is much larger than the available memory, each query reads from storage, and its response time depends on the storage IOPS.
 
 Retention adds load that differs by database:
