@@ -32,12 +32,13 @@ Particular Software tested both databases in Azure at a sustained 150 messages p
 
 | | Azure Database for PostgreSQL flexible server | Azure SQL Database |
 | --- | --- | --- |
-| Compute | General Purpose, Standard_D2ds_v5: 2 vCores, 8 GiB of memory | General Purpose, standard-series (Gen5), provisioned: 4 vCores |
-| Storage | 500 GiB Premium SSD v2: 12,000 IOPS, 500 MB/s | 400 GB data, 120 GB log |
+| Compute | General Purpose, Standard_D2ds_v5: 2 vCores, 8 GiB of memory | General Purpose, standard-series (Gen5), provisioned: 4 vCores, 20.8 GB of memory |
+| Storage | 500 GiB Premium SSD v2 | 400 GB data, 120 GB log |
+| I/O limits | 3,750 IOPS and 85 MiB/s, set by the compute size. The disk alone allows 12,000 IOPS and 500 MB/s. | 1,280 data IOPS and 18 MiB/s of log throughput, set by the number of vCores |
 | Ingestion | Kept up | Kept up |
 | Retention sweep | Kept up | Fell behind; kept up after the database was moved to a larger tier |
 
-Both databases can sustain this load. PostgreSQL did it on a smaller and less expensive instance. These tests measured ingestion and retention, not ServicePulse query response times. Treat them as a starting point and validate the chosen size with a representative load.
+Both databases can sustain this load. PostgreSQL did it at lower cost, on an instance with fewer vCores and less memory but a higher I/O limit. The tests ran on an early build of SQL storage and measured ingestion and retention, not ServicePulse query response times. Treat them as a starting point and validate the chosen size with a representative load.
 
 ### Error instances
 
