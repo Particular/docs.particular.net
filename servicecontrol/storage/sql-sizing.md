@@ -32,8 +32,8 @@ Particular Software tested both databases in Azure at a sustained 150 messages p
 
 | | Azure Database for PostgreSQL flexible server | Azure SQL Database |
 | --- | --- | --- |
-| Compute | General Purpose, Standard_D2ds_v5: 2 vCores, 8 GiB of memory | General Purpose, standard-series (Gen5), provisioned: 4 vCores, 20.8 GB of memory |
-| Storage | 500 GiB Premium SSD v2 | 400 GB data, 120 GB log |
+| Compute | General Purpose, [Standard_D2ds_v5](https://learn.microsoft.com/en-us/azure/postgresql/compute-storage/concepts-compute): 2 vCores, 8 GiB of memory | [General Purpose, standard-series (Gen5), provisioned](https://learn.microsoft.com/en-us/azure/azure-sql/database/resource-limits-vcore-single-databases?view=azuresql#general-purpose---provisioned-compute---gen5): 4 vCores, 20.8 GB of memory |
+| Storage | 500 GiB [Premium SSD v2](https://learn.microsoft.com/en-us/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2) | 400 GB data, 120 GB log |
 | I/O limits | 3,750 IOPS and 85 MiB/s, set by the compute size. The disk alone allows 12,000 IOPS and 500 MB/s. | 1,280 data IOPS and 18 MiB/s of log throughput, set by the number of vCores |
 | Ingestion | Kept up | Kept up |
 | Retention sweep | Kept up | Fell behind; kept up after the database was moved to a larger tier |
@@ -82,9 +82,9 @@ Managed database services set I/O, memory, and log throughput limits by tier. Ch
 
 Some ServiceControl upgrades add or rebuild database indexes. The instance applies these changes during setup, before it starts ingesting again. On a large database, each index build reads the whole table, so on a tier with limited I/O the upgrade can take a long time. To shorten it:
 
-1. Before upgrading, move the database to a tier with more vCores and I/O.
+1. Before upgrading, give the database more vCores and I/O within its current service tier.
 2. Upgrade the instance.
-3. When the upgrade has finished, move the database back to its original tier. With SQL Server, if the upgrade rebuilt the full-text index, wait until the index has been populated as well. SQL Server starts [populating the index](https://learn.microsoft.com/en-us/sql/relational-databases/search/populate-full-text-indexes?view=sql-server-ver17) as soon as setup creates it, and searches miss older messages until the population finishes.
+3. When the upgrade has finished, scale the database back to its original size. With SQL Server, if the upgrade rebuilt the full-text index, wait until the index has been populated as well. SQL Server starts [populating the index](https://learn.microsoft.com/en-us/sql/relational-databases/search/populate-full-text-indexes?view=sql-server-ver17) as soon as setup creates it, and searches miss older messages until the population finishes.
 
 To check the full-text population in SQL Server, run the following query against the instance's table. It returns `1` while the full population is still running. Once it has finished, `3` or `4` is expected while the instance is ingesting, because SQL Server is adding new messages to the index. For the other values, see [`TableFulltextPopulateStatus`](https://learn.microsoft.com/en-us/sql/t-sql/functions/objectpropertyex-transact-sql?view=sql-server-ver17#arguments). For an Audit instance, use `AuditMessages` in the instance's schema (`sc_audit` by default). For an Error instance, use `FailedMessages` in the instance's schema (the connection's default schema, usually `dbo`).
 
@@ -92,7 +92,9 @@ To check the full-text population in SQL Server, run the following query against
 SELECT OBJECTPROPERTYEX(OBJECT_ID('sc_audit.AuditMessages'), 'TableFullTextPopulateStatus');
 ```
 
-Changing the tier can briefly disconnect the database, and in Azure Database for PostgreSQL flexible server, changing the compute size restarts the server. Change it while the instance is stopped, or expect a short interruption.
+In Azure SQL Database, adding vCores within the same service tier typically takes less than five minutes, whatever the database size. Moving to a different service tier, such as from General Purpose to Business Critical, copies the data, which [typically takes up to 1 minute per GB](https://learn.microsoft.com/en-us/azure/azure-sql/database/single-database-scale?view=azuresql) in each direction.
+
+Scaling the database can briefly disconnect it, and in Azure Database for PostgreSQL flexible server, changing the compute size [restarts the server](https://learn.microsoft.com/en-us/azure/postgresql/scale/concepts-scaling-resources). Scale it while the instance is stopped, or expect a short interruption.
 
 ## Signs that the database is under-sized
 
