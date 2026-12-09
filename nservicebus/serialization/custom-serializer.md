@@ -18,9 +18,9 @@ snippet: CustomSerializer
 
 ### Messages with an empty body
 
-Some formats, such as protobuf, write a message whose fields all have default values as zero bytes. By default, NServiceBus skips deserialization for a message with an empty body, so no handler runs.
+Some formats, such as protobuf, can write a message whose fields default values are zero bytes. By default, NServiceBus skips deserialization for a message with an empty body, so no handler will run.
 
-In NServiceBus version 10.3 and above, a serializer that can deserialize an empty body sets `SupportsZeroLengthMessages`:
+In NServiceBus version 10.3 and above, a serializer that can deserialize an empty body should set `SupportsZeroLengthMessages` property:
 
 ```csharp
 public bool SupportsZeroLengthMessages => true;
