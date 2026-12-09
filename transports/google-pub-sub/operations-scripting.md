@@ -1,6 +1,6 @@
 ---
 title: Operations and Scripting
-summary: What the Google Pub/Sub transport creates, how to provision topics and subscriptions with gcloud or Terraform, and the permissions it needs
+summary: What the Google Pub/Sub transport creates, how to provision topics and subscriptions with gcloud or Terraform, the permissions it needs, and how to keep messages in chosen regions with customer-managed keys
 component: GooglePubSub
 reviewed: 2026-12-03
 related:
