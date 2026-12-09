@@ -74,7 +74,7 @@ To set the description shown in the Windows Service Manager, specify
 
 ### EndpointConfigurationType
 
-Specify the type implementing `IConfigureThisEndpoint` that should be used by using the `/endpointConfigurationType` parameter. The provided value must be the [assembly qualified type name](https://learn.microsoft.com/en-us/dotnet/api/system.type.assemblyqualifiedname?view=netframework-4.8.1).
+Specify the type implementing `IConfigureThisEndpoint` that should be used by using the `/endpointConfigurationType` parameter. The provided value must be the [assembly-qualified type name](https://learn.microsoft.com/en-us/dotnet/api/system.type.assemblyqualifiedname?view=netframework-4.8.1).
 
 
 ### EndpointName
@@ -120,9 +120,9 @@ By default, Windows services start automatically when the operating system start
 To specify the account the service runs under, pass in the username of that account.
 
 > [!NOTE]
-> When installing the host using a custom user account, the user account is added to the `Performance Monitor Users` and is granted `run as a service` privileges. If the user needs to be changed at a later time, uninstall the host and re-install it in order to guarantee that the new user is correctly setup. The created privileges and `Performance Monitor Users` are not removed by the host when uninstalling and must be managed by the administrator.
+> When installing the host using a custom user account, the user account is added to the `Performance Monitor Users` and is granted `run as a service` privileges. If the user needs to be changed at a later time, uninstall the host and reinstall it in order to guarantee that the new user is correctly set up. The created privileges and `Performance Monitor Users` are not removed by the host when uninstalling and must be managed by the administrator.
 
-NServiceBus.Host version 7 and above supports [Group Managed Service Accounts (GMSA)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview). When specifying a GMSA, the `/username` command line switch should include the trailing dollar sign e.g. `/username:"corp\gmsaaccount$"` and the `/password` command line switch should be omitted.
+NServiceBus.Host version 7 and above supports [Group Managed Service Accounts (GMSA)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview). When specifying a GMSA, the `/username` command-line switch should include the trailing dollar sign, for example, `/username:"corp\gmsaaccount$"` and the `/password` command-line switch should be omitted.
 
 
 ### Password
