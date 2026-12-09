@@ -1,6 +1,6 @@
 ---
 title: Architecture
-summary: Architectural guidance for building distributed systems using Particular Service Platform with messaging, recoverability, consistency, workflows, Azure, AWS
+summary: Guidance for building distributed systems using Particular Service Platform with messaging, recoverability, consistency, workflows, Azure, AWS, Google Cloud
 reviewed: 2025-06-29
 suppressRelated: true
 callsToAction: ['architecture-review']
@@ -33,6 +33,12 @@ Architectural concepts are generally applicable, regardless of which specific te
 [Amazon Web Services](https://aws.amazon.com/) provides cloud products and solutions for building and running distributed systems. The AWS architectural guidance provides information about integrating the Particular Service Platform with AWS technologies and architecture styles.
 
 [**Explore the AWS Architectural guidance →**](/architecture/aws/)
+
+## Google Cloud
+
+[Google Cloud](https://cloud.google.com/) provides cloud services for building and running distributed systems. The Google Cloud architectural guidance provides information about integrating the Particular Service Platform with Google Cloud technologies.
+
+[**Explore the Google Cloud Architectural guidance →**](/architecture/google-cloud/)
 
 ## The Particular Service Platform
 
