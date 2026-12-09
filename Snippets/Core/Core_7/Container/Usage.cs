@@ -97,18 +97,5 @@
             #endregion
         }
 
-        void RegisterSingleton(EndpointConfiguration endpointConfiguration)
-        {
-            #region RegisterSingleton
-
-            endpointConfiguration.RegisterComponents(
-                registration: configureComponents =>
-                {
-                    configureComponents.RegisterSingleton(new MyService());
-                });
-
-            #endregion
-        }
-
     }
 }

@@ -42,7 +42,7 @@ For an up-to-date list, see the Microsoft.Extensions.Logging fundamentals docume
 
 ## Support for ILogger<TCategoryName>
 
-Microsoft.Extensions.Logging abstractions provide a generic interface that allows a dependency injection-friendly way to use loggers. NServiceBus.Extensions.Logging does not register any resolver for type `ILogger<TCategoryName>`. Usage of `ILogger<TCategoryName>` requires the use an external dependency injection container like [NServiceBus.Extensions.DependencyInjection](/nservicebus/dependency-injection/extensions-dependencyinjection.md) that contains registrations for the Microsoft.Extensions.Logging abstractions.
+Microsoft.Extensions.Logging abstractions provide a generic interface that allows a dependency injection-friendly way to use loggers. NServiceBus.Extensions.Logging does not register any resolver for type `ILogger<TCategoryName>`. Usage of `ILogger<TCategoryName>` requires a [dependency injection container](/nservicebus/dependency-injection/) that contains registrations for the Microsoft.Extensions.Logging abstractions.
 
 ## Usage
 
