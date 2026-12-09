@@ -3,7 +3,7 @@
   "isRoot": true,
   "tools": {
     "particular.docstool": {
-      "version": "7.15.0",
+      "version": "7.16.1",
       "commands": [
         "docstool"
       ],
