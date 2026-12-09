@@ -1,4 +1,3 @@
-NServiceBus supports two modes of operation for containers, *internally managed* and *externally managed*.
 NServiceBus uses [Microsoft.Extensions.DependencyInjection (MS.DI)](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview) as the default recommended dependency injection container.
 
 > [!TIP]
