@@ -15,7 +15,7 @@ related:
 
 ### Configuring the endpoint
 
-This sample configures an endpoint to use [externally managed mode](/nservicebus/dependency-injection/#modes-of-operation-externally-managed-mode) with [Microsoft's dependency injection container](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection) and registers some dependencies.
+This sample configures an endpoint to use [externally managed mode](/nservicebus/dependency-injection/?version=core_9#modes-of-operation-externally-managed-mode) with [Microsoft's dependency injection container](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection) and registers some dependencies.
 
 snippet: ContainerConfiguration
 
