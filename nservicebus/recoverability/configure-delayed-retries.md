@@ -11,7 +11,7 @@ related:
 ---
 
 > [!WARNING]
-> Delayed retries cannot be used when transport transactions are disabled or delayed delivery is not available. In that case the endpoint fails to start unless delayed retries are [disabled](#disabling-through-code). For more information about transport transactions, refer to [transport transactions](/transports/transactions.md). For more details on delayed delivery, see the [delayed delivery](/nservicebus/messaging/delayed-delivery.md) article.
+> Delayed retries cannot be used when transport transactions are disabled or delayed delivery is not available. In that case, the endpoint fails to start unless delayed retries are [disabled](#disabling-through-code). For more information about transport transactions, refer to [transport transactions](/transports/transactions.md). For more details on delayed delivery, see the [delayed delivery](/nservicebus/messaging/delayed-delivery.md) article.
 
 ## Configuring delayed retries
 
@@ -39,7 +39,7 @@ More details can be found in the [recoverability policy documentation](/nservice
 
 ### Simple policy
 
-The following retry policy replaces the default delays, which grow by 10 seconds with each delayed retry, with a fixed delay of five seconds for every delayed retry.
+The following retry policy replaces the default delays, which grow by 10 seconds with each delayed retry, with a fixed delay of 5 seconds for every delayed retry.
 
 snippet: DelayedRetriesCustomPolicyHandler
 

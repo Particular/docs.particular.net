@@ -22,21 +22,22 @@ Failure or Processing timestamp, endpoint name and location, and, for a failed m
 
 ### Headers
 
-A complete set of message headers. This list can be filtered by header key or value, and the value can be copied to clipboard by hovering the cursor over it to reveal a "Copy to clipboard" button.
+A complete set of message headers. This list can be filtered by header key or value, and the value can be copied to the clipboard by hovering the cursor over it to reveal a "Copy to clipboard" button.
 ![Message Details Headers List](images/message-details-headers.png 'width=500')
 
 ### Body
 
-The message body, with section expand/collapse and syntax highlighting. Can be copied to clipboard.
-The body display can display text serialized message bodies, e.g. XML or JSON. Binary or other serialization formats will result in no body contents being displayed.
+The message body, with section expand/collapse and syntax highlighting. Can be copied to the clipboard.
+The body view can display text serialized message bodies, for example, XML or JSON. Binary or other serialization formats will result in no body contents being displayed.
 
 Supported content types:
-  - `application/json` - supports syntax highlighting
-  - `text/xml` - supports syntax highlighting
-  - `text/*` - does not support syntax highlighting
-  - `application/xml` - supports syntax highlighting
-  - `application/*+json` - supports syntax highlighting
-  - `application/*+xml` - supports syntax highlighting
+
+- `application/json` - supports syntax highlighting
+- `text/xml` - supports syntax highlighting
+- `text/*` - does not support syntax highlighting
+- `application/xml` - supports syntax highlighting
+- `application/*+json` - supports syntax highlighting
+- `application/*+xml` - supports syntax highlighting
 
 ![Message Details Body](images/message-details-body.png 'width=500')
 
@@ -44,7 +45,7 @@ Supported content types:
 
 ### Stack trace
 
-The full .NET exception stack trace. Can be copied to clipboard.
+The full .NET exception stack trace. Can be copied to the clipboard.
 ![Message Details StackTrace](images/message-details-stacktrace.png 'width=500')
 
 ## Messages with Audited Conversation Data
