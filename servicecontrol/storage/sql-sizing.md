@@ -99,18 +99,18 @@ For both instance types:
 
 - The [SQL storage retention health check](/servicecontrol/servicecontrol-instances/#notifications-health-monitoring-sql-storage-retention) fails: "ServiceControl Retention" for Error instances and "Audit retention" for Audit instances.
 - The audit or error queue keeps growing because ingestion can't keep up. For an Error instance, a queue that grows during a burst and then drains is expected.
-- Database commands fail with timeouts. See [`ServiceControl/Database/CommandTimeout`](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontroldatabasecommandtimeout) for Error instances and [`ServiceControl.Audit/Database/CommandTimeout`](/servicecontrol/audit-instances/configuration.md#sql-server-and-postgresql-storage-servicecontrol-auditdatabasecommandtimeout) for Audit instances.
+- Ingestion, retention, or retry commands fail with timeouts. See [`ServiceControl/Database/CommandTimeout`](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontroldatabasecommandtimeout) for Error instances and [`ServiceControl.Audit/Database/CommandTimeout`](/servicecontrol/audit-instances/configuration.md#sql-server-and-postgresql-storage-servicecontrol-auditdatabasecommandtimeout) for Audit instances.
 - In SQL Server, the database reaches its data I/O, log throughput, or memory limits, and Query Store wait statistics are dominated by buffer I/O or log rate waits.
 - In PostgreSQL, the database reaches its IOPS or memory limits. Use `pg_stat_statements` to find the slowest queries, and the cloud provider's metrics for IOPS.
 
 For Audit instances:
 
 - The database keeps growing after the retention period has passed.
-- ServicePulse is slow to show audit messages, or doesn't show all of them. When an Audit instance doesn't respond in time, the Error instance logs a remote instance timeout and returns only the results it has, with the `X-Particular-Incomplete-Results` response header.
+- ServicePulse is slow to show audit messages, or doesn't show all of them. When an Audit instance doesn't respond within the Error instance's [`ServiceControl/QueryTimeoutInSeconds`](/servicecontrol/servicecontrol-instances/configuration.md#performance-tuning-servicecontrolquerytimeoutinseconds), the Error instance logs a remote instance timeout and returns only the results it has, with the `X-Particular-Incomplete-Results` response header.
 
 For Error instances:
 
 - ServicePulse is slow to show failed messages or failure groups.
 - Bulk retries take a long time to start or to finish.
 
-Raising the query timeouts lets slow queries finish, so results are complete, but pages stay just as slow. To make them faster, add memory or I/O capacity to the database.
+ServicePulse queries are limited by [`ServiceControl/QueryTimeoutInSeconds`](/servicecontrol/servicecontrol-instances/configuration.md#performance-tuning-servicecontrolquerytimeoutinseconds) for Error instances and [`ServiceControl.Audit/QueryTimeoutInSeconds`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditquerytimeoutinseconds) for Audit instances. Raising them lets slow queries finish, so results are complete, but pages stay just as slow. To make them faster, add memory or I/O capacity to the database.
