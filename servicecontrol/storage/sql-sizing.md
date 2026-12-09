@@ -84,9 +84,9 @@ Some ServiceControl upgrades add or rebuild database indexes. The instance appli
 
 1. Before upgrading, move the database to a tier with more vCores and I/O.
 2. Upgrade the instance.
-3. When the upgrade has finished, move the database back to its original tier. With SQL Server, if the upgrade rebuilt the full-text index, wait until the index has been populated as well. The population runs in the background after the instance starts, and searches miss older messages until it finishes.
+3. When the upgrade has finished, move the database back to its original tier. With SQL Server, if the upgrade rebuilt the full-text index, wait until the index has been populated as well. SQL Server starts [populating the index](https://learn.microsoft.com/en-us/sql/relational-databases/search/populate-full-text-indexes?view=sql-server-ver17) as soon as setup creates it, and searches miss older messages until the population finishes.
 
-To check the full-text population in SQL Server, run the following query against the instance's table. It returns `0` when the population has finished. For an Audit instance, use `AuditMessages` in the instance's schema (`sc_audit` by default). For an Error instance, use `FailedMessages` in the instance's schema (the connection's default schema, usually `dbo`).
+To check the full-text population in SQL Server, run the following query against the instance's table. It returns `1` while the full population is still running. Once it has finished, `3` or `4` is expected while the instance is ingesting, because SQL Server is adding new messages to the index. For the other values, see [`TableFulltextPopulateStatus`](https://learn.microsoft.com/en-us/sql/t-sql/functions/objectpropertyex-transact-sql?view=sql-server-ver17#arguments). For an Audit instance, use `AuditMessages` in the instance's schema (`sc_audit` by default). For an Error instance, use `FailedMessages` in the instance's schema (the connection's default schema, usually `dbo`).
 
 ```sql
 SELECT OBJECTPROPERTYEX(OBJECT_ID('sc_audit.AuditMessages'), 'TableFullTextPopulateStatus');
