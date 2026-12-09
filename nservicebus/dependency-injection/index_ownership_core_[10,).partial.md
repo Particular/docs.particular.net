@@ -1,82 +1,61 @@
-NServiceBus uses [Microsoft.Extensions.DependencyInjection (MS.DI)](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection) to register and invoke message handlers, sagas, and other user-provided extension points, and to resolve the services they depend on.
+NServiceBus uses the dependency injection container of the application that hosts the endpoint. An endpoint is added to the host's `IServiceCollection` with [`AddNServiceBusEndpoint`](/nservicebus/hosting/core-hosting.md) and resolves its dependencies from the host's service provider. By default, that is [Microsoft.Extensions.DependencyInjection (MS.DI)](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview).
 
-## Modes of operation
-
-In version 10.2 and later, endpoints are hosted with the [.NET Generic Host](https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host) by registering them on the host's `IServiceCollection` using [`AddNServiceBusEndpoint`](/nservicebus/hosting/core-hosting.md). The host owns the container and its lifecycle, and the endpoint resolves its dependencies from the host's service provider.
+Message handlers, sagas, and other extension points receive their dependencies through constructor injection. NServiceBus creates handlers and sagas, so they do not need to be registered as services.
 
 > [!NOTE]
-> The self-hosting APIs, `Endpoint.Create`, `Endpoint.Start`, `EndpointWithExternallyManagedContainer.Create`, and `EndpointConfiguration.RegisterComponents`, are obsolete in version 10.2. See the [upgrade guide](/nservicebus/upgrades/10to11/#self-hosted-endpoints-endpoint-specific-dependency-injection) for how to move registrations to the host.
-
-### Externally managed mode
-
-Register services on the host builder using the standard MS.DI API, then add the endpoint:
-
-snippet: RegisterServicesOnHost
-
-See [MS.DI lifetimes](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection#service-lifetimes) and [service registrations](#service-registrations) for more details.
-
-When multiple endpoints are hosted in the same process, services that differ per endpoint are registered as keyed services. See [hosting multiple endpoints](/nservicebus/hosting/core-hosting.md#hosting-multiple-endpoints) for details.
-
-> [!WARNING]
-> Every NServiceBus endpoint requires its own registration with `AddNServiceBusEndpoint` and its own `EndpointConfiguration`. Reusing an `EndpointConfiguration` for more than one endpoint is not supported.
-
-## Property injection
-
-Property injection is **not supported** by default with MS.DI. Use constructor injection for all dependencies. If you require property injection, refer to your container's documentation.
-
-## Using third-party containers
-
-If features are needed that are not available in MS.DI, configure a third-party container that supports the MS.DI abstractions on the host builder, for example with `HostApplicationBuilder.ConfigureContainer(...)`. The endpoint uses the host's container. Refer to the container's documentation for details. When hosting multiple endpoints in one process, the container must support keyed services.
+> `AddNServiceBusEndpoint` is available in version 10.2 and later. In versions 10.0 and 10.1, services are registered as described for [version 9](/nservicebus/dependency-injection/?version=core_9). The APIs described there, such as `EndpointConfiguration.RegisterComponents` and `EndpointWithExternallyManagedContainer.Create`, are obsolete in version 10.2. See the [version 10 to 11 upgrade guide](/nservicebus/upgrades/10to11/#self-hosted-endpoints) for replacements.
 
 ## Service registrations
 
-Custom services are registered using the `IServiceCollection` API of the host builder.
+Register services on the host builder using the MS.DI API, then add the endpoint:
 
-#### Instance per call
+snippet: RegisterServicesOnHost
 
-A new instance will be returned for each call.
+The endpoint shares these registrations with the rest of the application, such as controllers and background services. A message handler requests a service through its constructor:
 
-Represented by the enum value `ServiceLifetime.Transient`.
+snippet: InjectServiceIntoHandler
 
-snippet: InstancePerCall
+## Service lifetimes
 
-or using a delegate:
+NServiceBus creates a service scope for each incoming message and disposes the scope when the processing of that message completes. The [service lifetime](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes) of a registration determines which instance a handler receives:
 
-snippet: DelegateInstancePerCall
+| Lifetime    | Instance used during message processing |
+|-------------|------------------------------------------|
+| `Transient` | A new instance each time the service is injected. |
+| `Scoped`    | One instance per incoming message, shared by all handlers that process the message. Use it for resources that belong to the [unit of work](/nservicebus/pipeline/unit-of-work.md), such as a database session. |
+| `Singleton` | One instance for the lifetime of the host, shared by all messages. Messages are processed concurrently, so the service must be thread-safe. |
 
-#### Instance per unit of work
+snippet: ServiceLifetimes
 
-The instance will be a singleton for the duration of the [unit of work](/nservicebus/pipeline/unit-of-work.md). In practice, this means the processing of a single transport message.
-
-Represented by the enum value `ServiceLifetime.Scoped`.
-
-snippet: InstancePerUnitOfWork
-
-or using a delegate:
-
-snippet: DelegateInstancePerUnitOfWork
-
-#### Single instance
-
-The same instance will be returned each time.
-
-Represented by the enum value `ServiceLifetime.Singleton`.
+Scoped and transient instances that implement `IDisposable` or `IAsyncDisposable` are disposed together with the scope.
 
 > [!WARNING]
-> `Singleton` components with dependencies that are scoped `Transient` or `Scoped` will still resolve. In effect, these dependencies, while not scoped as `Singleton`, will behave as if they are `Singleton` because the instances will exist inside the parent component.
-
-snippet: SingleInstance
-
-or using a delegate:
-
-snippet: DelegateSingleInstance
+> A singleton that depends on a scoped or transient service keeps that instance for the lifetime of the host. This is known as a [captive dependency](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines#captive-dependency). In the `Development` environment, the .NET Generic Host [validates scopes](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview#scope-validation) and throws an exception when a scoped service is injected into a singleton.
 
 ## Injecting the message session
 
-`AddNServiceBusEndpoint` registers `IMessageSession` on the host's `IServiceCollection`, so it can be injected into controllers, background services, or other components that send or publish from outside a message handler. When multiple endpoints are hosted in the same process, resolve the session for a specific endpoint as a keyed service. See [hosting with Microsoft.Extensions.Hosting](/nservicebus/hosting/core-hosting.md) for examples.
+`AddNServiceBusEndpoint` registers `IMessageSession` on the host's `IServiceCollection`. Inject it into controllers, background services, and other components that send or publish messages outside a message handler. See [hosting a single endpoint](/nservicebus/hosting/core-hosting.md#hosting-a-single-endpoint) for examples.
+
+Inside a message handler, use the handler context instead. See [sending inside the incoming message processing pipeline](/nservicebus/messaging/send-a-message.md#inside-the-incoming-message-processing-pipeline) for the reasons.
+
+## Hosting multiple endpoints
+
+Endpoints that are hosted in the same process share the host's container. Each endpoint requires its own `EndpointConfiguration` and its own call to `AddNServiceBusEndpoint` with an endpoint identifier.
+
+Services that are registered without a key are shared by all endpoints. A service that differs per endpoint is registered as a [keyed service](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview#keyed-services) that uses the endpoint identifier as the key. NServiceBus registers the `IMessageSession` of each endpoint with the same key. See [hosting multiple endpoints](/nservicebus/hosting/core-hosting.md#hosting-multiple-endpoints) for details.
+
+## Using third-party containers
+
+MS.DI is the default container of the [.NET Generic Host](https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host) and is recommended for most scenarios. If features are needed that are not available in MS.DI, configure a third-party container that supports the MS.DI abstractions on the host builder, for example with `HostApplicationBuilder.ConfigureContainer`. The endpoint resolves its dependencies from that container, and no NServiceBus-specific adapter package is required. Refer to the container's documentation for details.
+
+When hosting multiple endpoints in one process, the container must support keyed services.
+
+## Property injection
+
+MS.DI does not support property injection. Use constructor injection for all dependencies. A third-party container might support property injection; refer to the container's documentation.
 
 ## Resolving dependencies
 
-It is recommended to follow the [dependency injection guidelines](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines) for .NET. Be aware of the following special cases with NServiceBus:
+It is recommended to follow the [dependency injection guidelines](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines) for .NET.
 
-- [Injecting dependencies into behaviors](/nservicebus/pipeline/manipulate-with-behaviors.md)
+Behaviors are a special case. A behavior is created once and reused for every message, so dependencies injected into its constructor act as singletons regardless of their registered lifetime. See [injecting dependencies into behaviors](/nservicebus/pipeline/manipulate-with-behaviors.md#injecting-dependencies-into-behaviors) for how to resolve scoped services in a behavior.

@@ -1,5 +1,5 @@
 NServiceBus supports two modes of operation for containers, *internally managed* and *externally managed*.
-NServiceBus uses [Microsoft.Extensions.DependencyInjection (MS.DI)](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection) as the default recommended dependency injection container.
+NServiceBus uses [Microsoft.Extensions.DependencyInjection (MS.DI)](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview) as the default recommended dependency injection container.
 
 > [!TIP]
 > For most scenarios, use the built-in MS.DI container. Only use a third-party container if you require features not available in MS.DI.
@@ -28,7 +28,7 @@ endpointConfiguration.RegisterComponents(services =>
 });
 ```
 
-See [MS.DI lifetimes](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection#service-lifetimes) and [service registrations](#service-registrations) for more details.
+See [MS.DI lifetimes](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes) and [service registrations](#service-registrations) for more details.
 
 The internally managed mode is intended to be used in scenarios where the NServiceBus endpoint is the entry point of the application or where multiple endpoints are hosted within the same application and each endpoint requires an isolated container instance.
 
@@ -51,6 +51,8 @@ snippet: ExternalStart
 > Refer to the container's documentation on how to use the container with the `Microsoft.Extensions.DependencyInjection` API.
 
 The externally managed mode is intended to be used in scenarios where the NServiceBus endpoint integrates into an existing application or host already using either MS.DI or using a third-party container that supports integration with MS.DI.
+
+See the [externally managed mode sample](/samples/dependency-injection/externally-managed-mode/) for a complete example.
 
 ## Property injection
 
@@ -116,6 +118,6 @@ snippet: DelegateSingleInstance
 
 ## Resolving dependencies
 
-It is recommended to follow the [dependency injection guidelines](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines) for .NET. Be aware of the following special cases with NServiceBus:
+It is recommended to follow the [dependency injection guidelines](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines) for .NET. Be aware of the following special cases with NServiceBus:
 
 - [Injecting dependencies into behaviors](/nservicebus/pipeline/manipulate-with-behaviors.md)

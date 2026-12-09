@@ -25,57 +25,26 @@ class Usage
         #endregion
     }
 
-    void InstancePerCall(HostApplicationBuilder builder)
+    void ServiceLifetimes(HostApplicationBuilder builder)
     {
-        #region InstancePerCall
+        #region ServiceLifetimes
 
-        builder.Services.AddTransient<MyService>();
-
-        #endregion
-    }
-
-    void DelegateInstancePerCall(HostApplicationBuilder builder)
-    {
-        #region DelegateInstancePerCall
-
-        builder.Services.AddTransient(serviceProvider => new MyService());
-
-        #endregion
-    }
-
-    void InstancePerUnitOfWork(HostApplicationBuilder builder)
-    {
-        #region InstancePerUnitOfWork
-
-        builder.Services.AddScoped<MyService>();
-
-        #endregion
-    }
-
-    void DelegateInstancePerUnitOfWork(HostApplicationBuilder builder)
-    {
-        #region DelegateInstancePerUnitOfWork
-
-        builder.Services.AddScoped(serviceProvider => new MyService());
-
-        #endregion
-    }
-
-    void SingleInstance(HostApplicationBuilder builder)
-    {
-        #region SingleInstance
-
-        builder.Services.AddSingleton<MyService>();
-
-        #endregion
-    }
-
-    void DelegateSingleInstance(HostApplicationBuilder builder)
-    {
-        #region DelegateSingleInstance
-
-        builder.Services.AddSingleton(serviceProvider => new MyService());
+        builder.Services.AddTransient<MyTransientService>();
+        builder.Services.AddScoped<MyScopedService>();
+        builder.Services.AddSingleton<MySingletonService>();
 
         #endregion
     }
 }
+
+#region InjectServiceIntoHandler
+
+class MyHandler(MyService service) : IHandleMessages<MyMessage>
+{
+    public Task Handle(MyMessage message, IMessageHandlerContext context)
+    {
+        return service.Process(message, context.CancellationToken);
+    }
+}
+
+#endregion
