@@ -1,6 +1,6 @@
 ---
 title: Operations and Scripting
-summary: What the Google Pub/Sub transport creates, how to provision topics and subscriptions with gcloud or Terraform, and the permissions it needs
+summary: What the Google Pub/Sub transport creates, how to provision topics and subscriptions, the permissions it needs, and data residency and encryption
 component: GooglePubSub
 reviewed: 2026-12-03
 related:
@@ -130,6 +130,81 @@ An empty `ttl` means that the subscription never expires.
 - Change a subscription with an update, such as `gcloud pubsub subscriptions update`. Deleting a subscription and creating it again discards the messages it holds, and running endpoint instances [stop receiving from it](topology.md#events-unsubscribing).
 - Review a Terraform plan for subscriptions that it replaces. A replacement deletes the subscription with its messages. `prevent_destroy` makes such a plan fail.
 - Delete the subscription on the previous topic when the [topic mapping of an event changes](topology.md#events-changing-a-topic-mapping), and delete the subscriptions of an endpoint that is removed. The transport never deletes topics, and deletes a subscription only when the endpoint unsubscribes.
+
+## Data residency and encryption
+
+A Pub/Sub topic can have a [message storage policy](https://docs.cloud.google.com/pubsub/docs/resource-location-restriction), which lists the regions where Pub/Sub stores the messages of the topic. A topic can also have a [customer-managed encryption key](https://docs.cloud.google.com/pubsub/docs/encryption) (CMEK) from Cloud KMS, which Pub/Sub uses to encrypt its messages. Both are settings of the topic.
+
+### Topics that the transport creates
+
+The transport creates a topic with its ID only. This applies to the topics that installers create and to the event topics that an endpoint creates while it runs. Pub/Sub gives such a topic the [storage policy that the organization policies of the project determine](https://docs.cloud.google.com/pubsub/docs/resource-location-restriction#message_storage_policies_for_new_topics). The Resource Location Restriction policy (`gcp.resourceLocations`) sets the allowed regions. The Enforce in-transit regions for Pub/Sub messages policy sets enforce-in-transit. Without these organization policies, the topic allows all regions. The topic has no encryption key, so Pub/Sub encrypts its messages with Google's default encryption.
+
+Installers do not change a topic that exists. A topic that was created with a storage policy and a key keeps both when an endpoint with installers enabled starts.
+
+An organization can [require a key for every new Pub/Sub topic](https://docs.cloud.google.com/kms/docs/cmek-org-policy) with the `gcp.restrictNonCmekServices` organization policy. Pub/Sub then rejects a request to create a topic without a key with the status `FailedPrecondition`. A request to create a topic that exists still returns `AlreadyExists`, so an endpoint with installers enabled starts when every topic it creates exists. With installers enabled and a topic missing:
+
+- The endpoint fails to start when the topic of a queue is missing.
+- Subscribing to an event fails when its topic is missing. NServiceBus logs the error, and the endpoint starts without the subscription.
+- Publishing an event throws an `RpcException` with the status `FailedPrecondition` when its topic is missing.
+
+Under this policy, create every topic with a key, including the event topics.
+
+To choose the storage policy and the key of every topic, disable installers and create the topics during deployment, as described in [provisioning without installers](#provisioning-without-installers). With installers disabled, the endpoint does not create topics.
+
+### Creating topics with a storage policy and a key
+
+Create each topic, for queues and for events, with the allowed regions, enforce-in-transit, and the key:
+
+```bash
+gcloud pubsub topics create Sales \
+  --message-storage-policy-allowed-regions=us-central1 \
+  --message-storage-policy-enforce-in-transit \
+  --topic-encryption-key=projects/my-project/locations/us-central1/keyRings/my-key-ring/cryptoKeys/my-key
+```
+
+The same topic with Terraform:
+
+```hcl
+resource "google_pubsub_topic" "sales" {
+  name         = "Sales"
+  kms_key_name = "projects/my-project/locations/us-central1/keyRings/my-key-ring/cryptoKeys/my-key"
+
+  message_storage_policy {
+    allowed_persistence_regions = ["us-central1"]
+    enforce_in_transit          = true
+  }
+}
+```
+
+Create the subscriptions as described in [using the gcloud CLI](#provisioning-without-installers-using-the-gcloud-cli) and [using Terraform](#provisioning-without-installers-using-terraform). A subscription has no storage policy or key of its own.
+
+### Key permissions
+
+Pub/Sub accesses the key through the Pub/Sub service agent of the project, `service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com`. Before creating the topics, grant the service agent the Cloud KMS CryptoKey Encrypter/Decrypter role on the key:
+
+```bash
+gcloud kms keys add-iam-policy-binding projects/my-project/locations/us-central1/keyRings/my-key-ring/cryptoKeys/my-key \
+  --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com \
+  --role=roles/cloudkms.cryptoKeyEncrypterDecrypter
+```
+
+### Service endpoint with enforce-in-transit
+
+With enforce-in-transit, Pub/Sub rejects publish and receive requests that arrive at a Pub/Sub server in a region that the topic does not allow. The global endpoint sends a request to a region near the client. A client that runs outside Google Cloud, or in a region that the topic does not allow, [must use a locational endpoint](https://docs.cloud.google.com/pubsub/docs/resource-location-restriction) in an allowed region.
+
+Set [`ServiceEndpoint`](configuration.md#service-endpoint) to the locational endpoint of an allowed region, such as `us-central1-pubsub.googleapis.com:443`. The transport uses it for sending, receiving, and creating resources.
+
+An endpoint starts, but cannot send or receive messages, when its requests reach a Pub/Sub server in a region that the topic does not allow, for example through the global endpoint:
+
+- Sending and publishing throw an `RpcException` with the status `FailedPrecondition` and the detail "The topic's message storage policy requires enforcement in transit, but the Publish request was received by a Pub/Sub server in a non-allowed region."
+- Receiving fails with the status `FailedPrecondition` and the detail "The subscription's topic's message storage policy requires enforcement in transit, but the subscribe request was received by a Pub/Sub server in a non-allowed region." The endpoint logs an error for each subscription, keeps reconnecting, and raises a [critical error](configuration.md#connection-failures) after the time set in `TimeToWaitBeforeTriggeringCircuitBreaker`.
+
+The same rule applies to the gcloud CLI. Pulling messages, for example to inspect the error queue, fails with `FAILED_PRECONDITION` when the request reaches a region that the topic does not allow, which can happen through the global endpoint. Set the `CLOUDSDK_API_ENDPOINT_OVERRIDES_PUBSUB` environment variable to send Pub/Sub commands to the locational endpoint:
+
+```bash
+CLOUDSDK_API_ENDPOINT_OVERRIDES_PUBSUB=https://us-central1-pubsub.googleapis.com/ \
+  gcloud pubsub subscriptions pull error --limit=10
+```
 
 ## Permissions
 
