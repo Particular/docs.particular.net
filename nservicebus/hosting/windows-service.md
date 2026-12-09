@@ -1,7 +1,7 @@
 ---
 title: Windows Service Installation
 summary: How to install an NServiceBus endpoint as a Windows service
-reviewed: 2025-07-31
+reviewed: 2026-12-08
 component: Core
 isLearningPath: true
 related:
@@ -12,15 +12,24 @@ related:
 
 ## Installation
 
-When [self-hosting a Windows Service](/samples/hosting/generic-host/), the startup code is in full control of installation. Windows supports these features though the use of the [Service Control tool](https://technet.microsoft.com/en-us/library/cc754599.aspx). For example, a basic install and uninstall commands would be:
+To run as a Windows Service, an endpoint's host must be configured for it. Reference the `Microsoft.Extensions.Hosting.WindowsServices` package and call `AddWindowsService()` when building the host:
+
+```csharp
+var builder = Host.CreateApplicationBuilder(args);
+builder.Services.AddWindowsService();
+```
+
+The [`nsbendpoint` template](/nservicebus/dotnet-templates/#nservicebus-endpoint) generates this code when the Windows Service hosting model is selected. For more details, see [Create a Windows Service using BackgroundService](https://learn.microsoft.com/en-us/dotnet/core/extensions/windows-service).
+
+The service is installed and configured with the Windows Service Control tool, `sc.exe`. For example, basic install and uninstall commands are:
 
 ```shell
-sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe --run-as-service"
+sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 sc.exe delete SalesEndpoint
 ```
 
 > [!NOTE]
-> A space is required between an option and its value (for example, `binpath= "c:\SalesEndpoint\SalesEndpoint.exe --run-as-service"`). If the space is omitted, the operation will fail.
+> A space is required between an option and its value (for example, `binpath= "c:\SalesEndpoint\SalesEndpoint.exe"`). If the space is omitted, the operation will fail.
 
 For completeness, here are some other common usages of the Service Control tool:
 
@@ -30,7 +39,7 @@ The Windows Service name can be configured at creation time, as follows:
 
 ```shell
 sc.exe create [ServiceName] binpath= [BinaryPathName]
-sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe --run-as-service"
+sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
 
 ### Setting the Display name
@@ -38,13 +47,13 @@ sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe --run-a
 The display name can be configured, at creation time, using the `displayname` argument:
 
 ```shell
-sc.exe create [ServiceName] displayname= [Description] binpath= [BinaryPathName]
-sc.exe create SalesEndpoint displayname= "Sales Endpoint" binpath= "c:\SalesEndpoint\SalesEndpoint.exe --run-as-service"
+sc.exe create [ServiceName] displayname= [DisplayName] binpath= [BinaryPathName]
+sc.exe create SalesEndpoint displayname= "Sales Endpoint" binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
 
 ### Setting the Description
 
-The description can be changed, after the Windows Service has been created, using the [sc description](https://technet.microsoft.com/en-us/library/cc742069.aspx) command.
+The description can be changed, after the Windows Service has been created, using the [sc description](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc742069(v=ws.11)) command.
 
 ```shell
 sc.exe description [ServiceName] [Description]
@@ -53,11 +62,11 @@ sc.exe description SalesEndpoint "Service for hosting the Sales Endpoint"
 
 ### Specifying Service dependencies
 
-The dependencies of a Windows Service can be configured after it has been created using the [sc config](https://technet.microsoft.com/en-us/library/cc990290.aspx) command. Dependencies are listed one after the other, separated by a `/` (forward slash).
+The dependencies of a Windows Service can be configured after it has been created using the [sc config](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config) command. Dependencies are listed one after the other, separated by a `/` (forward slash).
 
 ```shell
 sc.exe config [ServiceName] depend= [Dependency1]/[Dependency2]
-sc.exe config SalesEndpoint depend= MSMQ/MSDTC/RavenDB
+sc.exe config SalesEndpoint depend= MSSQLSERVER/MSDTC
 ```
 
 ### Setting the Restart Recovery Options
@@ -88,7 +97,7 @@ Open the services window, select the endpoint Windows Service and open its prope
 ![Windows Service properties Recovery tab](service-properties.png)
 
 > [!NOTE]
-> Restart durations are only configurable using `sc.exe`.
+> The Recovery tab sets one restart delay, in whole minutes, for all failures. To use a different delay for each failure, or a delay in seconds, use `sc.exe`.
 
 ### Username and password
 
@@ -96,8 +105,11 @@ Username and password can be configured at creation time using the `obj` and `pa
 
 ```shell
 sc.exe create [ServiceName] obj= [AccountName] password= [Password] binpath= [BinaryPathName]
-sc.exe create SalesEndpoint obj= MyDomain\SalesUser password= 9t6X7gkz binpath= "c:\SalesEndpoint\SalesEndpoint.exe --run-as-service"
+sc.exe create SalesEndpoint obj= MyDomain\SalesUser password= 9t6X7gkz binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
+
+> [!NOTE]
+> A password passed on the command line can be exposed in command history and logs. Accounts that do not need a password avoid this, such as a [group managed service account](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview) or the virtual account of the service, for example `obj= "NT SERVICE\SalesEndpoint"`.
 
 ### Start mode
 
@@ -105,12 +117,12 @@ The Windows Service start mode can be configured at creation time using the `sta
 
 ```shell
 sc.exe create [ServiceName] start= {auto | demand | disabled} binpath= [BinaryPathName]
-sc.exe create SalesEndpoint start= demand binpath= "c:\SalesEndpoint\SalesEndpoint.exe --run-as-service"
+sc.exe create SalesEndpoint start= demand binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
 
 ### Uninstall
 
-A Windows Service can be uninstalled using the [sc delete](https://technet.microsoft.com/en-us/library/cc742045.aspx) command.
+A Windows Service can be uninstalled using the [sc delete](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-delete) command.
 
 ```shell
 sc.exe delete [ServiceName]
