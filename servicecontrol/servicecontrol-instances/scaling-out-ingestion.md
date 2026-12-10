@@ -55,6 +55,7 @@ A worker:
 - Must use the same error queue (`ServiceBus/ErrorQueue`), transport, `Database/ConnectionString`, `Database/Schema`, and `MessageBody/*` settings as the Error instance.
 - Ingests failed messages regardless of the `IngestErrorMessages` setting.
 - Does not run setup. Combining `--error-ingestion-only` with `--setup` or `--setup-and-run` is refused.
+- Does not start while an [Error instance migration from RavenDB](/servicecontrol/migrations/ravendb-to-sql/error-instances.md) has started and still has required data left to copy. A worker cannot tell that a migration is planned before it starts, so stop every worker before the migration and start them again only after the Error instance has started on SQL storage.
 - Hosts no ServiceControl API; it only serves the [health endpoints](#health-and-monitoring).
 - Runs with `MaximumConcurrencyLevel` set to `10` unless configured otherwise. See [performance tuning](/servicecontrol/servicecontrol-instances/configuration.md#performance-tuning) for the concurrency, batch size, batch timeout, and parallel writer settings. These apply per worker.
 

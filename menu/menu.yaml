@@ -1597,6 +1597,8 @@
     Articles:
     - Title: Upgrade tips
       Url: servicecontrol/upgrades
+    - Title: Version 7.0 to 7.1
+      Url: servicecontrol/upgrades/7.0to7.1
     - Title: Version 6 to 7
       Url: servicecontrol/upgrades/6to7
     - Title: Version 6.19 to 6.20
@@ -1830,6 +1832,11 @@
       Url: servicecontrol/migrations/new-persistence
     - Title: RavenDB to SQL storage
       Url: servicecontrol/migrations/ravendb-to-sql
+      Articles:
+      - Title: Error instances
+        Url: servicecontrol/migrations/ravendb-to-sql/error-instances
+      - Title: Error instance migration reference
+        Url: servicecontrol/migrations/ravendb-to-sql/error-instances-reference
   - Title: Troubleshooting
     Articles:
     - Title: ServiceControl troubleshooting
