@@ -35,5 +35,3 @@ Each instance runs a retention sweep every hour. Each sweep works out the cutoff
 When the retention period changes, the new value applies to all stored data from the next sweep. Shortening the retention period deletes existing data that is older than the new period.
 
 A sweep that keeps failing is reported by the [SQL storage retention custom checks](/servicecontrol/servicecontrol-instances/#notifications-health-monitoring-sql-storage-retention).
-
-While an Error instance is [migrating its data from RavenDB](/servicecontrol/migrations/ravendb-to-sql/error-instances.md), its retention sweep deletes nothing, so its database grows past the retention period. Retention resumes at the next sweep after every migration category is Done or Abandoned.

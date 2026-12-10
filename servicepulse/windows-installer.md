@@ -10,7 +10,7 @@ redirects:
 ---
 
 > [!IMPORTANT]
-> This guide explains how to install ServicePulse on Windows using the standalone installer. It is also possible to run ServicePulse in a [container](containerization). [Integrated ServicePulse](/servicecontrol/servicecontrol-instances/integrated-servicepulse.md), hosted by the ServiceControl Error instance, is recommended instead, because it needs no separate installation or upgrade.
+> This guide explains how to install ServicePulse on Windows using the standalone installer. It is also possible to run ServicePulse [in ServiceControl](/servicecontrol/servicecontrol-instances/integrated-servicepulse.md) or in a [container](containerization).
 
 ## Prerequisites
 

@@ -36,8 +36,6 @@ This check is similar to the [Message database storage space check](#notificatio
 
 SQL Server and PostgreSQL storage use periodic retention sweeps to delete expired data. If three consecutive sweeps fail, a failure is reported. The check clears when a sweep succeeds. Check the instance logs for the cause of the failures.
 
-While an Error instance is [migrating its data from RavenDB](/servicecontrol/migrations/ravendb-to-sql/error-instances.md), retention is paused and the ServiceControl Retention check fails until every migration category is Done or Abandoned.
-
 - **ServiceControl Retention**: Reported by error instances using SQL storage.
 - **Audit retention**: Reported by audit instances using SQL storage. A sweep also counts as failed if it leaves expired rows because the tables are too busy.
 
