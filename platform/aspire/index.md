@@ -252,7 +252,11 @@ _Available in version 1.3 and later_
 
 `WithStoragePostgreSql(database, messageBodyStorage)` attaches an existing PostgreSQL database, for example one supplied with `AddPostgres().AddDatabase()`, `AddAzurePostgresFlexibleServer().AddDatabase()`, or `AddConnectionString`. ServiceControl keeps message bodies outside the database, so the second argument sets where they are stored. See [Message body storage](#configuring-servicecontrol-database-message-body-storage).
 
+For the following example, install `Aspire.Hosting.PostgreSQL` in the AppHost project to use `AddPostgres`.
+
 snippet: aspire-storage-postgresql
+
+For the Microsoft Entra ID example below, install `Aspire.Hosting.Azure.PostgreSQL` in the AppHost project to use `AddAzurePostgresFlexibleServer`.
 
 See [PostgreSQL storage](/servicecontrol/storage/postgresql/) for the supported versions, the database permissions, and how to prepare the database.
 
