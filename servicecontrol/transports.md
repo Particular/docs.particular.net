@@ -320,7 +320,7 @@ Without `ProjectId`, the transport reads the `GOOGLE_CLOUD_PROJECT` or `GCLOUD_P
 
 ServiceControl uses [Application Default Credentials (ADC)](/transports/google-pub-sub/configuration.md#credentials) for every instance. Credentials cannot be placed in the connection string.
 
-An instance that runs as a Windows service needs the `GOOGLE_APPLICATION_CREDENTIALS` environment variable set, to the service account or the machine, as a system environment variable. Credentials created by `gcloud auth application-default login` are stored for the signed-in user and are not visible to a Windows service.
+An instance that runs as a Windows service cannot use credentials created by `gcloud auth application-default login`, because they are stored in the profile of the signed-in user. Set `GOOGLE_APPLICATION_CREDENTIALS` as a system environment variable that holds the path to a credentials file. The account the service runs as needs read access to that file.
 
 ### Resource name prefix
 
