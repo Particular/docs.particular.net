@@ -5,12 +5,12 @@ component: Core
 ---
 
 
-Each message dispatched from an [Endpoint](/nservicebus/endpoints/) has a unique identity. NServiceBus generates and stores this value in the [`NServiceBus.MessageId` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageid).
+Each message dispatched from an [Endpoint](/nservicebus/endpoints/) has a globally unique identity. NServiceBus generates and stores this value in the [`NServiceBus.MessageId` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageid).
 
 Many features take advantage of message identity. For example, the [Outbox](/nservicebus/outbox) uses message identity to deduplicate messages and [recoverability](/nservicebus/recoverability/) uses message identity to keep track of how many times the endpoint has tried to process a message.
 
 > [!NOTE]
-> Message identities are not guaranteed to be unique across endpoints from a processing perspective. For example, the message identity of a published event will always be the same for all subscribers. In cases where a globally unique identity for processed messages is required, the name of the processing [logical endpoint](/nservicebus/endpoints/#logical-endpoints) should be combined with the message identity.
+> The identity belongs to the dispatched message, so it is the same at every endpoint that processes the message. For example, the message identity of a published event will always be the same for all subscribers. In cases where an identity that is unique per processing endpoint is required, combine the message identity with the name of the [logical endpoint](/nservicebus/endpoints/#logical-endpoints) that handled the message. The [Outbox](/nservicebus/outbox/#message-identity) does this with the name of its own endpoint. ServiceControl does this for audited messages with the [`NServiceBus.ProcessingEndpoint` header](/nservicebus/messaging/headers.md#audit-headers-nservicebus-processingendpoint), which the handling endpoint sets.
 
 ## Specifying message identity
 
