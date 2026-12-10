@@ -1,0 +1,17 @@
+### ServiceControl/Migration/HaltThresholdPercent
+
+_Added in version 7.1.0_
+
+_Applies only to an Error instance [migrating from RavenDB to SQL storage](/servicecontrol/migrations/ravendb-to-sql/error-instances.md)_
+
+The percentage of rows a migration category can skip in one run before it stops as Failed. A category stops only when it has skipped more rows than this percentage of the rows it has dealt with in the run, and more rows than [`ServiceControl/Migration/HaltThresholdMinimum`](#sql-server-and-postgresql-storage-servicecontrolmigrationhaltthresholdminimum).
+
+| Context | Name |
+| --- | --- |
+| **Environment variable** | `SERVICECONTROL_MIGRATION_HALTTHRESHOLDPERCENT` |
+| **App config key** | `ServiceControl/Migration/HaltThresholdPercent` |
+| **SCMU field** | N/A |
+
+| Type | Default value |
+| --- | --- |
+| int | `5` |

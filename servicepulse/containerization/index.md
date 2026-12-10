@@ -6,6 +6,9 @@ component: ServicePulse
 
 ServicePulse can be deployed on containers using the [`particular/servicepulse` image](https://hub.docker.com/r/particular/servicepulse).
 
+> [!NOTE]
+> [Integrated ServicePulse](/servicecontrol/servicecontrol-instances/integrated-servicepulse.md), enabled on the ServiceControl Error container, is recommended instead of a separate ServicePulse container, because it is upgraded with the Error instance. A separate container remains useful to front ServiceControl and a Monitoring instance on one address with its [reverse proxy](#reverse-proxy).
+
 The container can be created as shown in this minimal example using `docker run`:
 
 ```shell
