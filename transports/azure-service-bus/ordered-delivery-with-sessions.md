@@ -56,9 +56,9 @@ Session-enabled endpoints don't support `TransportTransactionMode.None`. The end
 
 ### Failures
 
-Immediate retries are supported and don't break the processing order.
+Within the same session, the NServiceBus transport processes one message at a time, even when the endpoint is scaled out. Azure Service Bus grants the session lock to only one endpoint instance at a time. So if a message fails, the endpoint retries it immediately before processing the next message from the session. So [immediate retries](/nservicebus/recoverability/#immediate-retries) don't break the processing order and are supported by the transport.
 
-[Delayed retries](/nservicebus/recoverability/#delayed-retries) would break the processing order, so session-enabled endpoints don't support them. The endpoint fails to start unless delayed retries are [disabled](/nservicebus/recoverability/configure-delayed-retries.md#disabling-through-code).
+[Delayed retries](/nservicebus/recoverability/#delayed-retries) work by acknowledging the failing incoming message and sending a copy of the message with a retry delay back to the incoming queue to retry at a later point. Meanwhile, the endpoint may successfully process later messages in the same session before attempting the delayed message. In a session-enabled endpoint, this breaks processing order, so delayed retries are not supported. The endpoint fails to start unless delayed retries are [disabled](/nservicebus/recoverability/configure-delayed-retries.md#disabling-through-code).
 
 This applies only to delayed retries. Session-enabled endpoints support [delayed delivery](/nservicebus/messaging/delayed-delivery.md), including [saga timeouts](/nservicebus/sagas/timeouts.md).
 
@@ -99,4 +99,5 @@ If a logical endpoint needs to process some message types in order while allowin
 
 The two endpoints can also be [hosted in one process](/nservicebus/hosting/core-hosting.md#hosting-multiple-endpoints).
 
-These endpoints should have distinct names, such as `Sales.Ordered` and `Sales.Unordered`. However, they will be treated as a single logical endpoint for licensing purposes and will count as one licensed endpoint.
+These endpoints will be treated as a single logical endpoint for licensing purposes. Therefore, their names should reflect this to make it easy to identify related queues during renewal. 
+To that end,  it is recommended to use the `.Ordered` suffix for session-enabled endpoints that also have an unordered endpoint.

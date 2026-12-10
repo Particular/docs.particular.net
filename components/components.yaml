@@ -111,7 +111,7 @@
 
 - Key: Autofac
   Name: Autofac Dependency Injection
-  DocsUrl: /nservicebus/dependency-injection/autofac
+  DocsUrl: /nservicebus/upgrades/7to8/dependency-injection
   GitHubOwner: Particular
   Category: DependencyInjection
   ProjectUrl: https://github.com/Particular/NServiceBus.Autofac
@@ -152,7 +152,7 @@
 
 - Key: Castle
   Name: Castle Dependency Injection
-  DocsUrl: /nservicebus/dependency-injection/castlewindsor
+  DocsUrl: /nservicebus/upgrades/7to8/dependency-injection
   GitHubOwner: Particular
   Category: DependencyInjection
   ProjectUrl: https://github.com/Particular/NServiceBus.CastleWindsor
@@ -394,7 +394,7 @@
 
 - Key: Ninject
   Name: Ninject Dependency Injection
-  DocsUrl: /nservicebus/dependency-injection/ninject
+  DocsUrl: /nservicebus/upgrades/7to8/dependency-injection
   GitHubOwner: Particular
   Category: DependencyInjection
   ProjectUrl: https://github.com/Particular/NServiceBus.Ninject
@@ -549,7 +549,7 @@
 
 - Key: Spring
   Name: Spring Dependency Injection
-  DocsUrl: /nservicebus/dependency-injection/spring
+  DocsUrl: /nservicebus/upgrades/7to8/dependency-injection
   GitHubOwner: Particular
   Category: DependencyInjection
   ProjectUrl: https://github.com/Particular/NServiceBus.Spring
@@ -577,7 +577,7 @@
 
 - Key: StructureMap
   Name: StructureMap Dependency Injection
-  DocsUrl: /nservicebus/dependency-injection/structuremap
+  DocsUrl: /nservicebus/upgrades/7to8/dependency-injection
   GitHubOwner: Particular
   Category: DependencyInjection
   ProjectUrl: https://github.com/Particular/NServiceBus.StructureMap
@@ -604,7 +604,7 @@
 
 - Key: Unity
   Name: Unity Dependency Injection
-  DocsUrl: /nservicebus/dependency-injection/unity
+  DocsUrl: /nservicebus/upgrades/7to8/dependency-injection
   GitHubOwner: Particular
   Category: DependencyInjection
   ProjectUrl: https://github.com/Particular/NServiceBus.Unity
@@ -728,7 +728,7 @@
 
 - Key: Extensions.DependencyInjection
   Name: NServiceBus.Extensions.DependencyInjection
-  DocsUrl: /nservicebus/dependency-injection/extensions-dependencyinjection
+  DocsUrl: /nservicebus/upgrades/7to8/dependency-injection
   GitHubOwner: Particular
   Category: DependencyInjection
   ProjectUrl: https://github.com/Particular/NServiceBus.Extensions.DependencyInjection

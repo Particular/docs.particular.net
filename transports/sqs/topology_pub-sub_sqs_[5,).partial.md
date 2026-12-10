@@ -27,16 +27,16 @@ Evolving an existing topology needs to be handled with care. The SQS Transport n
 
 For instance, in the following scenario:
 
-- The system is composed of a publisher and a scaled-out subscriber (two instances, for the sake of the sample)
+- The system is composed of a publisher and a scaled-out subscriber (two instances, for the sake of the example)
 - An event needs to be removed as it is no longer needed
-- The message handler, for the removed event, needs to be removed with no subscribers downtime
+- The message handler, for the removed event, needs to be removed with no subscriber downtime
 
 The following steps need to be put in place:
 
 1. Change the publisher first to stop publishing the event for which the handler needs to be removed
 1. Deploy the publisher changes
 1. Wait for in-flight messages to be consumed
-1. Change the subscriber by removing the not anymore needed handler
-1. Deploy subscriber instances one-by-one with no downtime
-1. Remove the SNS to SQS subscription for the specific event in AWS
+1. Change the subscriber by removing the handler that is no longer needed
+1. Deploy subscriber instances one by one with no downtime
+1. Remove the SNS-to-SQS subscription for the specific event in AWS
 1. If no longer needed, remove the SNS topic for the specific event

@@ -38,7 +38,7 @@ Multi-tier architectures come with many benefits, but there are also trade-offs 
 
 Technology choices are often dictated by the tier you are working in. For example:
 
-- [Infrastructure-as-a-Service](/architecture/azure/compute.md#infrastructure-as-a-service) services offer flexibility for creating environments.
+- [Infrastructure-as-a-Service](/architecture/aws/compute.md#infrastructure-as-a-service) services offer flexibility for creating environments.
 - Web-focused front-end or API layers might use managed hosted options like [Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk) or [LightSail](https://aws.amazon.com/lightsail).
 - [Multiple data store options](/architecture/aws/data-stores.md) exist within AWS which allow moving data persistence to the cloud with little effort.
 - [Messaging options](/architecture/aws/messaging.md) allow for asynchronous communication between tiers.
