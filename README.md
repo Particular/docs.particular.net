@@ -771,6 +771,8 @@ End a line with `[!code ++]` or `[!code --]` to show it as added or removed. Put
 
 The marker can use `//`, `#`, `--`, `;`, `'`, `/* */` or `<!-- -->` comments, or no comment at all. It must be lowercase and the last thing on the line. The rendered page does not show the markers, and the copy button copies the code without the removed lines.
 
+The markers also work in [snippets](#code-snippets). Use the comment syntax of the snippet's file, for example `// [!code ++]` in a `.cs` file or `<!-- [!code ++] -->` in a `.config` file.
+
 ##### Using comments
 
 Any code wrapped in a convention-based comment will be picked up. The comment needs to start with `startcode` which is followed by the key.
