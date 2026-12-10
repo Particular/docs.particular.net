@@ -84,7 +84,7 @@ Only the AppHost project needs these references. `Aspire.Hosting.Dotnet` provide
 
 `AddDefaultComponents()` wires up a complete platform with pre-configured components suitable for local development:
 
-- Learning transport (development-only)
+- Learning transport (in-memory, development-only)
 - ServiceControl error, audit, and monitoring instances
 - ServicePulse web UI
 
