@@ -179,7 +179,7 @@ One term per concept. Avoid synonyms that confuse. Use standard industry terms. 
 Canonical casing:
 
 - **NServiceBus, ServiceControl, ServicePulse, ServiceInsight:** product names
-- **Outbox:** the NServiceBus feature, capitalized in running text, including compounds such as "Outbox storage" and "Outbox-enabled endpoint"
+- **Sagas, Outbox, Subscriptions:** NServiceBus features, capitalized in running text when the text names the feature, as in "the persistence an endpoint uses for Sagas, Outbox, and Subscriptions". A term names the feature when "the ... feature" fits in its place. Outbox always names the feature, so compounds such as "Outbox storage" and "Outbox-enabled endpoint" are capitalized too. A single saga or subscription stays lowercase: "the saga handles the message", "saga data", "each subscription".
 
 ---
 
