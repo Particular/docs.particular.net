@@ -116,7 +116,7 @@ The platform appears in the [Aspire dashboard](https://aspire.dev/dashboard/) as
 - **ServiceControl Monitoring**: the monitoring instance API
 - **Management Studio**: the RavenDB management UI (when using the managed RavenDB instance)
 
-Externally supplied resources are not nested under the platform. An Azure Service Bus or RabbitMQ broker passed in via `AddConnectionString("...")` (or any other `Add*` call), and an existing database attached via `WithStorageRavenDB`, `WithStorageSqlServer`, or `WithStoragePostgreSql`, appear as separate top-level resources in the dashboard. The platform does not own their lifecycle, so it does not group them under itself.
+Externally supplied resources are not nested under the platform. An Azure Service Bus or RabbitMQ broker passed in via `AddConnectionString("...")` (or any other `Add*` call), and an existing database attached via `WithStorageSqlServer`, or `WithStoragePostgreSql`, appear as separate top-level resources in the dashboard. The platform does not own their lifecycle, so it does not group them under itself.
 
 The platform node displays the health status of its child components. It shows `Starting` while they boot, `Running` once all are healthy, and `RuntimeUnhealthy` if any fails.
 
