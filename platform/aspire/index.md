@@ -1,7 +1,7 @@
 ---
 title: Aspire
 summary: Describes how to orchestrate the Particular Platform via an Aspire AppHost
-reviewed: 2026-12-10
+reviewed: 2026-12-11
 component: AspireHostPlatform
 related:
 - samples/aspire/platform
@@ -116,7 +116,7 @@ The platform appears in the [Aspire dashboard](https://aspire.dev/dashboard/) as
 - **ServiceControl Monitoring**: the monitoring instance API
 - **Management Studio**: the RavenDB management UI (when using the managed RavenDB instance)
 
-Externally supplied resources are not nested under the platform. An Azure Service Bus or RabbitMQ broker passed in via `AddConnectionString("...")` (or any other `Add*` call), and an existing database attached via `WithStorageSqlServer`, or `WithStoragePostgreSql`, appear as separate top-level resources in the dashboard. The platform does not own their lifecycle, so it does not group them under itself.
+Externally supplied resources are not nested under the platform. An Azure Service Bus or RabbitMQ broker passed in via `AddConnectionString("...")` (or any other `Add*` call), and an existing database attached via `WithStorageRavenDB`, `WithStorageSqlServer`, or `WithStoragePostgreSql`, appear as separate top-level resources in the dashboard. The platform does not own their lifecycle, so it does not group them under itself.
 
 The platform node displays the health status of its child components. It shows `Starting` while they boot, `Running` once all are healthy, and `RuntimeUnhealthy` if any fails.
 
@@ -180,7 +180,6 @@ snippet: aspire-transport-sqs
 | `QueueNamePrefix`          (`string?`) property on `AmazonSQSTransportSettings`                        | Optional |
 | `TopicNamePrefix`          (`string?`) property on `AmazonSQSTransportSettings`                        | Optional |
 | `S3BucketForLargeMessages` (`IExpressionValue?`) property on `AmazonSQSTransportSettings`              | Optional |
-| `QueueNamePrefix`          (`string?`) property on `AmazonSQSTransportSettings`                        | Optional |
 
 ### SQL Server
 
@@ -203,6 +202,8 @@ ServiceControl uses a database to store error and audit data, retry state, and s
 Register the database on the platform resource with an `AddStorage*` or `WithStorage*` extension, then pass the same resource to the ServiceControl Error and Audit instances that use it. `AddDefaultComponents()` passes it automatically. The Monitoring instance does not require a database.
 
 The Error and Audit instances can store their data in RavenDB, SQL Server, or PostgreSQL. See [ServiceControl storage](/servicecontrol/storage/) to choose between them.
+
+Changing the storage of an existing platform, for example from `AddStorageRavenDB` to `WithStorageSqlServer`, does not move the data, and the instances start with empty storage. See [Migrating from RavenDB to SQL storage](/servicecontrol/migrations/ravendb-to-sql/).
 
 ### RavenDB
 
@@ -233,7 +234,7 @@ External RavenDB instances are not nested under the platform in the dashboard, s
 
 _Available in version 1.3 and later_
 
-`WithStorageSqlServer(database, messageBodyStorage)` attaches an existing SQL Server database, for example one supplied with `AddConnectionString` or `AddAzureSqlServer().AddDatabase()`. ServiceControl keeps message bodies outside the database, so the second argument sets where they are stored. See [Message body storage](#configuring-servicecontrol-database-message-body-storage).
+`WithStorageSqlServer(database, messageBodyStorage)` attaches an existing SQL Server database, for example one supplied with `AddConnectionString` or `AddAzureSqlServer().AddDatabase()`. ServiceControl stores large and binary message bodies outside the database, so the second argument sets where they are stored. See [Message body storage](#configuring-servicecontrol-database-message-body-storage).
 
 snippet: aspire-storage-sqlserver
 
@@ -250,7 +251,7 @@ The database must exist before the instances start, and the server must have Ful
 
 _Available in version 1.3 and later_
 
-`WithStoragePostgreSql(database, messageBodyStorage)` attaches an existing PostgreSQL database, for example one supplied with `AddPostgres().AddDatabase()`, `AddAzurePostgresFlexibleServer().AddDatabase()`, or `AddConnectionString`. ServiceControl keeps message bodies outside the database, so the second argument sets where they are stored. See [Message body storage](#configuring-servicecontrol-database-message-body-storage).
+`WithStoragePostgreSql(database, messageBodyStorage)` attaches an existing PostgreSQL database, for example one supplied with `AddPostgres().AddDatabase()`, `AddAzurePostgresFlexibleServer().AddDatabase()`, or `AddConnectionString`. ServiceControl stores large and binary message bodies outside the database, so the second argument sets where they are stored. See [Message body storage](#configuring-servicecontrol-database-message-body-storage).
 
 For the following example, install `Aspire.Hosting.PostgreSQL` in the AppHost project to use `AddPostgres`.
 
@@ -262,7 +263,7 @@ See [PostgreSQL storage](/servicecontrol/storage/postgresql/) for the supported 
 
 #### Token authentication
 
-PostgreSQL can authenticate with a token instead of a password. Set `TokenAuthentication` in the optional `configure` callback of `WithStoragePostgreSql`, and set `Username` to the database role the instances connect as. ServiceControl gets the token itself; see [Token authentication](/servicecontrol/storage/postgresql/#authentication-token-authentication) for the credentials each method uses.
+PostgreSQL can authenticate with a token instead of a password. Set `TokenAuthentication` in the optional `configure` callback of `WithStoragePostgreSql`, and set `Username` to the database role the instances connect as, unless the connection string already contains it. Setting `Username` or `TokenScope` without `TokenAuthentication` throws an `ArgumentException`. ServiceControl gets the token itself; see [Token authentication](/servicecontrol/storage/postgresql/#authentication-token-authentication) for the credentials each method uses.
 
 When a database resource exposes a `Password` connection property, the integration uses password authentication and ignores the token settings. A local database container, such as one from `RunAsContainer()`, exposes that property, so the same AppHost can run locally and publish with token authentication.
 
@@ -274,7 +275,7 @@ Use `PostgreSqlTokenAuthentication.AzureEntraId` for Azure Database for PostgreS
 
 snippet: aspire-storage-postgresql-entra-id
 
-ServiceControl works out the token scope from the server host name. For other host names, such as a custom DNS alias, set `TokenScope` to the server's Microsoft Entra scope.
+ServiceControl works out the token scope from the server host name. For other host names, such as a custom DNS alias, set `TokenScope` to the server's Microsoft Entra scope. `TokenScope` applies only to `AzureEntraId`.
 
 ##### AWS IAM
 
@@ -297,7 +298,7 @@ snippet: aspire-storage-postgresql-aws-iam
 
 _Applies only to SQL Server and PostgreSQL storage_
 
-With SQL Server and PostgreSQL storage, ServiceControl stores message bodies outside the database. See [External message body storage](/servicecontrol/storage/external-body/) for how ServiceControl uses it. `WithStorageSqlServer` and `WithStoragePostgreSql` require a message body storage provider, because no location works on every host. The instances that use the database store their message bodies there, unless an instance sets its own location.
+With SQL Server and PostgreSQL storage, ServiceControl stores small text message bodies in the database, and larger and binary bodies in an external store. See [External message body storage](/servicecontrol/storage/external-body/) for how ServiceControl uses it. `WithStorageSqlServer` and `WithStoragePostgreSql` require a message body storage provider, because no location works on every host. The instances that use the database store their message bodies there, unless an instance sets its own location.
 
 #### File system
 
@@ -323,7 +324,7 @@ snippet: aspire-storage-body-s3
 
 #### Storage locations
 
-Instances that use the same database and schema share their message bodies, because ServiceControl deletes expired bodies for the whole schema. Instances in different schemas must not share a location. The integration names the volume, blob container, or S3 key prefix after the database and schema, so each schema gets its own location. For the same reason, the provider passed to `WithStorageSqlServer` or `WithStoragePostgreSql` cannot set `volumeName`, `containerName`, or `keyPrefix`; registering the database throws an `ArgumentException` if it does.
+Instances that use the same database and schema share one location, so that the Error instance can show the bodies of messages any of them ingests. Instances in different schemas must not share a location, because retention deletes the bodies in a location by time period, whichever schema they belong to. The integration names the volume, blob container, or S3 key prefix after the database and schema, so each schema gets its own location. Schema names that differ only in case and punctuation get the same location. For the same reason, the provider passed to `WithStorageSqlServer` or `WithStoragePostgreSql` cannot set `volumeName`, `containerName`, or `keyPrefix`; registering the database throws an `ArgumentException` if it does.
 
 To store an instance's message bodies in a different location, call `WithMessageBodyStorage` on the instance. A provider passed there can name its location.
 
@@ -335,11 +336,11 @@ The AppHost logs a warning when instances that share a schema store their bodies
 
 _Applies only to SQL Server and PostgreSQL storage_
 
-The Error and Audit instances can use the same database. Each instance uses its own schema. By default, the Error instance uses the default schema of the connection (`dbo` for SQL Server, `public` for PostgreSQL) and the Audit instance uses `sc_audit`. Set a different schema with `WithDatabaseSchema`:
+The Error and Audit instances can use the same database. Each instance uses its own schema. By default, the Error instance uses the default schema of the connection, usually `dbo` for SQL Server and `public` for PostgreSQL, and the Audit instance uses `sc_audit`. Set a different schema with `WithDatabaseSchema`:
 
 snippet: aspire-storage-shared-database
 
-See [Sharing a database](/servicecontrol/storage/#sharing-a-database) for the rules ServiceControl applies.
+The AppHost throws an `InvalidOperationException` when an Error and an Audit instance use the same database and schema, and when `WithDatabaseSchema` or `WithMessageBodyStorage` is called on an instance that uses RavenDB. See [Sharing a database](/servicecontrol/storage/#sharing-a-database) for the rules ServiceControl applies.
 
 #### Scaling out audit ingestion
 
@@ -602,13 +603,15 @@ The available modes are:
 
 `WithRunMode` is configured per ServiceControl instance, so the Error, Audit, and Monitoring instances can each use a different mode when required.
 
+With SQL Server and PostgreSQL storage, setup applies the database migrations, and the instances do not apply them at startup. When instances run in `Run` mode, run setup after every ServiceControl upgrade. See [Run setup](/servicecontrol/storage/sqlserver/#run-setup) for SQL Server and [Run setup](/servicecontrol/storage/postgresql/#run-setup) for PostgreSQL.
+
 ## Publishing and deploying
 
 The integration's components are standard Aspire resources, so they participate in `aspire publish` and `aspire deploy` like any other resource. The synthetic platform parent resource is excluded from the publish manifest, but every component it owns (the ServiceControl instances, ServicePulse, and the managed RavenDB instance) is included as a normal container resource in the published output. Externally supplied resources, such as an Azure Service Bus broker passed in via `AddConnectionString`, appear as they would in any other Aspire AppHost.
 
 Aspire supports multiple deployment targets, including [Docker Compose](https://aspire.dev/deployment/docker-compose/), Kubernetes, and Azure Container Apps. See [Aspire pipelines](https://aspire.dev/deployment/pipelines/) for the deployment model and the supported targets.
 
-Two integration-specific points to keep in mind for any publish target:
+Keep the following integration-specific points in mind for any publish target:
 
 - The license parameter default is materialized into the manifest at publish time. Supply the license through Aspire parameter inputs in production so the value does not live in the published output. See [Supplying the license in production](#production-considerations-supplying-the-license-in-production).
 - The Learning transport is blocked in publish mode.
@@ -618,7 +621,7 @@ Two integration-specific points to keep in mind for any publish target:
 
 ### "No transport configured" exception at startup
 
-`AddParticularPlatform` requires a transport to be configured via one of the `WithTransport*` extensions before any platform component can be wired. Call `WithTransportLearning()`, `WithTransportAzureServiceBus(asb)`, or `WithTransportRabbitMQ(routing, rabbit)` on the platform builder. Alternatively, call `AddDefaultComponents()`, which falls back to the Learning transport when no transport has been set.
+`AddParticularPlatform` requires a transport to be configured via one of the `WithTransport*` extensions before any platform component can be wired. Call one of the extensions described in [Configuring the transport](#configuring-the-transport) on the platform builder. Alternatively, call `AddDefaultComponents()`, which falls back to the Learning transport when no transport has been set.
 
 ### Platform stays in `RuntimeUnhealthy` with no children
 

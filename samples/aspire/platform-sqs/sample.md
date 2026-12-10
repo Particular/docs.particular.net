@@ -36,6 +36,7 @@ The [Aspire orchestration project](https://aspire.dev/get-started/app-host/?lang
 - Two projects, each of which is an NServiceBus endpoint. All of these projects reference the `platform` resource.
   - `clientui`
   - `sales`
+- A RavenDB container for the ServiceControl data
 - ServiceControl error, audit and monitoring instances
 - ServicePulse
 
@@ -74,7 +75,7 @@ Each endpoint project creates an Amazon SQS transport and sets the queue prefix 
 
 snippet: transport-config
 
-Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport and ServiceControl database are recreated and will not contain the queues and tables needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
+Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport is recreated and will not contain the queues needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
 
 snippet: enable-installers
 

@@ -30,6 +30,7 @@ Install the [Aspire CLI and .NET SDK](/platform/aspire/#prerequisites) before bu
 The [Aspire orchestration project](https://aspire.dev/get-started/app-host/?lang=csharp) defines multiple resources and the relationships between them:
 
 - A Particular platform resource named `particular`, which includes:
+  - A RavenDB container for the ServiceControl data
   - Default ServiceControl error, audit and monitoring instances
   - ServicePulse
   - Learning transport
@@ -61,7 +62,7 @@ Each endpoint project configures the learning transport:
 
 snippet: transport-config
 
-Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport and ServiceControl database are recreated and will not contain the queues and tables needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
+Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport is recreated and will not contain the queues needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
 
 snippet: enable-installers
 
