@@ -2,19 +2,19 @@
 title: Migrating from RavenDB to SQL storage
 summary: How to move ServiceControl Error and Audit instances from RavenDB to SQL Server or PostgreSQL storage
 isUpgradeGuide: true
-reviewed: 2026-12-10
+reviewed: 2026-11-24
 component: ServiceControl
 ---
 
-SQL Server and PostgreSQL storage are available from ServiceControl 7. Upgrading an existing instance doesn't change its storage: it continues to use RavenDB with its existing data. How to move to SQL storage depends on the instance type:
+SQL Server and PostgreSQL storage are available from ServiceControl 7. Upgrading an existing instance to version 7 doesn't change its storage: it continues to use RavenDB with its existing data. How to move to SQL storage depends on the instance type:
 
 | Instance | How to move to SQL storage |
 | --- | --- |
 | [Audit instance](#audit-instances) | Replace it with a new Audit instance that uses SQL storage. No data migration is needed. |
-| [Error instance](#error-instances) | From version 7.1, switch the instance to SQL storage in place. The instance copies its data from RavenDB. |
+| [Error instance](#error-instances) | [Coming soon](https://github.com/Particular/ServiceControl/issues/6191), keep using RavenDB until then. |
 
 > [!WARNING]
-> Do not change `StorageType` on an existing instance and start it without following the migration procedure. The data is not moved, and the instance starts with empty storage.
+> Do not change `StorageType` on an existing instance to switch to SQL storage. The data is not moved, and the instance starts with empty storage.
 
 ## Audit instances
 
@@ -31,8 +31,6 @@ Until the old instance is decommissioned, the Error instance queries both Audit 
 
 ## Error instances
 
-From ServiceControl 7.1, an Error instance can move its data from RavenDB to SQL storage. The instance is switched in place and keeps its name, queues, and configuration. The data the instance needs to start is copied during a short outage, and the rest is copied in the background after the instance has started on SQL storage.
+Migration of Error instances from RavenDB to SQL Server or PostgreSQL storage is coming soon. It is not yet available.
 
-See [Migrating an Error instance from RavenDB to SQL storage](error-instances.md) for the procedure, and the [Error instance migration reference](error-instances-reference.md) for what is copied, the commands, and troubleshooting.
-
-Error and Audit instances can be moved independently, in either order. An Error instance that uses RavenDB can use Audit instances that use SQL storage, and the other way around.
+Until then, keep Error instances on RavenDB. An Error instance that uses RavenDB can use Audit instances that use SQL storage, so Audit instances can be moved to SQL storage now.

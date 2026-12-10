@@ -72,4 +72,4 @@ Back up and monitor each instance's database and, for SQL-backed instances, its 
 To move an existing RavenDB instance to SQL Server or PostgreSQL, see [Migrating from RavenDB to SQL storage](/servicecontrol/migrations/ravendb-to-sql/).
 
 > [!WARNING]
-> Do not switch providers by only changing `StorageType` on an existing instance. The data is not moved, and the instance starts with empty storage. To move an Error instance, follow the [Error instance migration](/servicecontrol/migrations/ravendb-to-sql/error-instances.md).
+> Do not switch providers by changing `StorageType` on an existing instance. The data is not moved, and the instance starts with empty storage.
