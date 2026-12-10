@@ -13,7 +13,7 @@ var platform = builder
 #endregion
 
 #region persistence
-var persistence = platform.AddPersistenceRavenDb("particular-persistence");
+var persistence = platform.AddStorageRavenDB("particular-persistence");
 #endregion
 
 #region throughput-reporting-params

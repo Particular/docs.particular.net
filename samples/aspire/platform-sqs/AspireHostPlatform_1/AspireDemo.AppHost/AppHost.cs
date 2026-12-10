@@ -20,8 +20,11 @@ var platform = builder
             conf.QueueNamePrefix = resourceNamePrefix;
             conf.TopicNamePrefix = resourceNamePrefix;
         }
-    )
-    .AddDefaultComponents();
+    );
+
+platform.AddStorageRavenDB("particular-persistence");
+
+platform.AddDefaultComponents();
 #endregion
 
 #region endpoints

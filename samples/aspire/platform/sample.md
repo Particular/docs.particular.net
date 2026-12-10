@@ -39,7 +39,7 @@ The [Aspire orchestration project](https://aspire.dev/get-started/app-host/?lang
 
 #### Platform configuration
 
-`AddParticularPlatform` registers the Particular Platform as a resource named `particular`. The `.WithDefaultComponents` registers the remaining platform components using their default configuration — the ServiceControl error, audit and monitoring instances, ServicePulse, Learning transport and RavenDB for the database.
+`AddParticularPlatform` registers the Particular Platform as a resource named `particular`. `AddStorageRavenDB` adds a [RavenDB](/servicecontrol/storage/ravendb/) container for the ServiceControl data. `AddDefaultComponents` registers the remaining platform components using their default configuration: the ServiceControl error, audit, and monitoring instances, ServicePulse, and the Learning transport.
 
 snippet: platform-config
 

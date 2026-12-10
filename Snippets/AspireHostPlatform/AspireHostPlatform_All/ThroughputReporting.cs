@@ -8,7 +8,7 @@ public class ThroughputReporting
     public void AzureServiceBus(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-asb
 
@@ -30,7 +30,7 @@ public class ThroughputReporting
     public void RabbitMQ(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-rabbitmq
 
@@ -47,7 +47,7 @@ public class ThroughputReporting
     public void AmazonSQS(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-sqs
 
@@ -68,7 +68,7 @@ public class ThroughputReporting
     public void SQLServer(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-sqlserver
 

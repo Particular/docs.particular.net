@@ -7,9 +7,11 @@ public class Overview
 #region aspire-apphost
         var builder = DistributedApplication.CreateBuilder(args);
 
-        var platform = builder
-            .AddParticularPlatform("particular")
-            .AddDefaultComponents();
+        var platform = builder.AddParticularPlatform("particular");
+
+        platform.AddStorageRavenDB("particular-persistence");
+
+        platform.AddDefaultComponents();
 
         var sales = builder.AddDotnetProject("Sales", "../Sales/Sales.csproj")
             .WithParticularPlatform(platform);

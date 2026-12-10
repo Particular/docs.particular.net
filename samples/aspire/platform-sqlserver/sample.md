@@ -60,7 +60,7 @@ builder
 
 #### ServiceControl Database
 
-The platform requires a database to store the data managed by its ServiceControl instances. `AddPersistenceRavenDb` adds a [RavenDB](/persistence/ravendb/) resource named `particular-persistence` for this purpose.
+The platform requires a database to store the data managed by its ServiceControl instances. `AddStorageRavenDB` adds a [RavenDB](/servicecontrol/storage/ravendb/) resource named `particular-persistence` for this purpose.
 
 snippet: persistence
 
