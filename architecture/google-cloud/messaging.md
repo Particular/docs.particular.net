@@ -31,7 +31,7 @@ NServiceBus addresses some of these limitations:
 - Pub/Sub has no queues. The Google Pub/Sub transport builds each queue from [a topic and a subscription](/transports/google-pub-sub/topology.md#queues).
 - Without transactions, a message can be processed more than once. The [Outbox](/nservicebus/outbox/) deduplicates messages and keeps outgoing messages consistent with business data.
 - NServiceBus provides customizable [immediate](/nservicebus/recoverability/configure-immediate-retries.md) and [delayed](/nservicebus/recoverability/configure-delayed-retries.md) retry policies. Pub/Sub limits each [delayed retry](/transports/google-pub-sub/transaction-support.md#retries-delayed-retries) to 600 seconds.
-- The [claim check pattern](/nservicebus/messaging/claimcheck/) allows payloads larger than 10 MB.
+- The [claim check pattern](/nservicebus/messaging/claimcheck/) allows payloads larger than 10 MB. NServiceBus has no claim check implementation for Cloud Storage, so use the [file share implementation](/nservicebus/messaging/claimcheck/file-share.md) or a [custom implementation](/nservicebus/messaging/claimcheck/custom.md).
 
 [**Try the Google Pub/Sub transport sample →**](/samples/google-pub-sub/simple/)
 
@@ -57,6 +57,9 @@ The [SQL Server transport](/transports/sql/) and the [PostgreSQL transport](/tra
 - More expensive and laborious to scale
 - Impacts overall database performance
 - Lower message throughput compared to specialized message queuing technologies
+
+> [!NOTE]
+> Cloud SQL for SQL Server [does not offer](https://docs.cloud.google.com/sql/docs/sqlserver/features) the Microsoft Distributed Transaction Coordinator. Use the same connection string for the SQL Server transport, the persistence, and business data, or select a [transaction mode](/transports/sql/transactions.md) that does not need distributed transactions.
 
 [**Try the SQL Server transport sample →**](/samples/sqltransport/simple/)
 

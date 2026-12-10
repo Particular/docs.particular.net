@@ -24,7 +24,7 @@ flowchart LR
 - Users initiate requests through their **front end system**. This front end system can be a web application, a terminal, a mobile device, or a third party system.
 - Requests are stored and queued as messages in Pub/Sub. The Google Pub/Sub transport builds the queue from [a topic and a subscription](/transports/google-pub-sub/topology.md#queues).
 - Workers are hosted in a [Cloud Run worker pool](/architecture/google-cloud/compute.md#serverless-cloud-run) or in [Google Kubernetes Engine](/architecture/google-cloud/compute.md#containers) (GKE). The workers use NServiceBus to receive messages from Pub/Sub, process the messages, and store business data in a data store.
-- On GKE, the number of workers can [scale with the number of unacknowledged messages](https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/autoscaling-metrics) in the subscription.
+- The number of workers can scale with the number of unacknowledged messages in the subscription, both [on GKE](https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/autoscaling-metrics) and [in a Cloud Run worker pool](https://docs.cloud.google.com/run/docs/tutorials/autoscale-workerpools-pubsub).
 
 ## Challenges
 

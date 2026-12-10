@@ -11,7 +11,7 @@ Within the context of a multi-tier application, messaging can help evolve and mo
 
 - More clearly separate tiers through the use of clearly defined message contracts.
 - Reduce the need for [batch jobs](https://particular.net/blog/death-to-the-batch-job).
-- Implement long-running or [time-dependent business processes](https://particular.net/webinars/got-the-time). On Google Cloud, time-dependent processes need a [SQL transport](/architecture/google-cloud/messaging.md#sql-transports), because the Google Pub/Sub transport does not support saga timeouts.
+- Implement long-running or [time-dependent business processes](https://particular.net/webinars/got-the-time). On Google Cloud, time-dependent processes need a transport that supports delayed delivery, such as a [SQL transport](/architecture/google-cloud/messaging.md#sql-transports), because the Google Pub/Sub transport does not support saga timeouts.
 
 ```mermaid
 flowchart LR

@@ -19,7 +19,7 @@ On each of the following services, the transport can get its [credentials](/tran
 
 | Resource type | Use for | Considerations |
 |:---|:---|:---|
-| [Worker pool](https://docs.cloud.google.com/run/docs/deploy-worker-pools) | Endpoints that receive messages | Designed for continuous background work, such as receiving from pull subscriptions. A worker pool has no HTTP endpoint. |
+| [Worker pool](https://docs.cloud.google.com/run/docs/deploy-worker-pools) | Endpoints that receive messages | Designed for continuous background work, such as receiving from pull subscriptions. A worker pool has no HTTP endpoint and does not scale automatically. Set the number of instances, or scale on the Pub/Sub backlog with [Cloud Run External Metrics Autoscaling](https://docs.cloud.google.com/run/docs/configuring/workerpools/crema-autoscaling). |
 | [Service](https://docs.cloud.google.com/run/docs/resource-model) | Web applications that send messages | By default, a service gets CPU only while it processes HTTP requests, and it scales to zero instances without requests. An endpoint that receives messages in a service needs [instance-based billing](https://docs.cloud.google.com/run/docs/configuring/billing-settings) and at least one [minimum instance](https://docs.cloud.google.com/run/docs/configuring/min-instances). |
 
 [**Host NServiceBus applications in Docker containers →**](/nservicebus/hosting/docker-host/)
