@@ -260,7 +260,9 @@ See [PostgreSQL storage](/servicecontrol/storage/postgresql/) for the supported 
 
 PostgreSQL can authenticate with a token instead of a password. Set `TokenAuthentication` in the optional `configure` callback of `WithStoragePostgreSql`, and set `Username` to the database role the instances connect as. ServiceControl gets the token itself; see [Token authentication](/servicecontrol/storage/postgresql/#authentication-token-authentication) for the credentials each method uses.
 
-When the database resource has a password, the integration uses password authentication and ignores the token settings. A local database container, such as one from `RunAsContainer()`, has a password, so the same AppHost can run locally and publish with token authentication.
+When a database resource exposes a `Password` connection property, the integration uses password authentication and ignores the token settings. A local database container, such as one from `RunAsContainer()`, exposes that property, so the same AppHost can run locally and publish with token authentication.
+
+With `AddConnectionString`, a password in the connection string does not disable the token settings. Leave `TokenAuthentication` unset when using password authentication with this resource.
 
 ##### Microsoft Entra ID
 
