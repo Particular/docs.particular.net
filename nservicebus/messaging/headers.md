@@ -351,8 +351,15 @@ The value is `True` for:
 * Messages sent with `SendOptions.StartNewTraceOnReceive()`
 * Delayed messages and delayed retries that have a `traceparent` header
 
+#end-if
+#if-version [9,10)
 Other sends have the value `False`.
+#end-if
+#if-version [10,)
+In version 10.3 and later:
 
+* Other sends do not have the header. Earlier versions add the value `False`. In both cases, the receiving endpoint continues the sender's trace.
+* The value is not `True` for delayed messages and delayed retries when the related [trace mode option](/nservicebus/operations/opentelemetry.md#traces-delayed-messages) is set to `ContinueExisting`.
 #end-if
 
 ## Audit headers
