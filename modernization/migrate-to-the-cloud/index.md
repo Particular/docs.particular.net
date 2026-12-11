@@ -1,7 +1,7 @@
 ---
 title: Migrate to the Cloud
 summary: Discover strategies for moving NServiceBus endpoints to AWS or Azure, enabling reliable hybrid cloud integration and gradual modernization.
-reviewed: 2025-06-19
+reviewed: 2026-12-11
 callsToAction: ['solution-architect','architecture-review']
 related:
   - nservicebus/bridge
@@ -10,7 +10,7 @@ related:
 
 Moving on-premises systems to the cloud allows them to benefit from [the advantages](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html) offered by cloud computing.
 
-NServiceBus supports queuing technologies provided by cloud providers like AWS and Azure, so any on-premise NServiceBus endpoints can be migrated to the cloud. The following migration guides provide more details on specific cloud providers:
+NServiceBus supports queuing technologies provided by cloud providers like AWS and Azure, so any on-premises NServiceBus endpoints can be migrated to the cloud. The following migration guides provide more details on specific cloud providers:
 
 - [Migrating from on-premises to Microsoft Azure](/modernization/migrate-to-the-cloud/on-premises-to-azure.md)
 - [Migrating from on-premises to AWS](/modernization/migrate-to-the-cloud/on-premises-to-aws.md)
@@ -25,7 +25,7 @@ The resulting [hybrid system](/architecture/hybrid-systems.md) requires that on-
 
 ### Hybrid system communication
 
-Queueing technologies do not inherently communicate with each other. As on-premises systems begin moving to the cloud or new services are added, communication from on-premises to cloud technologies becomes essential.
+Queuing technologies do not inherently communicate with each other. As on-premises systems begin moving to the cloud or new services are added, communication from on-premises to cloud technologies becomes essential.
 
 The [NServiceBus Messaging Bridge](/nservicebus/bridge) acts as a connector, allowing on-premises endpoints to exchange messages seamlessly and reliably with those in the cloud.
 
