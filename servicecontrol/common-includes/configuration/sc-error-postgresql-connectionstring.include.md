@@ -1,6 +1,6 @@
 ### LicensingComponent/PostgreSQL/ConnectionString
 
-Version: 5.10.0+
+chip: Added in version 5.10.0
 
 The connection string that will provide at least read access to all queue tables.
 

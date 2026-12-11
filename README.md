@@ -609,6 +609,29 @@ On pages where the snippets span more than one [NuGet package alias](https://git
 
 A full NuGet-style version expression is required. `#if-version 6` is not allowed because ultimately it would not be clear if that meant version 6 and above `[6, )` or only version 6 `[6, 7)`.
 
+### Chips on a heading
+
+A `chip:` line shows a short label as a chip on the heading above it. Use it for a fact a reader scanning the headings needs, such as the version that added a setting. Product documentation, such as ServiceControl and ServicePulse, states version differences this way instead of using the version selector.
+
+```markdown
+### ServiceControl/Database/Schema
+
+chip: Added in version 7.0
+
+The schema that contains the Error instance tables.
+```
+
+For a setting that later versions no longer use, give the range of versions that use it, such as `chip: Added in versions 5.4.0 to 6.4.0`. Explain on the page what replaced the setting.
+
+To color a chip, add a kind: `chip[caution]: Applies only to RavenDB storage`. The kinds are `note`, `tip`, `important`, `warning`, and `caution`, the same names as the alert kinds. A chip without a kind is blue, the same as `note`.
+
+* Put each line directly under the heading, with a blank line before and after it. Without the blank lines, the line joins the paragraph next to it and the build fails.
+* A heading can have several chips. Put each `chip:` line directly under the heading or under the previous `chip:` line. The build fails if a `chip:` line follows anything else.
+* The build fails on an unknown kind, a missing colon, or an empty label. It does not check the label itself, so write versions as `X.Y.Z` and a range with the earlier version first.
+* The line works in a [markdown include](#markdown-includes) that starts with the heading, because includes are inserted before the markdown is converted.
+* A chip does not change the heading's anchor, and the table of contents leaves it out.
+* A `chip:` line inside a code block is shown as written.
+
 
 ### Markdown includes
 

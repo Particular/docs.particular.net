@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.ServicePulse.Authority
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The URL of the OpenID Connect authority for ServicePulse to use when authenticating users.
 

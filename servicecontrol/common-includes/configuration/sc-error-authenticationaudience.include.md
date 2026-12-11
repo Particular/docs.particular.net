@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.Audience
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The expected audience value in the JWT token, typically the application ID or URI of the API.
 

@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/Database/CommandTimeout
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The command timeout, in seconds, for SQL database operations.
 

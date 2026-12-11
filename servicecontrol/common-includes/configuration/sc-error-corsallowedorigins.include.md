@@ -1,6 +1,6 @@
 ### ServiceControl/Cors.AllowedOrigins
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 A comma-separated list of allowed origins, e.g. `https://servicepulse.yourcompany.com,https://admin.yourcompany.com`
 

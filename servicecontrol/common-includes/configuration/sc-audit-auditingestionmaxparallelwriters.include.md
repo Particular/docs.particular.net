@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/AuditIngestionMaxParallelWriters
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The maximum number of batches that are written to storage in parallel.
 

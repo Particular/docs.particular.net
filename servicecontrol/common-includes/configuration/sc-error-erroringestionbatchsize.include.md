@@ -1,6 +1,6 @@
 ### ServiceControl/ErrorIngestionBatchSize
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The maximum number of messages in each ingestion batch. If not set, the default is [`MaximumConcurrencyLevel`](/servicecontrol/servicecontrol-instances/configuration.md#performance-tuning-servicecontrolmaximumconcurrencylevel) divided by the resolved [number of writers](/servicecontrol/servicecontrol-instances/configuration.md#performance-tuning-servicecontrolerroringestionmaxparallelwriters).
 

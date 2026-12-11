@@ -1,6 +1,6 @@
 ### LicensingComponent/ASB/SubscriptionId
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The Azure [subscription ID](https://learn.microsoft.com/en-us/azure/azure-portal/get-subscription-tenant-id#find-your-azure-subscription) that contains the Azure Service Bus namespace.
 

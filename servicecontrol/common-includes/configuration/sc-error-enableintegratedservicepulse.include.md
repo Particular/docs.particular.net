@@ -1,6 +1,6 @@
 ### ServiceControl/EnableIntegratedServicePulse
 
-_Added in version 6.13.0_
+chip: Added in version 6.13.0
 
 Set to `true` to enable [integrated ServicePulse](/servicecontrol/servicecontrol-instances/integrated-servicepulse.md) included in ServiceControl versions 6.13 and above.
 

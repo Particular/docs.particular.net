@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.Authority
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The URL of the OpenID Connect authority (identity provider) used to authenticate tokens.
 

@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.ServicePulse.ClientId
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The client ID for ServicePulse to use when authenticating with the identity provider.
 

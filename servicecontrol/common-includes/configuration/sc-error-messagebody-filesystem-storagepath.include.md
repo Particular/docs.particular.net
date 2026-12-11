@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/FileSystem/StoragePath
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The directory where message bodies are stored when `MessageBody/StorageType` is `FileSystem`.
 

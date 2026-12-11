@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/Azure/ManagedIdentityClientId
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The client ID of the user-assigned managed identity used to access Azure Blob Storage. When this setting is not specified, the default Azure credential chain is used.
 

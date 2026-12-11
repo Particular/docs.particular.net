@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/MessageBody/FileSystem/DataSpaceRemainingThreshold
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The percentage of disk space that must remain available on the drive containing the message body storage directory. The value must be between `0` and `100`.
 

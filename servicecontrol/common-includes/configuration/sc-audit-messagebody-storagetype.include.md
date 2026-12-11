@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/MessageBody/StorageType
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The external storage provider used for message bodies.
 

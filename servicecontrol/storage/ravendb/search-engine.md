@@ -42,7 +42,7 @@ An existing Corax index therefore moves to Lucene when its definition changes, f
 
 ## Detecting indexes that use Corax
 
-_Available in version 6.20_
+chip: Added in version 6.20.0
 
 Error and audit instances report indexes using Corax in two ways:
 
