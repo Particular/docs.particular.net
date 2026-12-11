@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/Authentication.Enabled
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Enables or disables authentication. This is a **Global switch** and all other authentication settings are ignored unless this is `true`.
 

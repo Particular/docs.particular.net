@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.ServicePulse.ApiScopes
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The API scopes for ServicePulse to request when authenticating. This is a JSON array of scope strings, e.g. `["api://{app-id}/api.access"]`
 

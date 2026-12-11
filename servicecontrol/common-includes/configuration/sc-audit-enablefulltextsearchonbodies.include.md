@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/EnableFullTextSearchOnBodies
 
-_Added in 4.17.0_
+chip: Added in version 4.17.0
 
 _Applies only to RavenDB storage_
 

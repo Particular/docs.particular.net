@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.ServicePulse.OfflineAccessScopeEnabled
 
-_Added in version 6.18.3_
+chip: Added in version 6.18.3
 
 Whether ServicePulse should request the `offline_access` scope. ServiceControl composes the complete scope string ServicePulse uses to sign in from `ServicePulse.ApiScopes` plus the fixed `openid profile email` scopes and, unless this setting is `false`, `offline_access`.
 

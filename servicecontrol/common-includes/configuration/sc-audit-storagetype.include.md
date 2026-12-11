@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/StorageType
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The storage implementation used by the Audit instance. This setting is required; an instance without it does not start.
 

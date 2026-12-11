@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/ForwardedHeaders.KnownProxies
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 A comma-separated list of trusted proxy IP addresses, e.g. `127.0.0.1`
 

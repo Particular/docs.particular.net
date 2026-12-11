@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/Azure/ContainerName
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The Azure Blob Storage container used to store message bodies.
 

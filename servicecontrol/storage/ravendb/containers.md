@@ -72,7 +72,7 @@ As the ServiceControl RavenDB container extends the official RavenDB container, 
 
 ### RavenDB client certificate
 
-_Added in ServiceControl version 6.3.0_
+chip: Added in version 6.3.0
 
 Configure the following settings on the Error or Audit container, not the RavenDB database container. When connecting to an external RavenDB instance, the client certificate settings are attempted in this order:
 

@@ -1,6 +1,6 @@
 ### ServiceControl/ShutdownTimeout
 
-_Added in version 6.5.0_
+chip: Added in version 6.5.0
 
 The maximum allowed time for the process to complete the shutdown.
 

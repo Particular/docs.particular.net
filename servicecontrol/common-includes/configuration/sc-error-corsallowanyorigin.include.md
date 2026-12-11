@@ -1,6 +1,6 @@
 ### ServiceControl/Cors.AllowAnyOrigin
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Allows requests from any origin.
 

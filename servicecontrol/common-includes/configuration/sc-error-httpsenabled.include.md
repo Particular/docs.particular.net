@@ -1,6 +1,6 @@
 ### ServiceControl/Https.Enabled
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Enables Kestrel HTTPS with a certificate.
 

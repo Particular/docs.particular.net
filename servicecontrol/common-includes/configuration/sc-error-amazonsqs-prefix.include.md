@@ -1,6 +1,6 @@
 ### LicensingComponent/AmazonSQS/Prefix
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 Report only on queues that begin with the specified prefix. This is commonly used when one AWS account must contain queues for multiple projects or multiple environments.
 

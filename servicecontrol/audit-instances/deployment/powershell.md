@@ -45,7 +45,7 @@ snippet: ps-new-audit-instance-ravendb
 
 #### SQL Server or PostgreSQL storage
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 Set `-StorageType` to `SQLServer` or `PostgreSQL` and pass `-DatabaseConnectionString`. See [SQL Server storage](/servicecontrol/storage/sqlserver/) or [PostgreSQL storage](/servicecontrol/storage/postgresql/) to prepare the database. The cmdlet does not accept `-DBPath`, `-DatabaseMaintenancePort`, or `-EnableFullTextSearchOnBodies` with these storage types.
 

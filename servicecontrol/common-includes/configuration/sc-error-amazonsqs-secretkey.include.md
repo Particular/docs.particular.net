@@ -1,6 +1,6 @@
 ### LicensingComponent/AmazonSQS/SecretKey
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The AWS Secret Access Key to use to discover queue names and gather per-queue metrics.
 

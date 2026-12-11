@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/S3/BucketName
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The Amazon S3 bucket used to store message bodies when `MessageBody/StorageType` is `S3`.
 

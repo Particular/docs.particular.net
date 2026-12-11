@@ -1,6 +1,6 @@
 ### LicensingComponent/AmazonSQS/Profile
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The name of a local AWS credentials profile to use to discover queue names and gather per-queue metrics.
 

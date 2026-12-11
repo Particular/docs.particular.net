@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/MessageBody/Azure/ConnectionString
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The Azure Storage connection string used to authenticate with shared key or shared access signature (SAS) credentials when `MessageBody/StorageType` is `AzureBlob`. Configure either this setting or `ServiceControl.Audit/MessageBody/Azure/ServiceUri`, but not both.
 

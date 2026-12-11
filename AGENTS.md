@@ -39,7 +39,7 @@ These conventions apply to library documentation, such as NServiceBus, transport
 
 Product documentation, such as ServiceControl and ServicePulse, does not use the version selector. Customers on an older version should see what newer versions add without switching versions, so that they are aware of changes in the product. In addition, most product pages have no `snippet:` or `partial:`, so they have no version selector, and `#if-version` content on them does not render at all.
 
-- State version differences inline, for every reader: "SQL Server storage is available from ServiceControl 7. Earlier versions support only RavenDB." Under a setting heading, add `_Added in version 7.0.0_`.
+- State version differences inline, for every reader: "SQL Server storage is available from ServiceControl 7. Earlier versions support only RavenDB." Under a setting heading, add `chip: Added in version 7.0` on its own line, which renders as a chip on the heading. See "Chips on a heading" in `README.md`.
 - Do not add `#if-version` blocks, version-range partials, or `versions:` frontmatter to product pages. Put product snippets in the `<Component>_All` directory; a `<Component>_N` snippet directory adds an entry to the version selector.
 - Remove content that applies only to versions that are no longer supported, instead of keeping it behind a version range. `servicecontrol/upgrades/supported-versions.md` lists the supported ServiceControl versions.
 
