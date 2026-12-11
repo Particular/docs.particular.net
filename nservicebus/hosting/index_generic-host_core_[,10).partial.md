@@ -1,3 +1,18 @@
-## Microsoft Generic Host
+### Microsoft Generic Host
 
-The [Microsoft Generic Host](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host) is the most common way to host NServiceBus on .NET Core. NServiceBus integrates with the generic host using the [NServiceBus.Extensions.Hosting package](/nservicebus/hosting/extensions-hosting.md).
+---
+
+NServiceBus makes it easy to add an endpoint to .NET applications utilizing [Microsoft Generic Host](https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host?tabs=appbuilder) via [NServiceBus.Extensions.Hosting](/nservicebus/hosting/extensions-hosting.md).
+
+Example:
+
+```csharp
+var builder = Host.CreateApplicationBuilder();
+
+var endpointConfiguration = new EndpointConfiguration("Sales");
+// configure transport, persistence, etc.
+
+builder.UseNServiceBus(endpointConfiguration);
+
+await builder.Build().RunAsync();
+```

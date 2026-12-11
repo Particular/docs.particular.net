@@ -9,51 +9,53 @@ redirects:
 - nservicebus/hosting/service-fabric-hosting
 ---
 
-NServiceBus is a library at its core so that it can be hosted in any .NET process.
+An **endpoint** is the logical message-processing unit in NServiceBus—defined by its name, message handlers, sagas, and transport or persistence configuration. **Hosting** is the .NET process and runtime environment that starts the endpoint, manages its lifecycle, provides shared services like logging and dependency injection, and keeps it running.
 
-There are several approaches to hosting.
+Because NServiceBus runs as a .NET library rather than a standalone server, you can host an endpoint inside almost any .NET process.
+
+> New to endpoints and instances? Read [Endpoints and endpoint instances](/nservicebus/endpoints) first to see how logical endpoints map to running processes before choosing a hosting setup.
+
+---
+
+## Integrating with .NET Application Hosting
+
+This is how your application code registers the endpoint and hooks into .NET startup, shutdown, dependency injection, and logging:
 
 partial: generic-host
 
 partial: self-hosting
 
-### Windows Service hosting
+---
 
-A [Windows Service](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) is a common way to host NServiceBus in Windows.
+## Choosing a Runtime Environment
 
-Related:
- * [Generic host as Windows Service](/samples/hosting/generic-host)
- * [Generate a Windows Service project using `dotnet new`](/nservicebus/dotnet-templates/)
- * [Windows Service installation](windows-service.md)
+Once your .NET application hosts the endpoint, choose the runtime environment that fits how you deploy and operate the process:
 
-### Docker container hosting
+| Runtime Environment | Best Fit | What It Provides |
+| :--- | :--- | :--- |
+| **Background Worker / OS Service** ([Windows Service](/nservicebus/hosting/windows-service.md), Linux `systemd`, or [Azure WebJob](/samples/azure/webjob-host/)) | Continuous, non-HTTP background processing | Long-lived process execution and OS-level service lifecycle management |
+| **Container** ([Docker](/nservicebus/hosting/docker-host/), Kubernetes, container apps) | Portable, self-contained deployments | Packaged runtime and dependencies with orchestrator health and restart management |
+| **Web Application** (ASP.NET /[web apps](/nservicebus/hosting/web-application.md)) | Web apps sending messages or handling lightweight work | Co-hosting alongside HTTP requests (requires care around scaling and process lifetime) |
+| **Serverless** ([Azure Functions](/nservicebus/hosting/azure/functions/), [AWS Lambda](/nservicebus/hosting/aws-lambda-simple-queue-service/) | Event-driven or bursty workloads | Platform-managed execution and scaling to zero without a continuously running host process. |
 
-An endpoint can be hosted inside a [Docker](https://www.docker.com/) container.
+For more detailed infomration read [selecting a host](/nservicebus/hosting/selecting.md)
 
-Related:
- * [Docker container host](/nservicebus/hosting/docker-host/)
- * [Generate a Docker-hosted endpoint project with `dotnet new`](/nservicebus/dotnet-templates/)
- * [Hosting endpoints in Docker Linux containers](/samples/hosting/docker/)
- * [Generic host](/samples/hosting/generic-host)
+---
 
-## Hosting technologies
+## Environment Requirements and Gotchas
 
-### Web hosting
+Before deploying a hosted NServiceBus endpoint, verify that the host process and build pipeline meet these runtime constraints:
 
-NServiceBus can be hosted using any web technology that supports .NET. See [Web Application Hosting](web-application.md) for more information.
+* **Log file write access:** The endpoint process needs write access to write log files at their configured or default location.
+* **Startup diagnostics write access:** The endpoint process needs write access to write the startup diagnostics file.
+* **No ILMerging of `NServiceBus*` assemblies:** Do not ILMerge `NServiceBus*` assemblies. NServiceBus makes assumptions about aspects such as assembly names.
+* **Elevated permissions only when needed:** If running installers to create or configure resources such as queues, tables, or directories, restrict elevated permissions to initial setup or deployment rather than routine production runtime.
 
-### WebJob hosting
+| Check | What to Verify | Why It Matters |
+| :--- | :--- | :--- |
+| **Log directory permissions** | Service or container user can write log files | Prevents startup or runtime [logging](/nservicebus/logging/) failures |
+| **Startup diagnostics permissions** | Endpoint process can write the [startup diagnostics](/nservicebus/hosting/startup-diagnostics.md) file | Preserves startup diagnostic output for troubleshooting |
+| **Assembly packaging** | `NServiceBus*` assemblies are not ILMerged | Avoids breaking assumptions based on assembly names |
+| **Privilege scope** | Installers are not left running routinely with elevated rights | Follows least-privilege operations and avoids extra startup work |
 
-NServiceBus can be hosted in a WebJob. See [Self-Hosting in Azure WebJobs](/samples/azure/webjob-host)
-
-### Serverless hosting
-
-NServiceBus can be hosted in several serverless environments such as [Azure Functions](/nservicebus/hosting/azure-functions-service-bus/) and [AWS Lambda](/nservicebus/hosting/aws-lambda-simple-queue-service/).
-
-## Hosting environment requirements
-
-NServiceBus endpoints have certain requirements for the hosting environment:
-
-* The endpoint process needs write access to write log files. See the [logging documentation](/nservicebus/logging) for more details about the default log file location and how to configure logging.
-* The endpoint process needs write access to write the startup diagnostics file. See the [startup diagnostics documentation](/nservicebus/hosting/startup-diagnostics.md) for more details about the diagnostic file.
-* Since NServiceBus makes assumptions on aspects like assembly names, ILMerging any of the NServiceBus* assemblies is not supported.
+---
