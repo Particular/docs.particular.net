@@ -60,7 +60,7 @@ builder
 
 #### ServiceControl Database
 
-The platform requires a database to store the data managed by its ServiceControl instances. `AddPersistenceRavenDb` adds a [RavenDB](/persistence/ravendb/) resource named `particular-persistence` for this purpose.
+The platform requires a database to store the data managed by its ServiceControl instances. `AddStorageRavenDB` adds a [RavenDB](/servicecontrol/storage/ravendb/) resource named `particular-persistence` for this purpose.
 
 snippet: persistence
 
@@ -88,7 +88,7 @@ Each endpoint project retrieves the connection string for the Azure ServiceBus b
 
 snippet: transport-config
 
-Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport and ServiceControl database are recreated and therefore will not contain the queues and tables needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
+Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport is recreated and therefore will not contain the queues needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
 
 snippet: enable-installers
 

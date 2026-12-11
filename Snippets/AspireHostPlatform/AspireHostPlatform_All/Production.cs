@@ -6,7 +6,7 @@ public class Production
     public void HostPorts(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
         var error = platform.AddServiceControlErrorInstance("servicecontrol", serviceControlDb);
         var monitoring = platform.AddServiceControlMonitoringInstance("monitoring");
 
@@ -24,7 +24,7 @@ public class Production
     public void ImagePinning(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-image-pinning
 
@@ -45,7 +45,7 @@ public class Production
     public void RunMode(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-run-mode
 

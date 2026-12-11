@@ -26,8 +26,11 @@ var shippingDB = database.AddDatabase("shipping-db");
 
 var platform = builder
     .AddParticularPlatform("particular")
-    .WithTransportRabbitMQ(RabbitMqRouting.QuorumConventionalRouting, transport)
-    .AddDefaultComponents();
+    .WithTransportRabbitMQ(RabbitMqRouting.QuorumConventionalRouting, transport);
+
+platform.AddStorageRavenDB("particular-persistence");
+
+platform.AddDefaultComponents();
 
 builder.AddDotnetProject("Billing", "../Billing/Billing.csproj")
     .WithParticularPlatform(platform);

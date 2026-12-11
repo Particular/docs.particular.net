@@ -1,9 +1,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 #region platform-config
-var platform = builder
-    .AddParticularPlatform("particular")
-    .AddDefaultComponents();
+var platform = builder.AddParticularPlatform("particular");
+
+platform.AddStorageRavenDB("particular-persistence");
+
+platform.AddDefaultComponents();
 #endregion
 
 #region endpoints

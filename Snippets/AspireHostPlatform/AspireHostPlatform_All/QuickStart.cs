@@ -11,9 +11,11 @@ public class QuickStart
 
             var builder = DistributedApplication.CreateBuilder(args);
 
-            var platform = builder
-                .AddParticularPlatform("particular")
-                .AddDefaultComponents();
+            var platform = builder.AddParticularPlatform("particular");
+
+            platform.AddStorageRavenDB("particular-persistence");
+
+            platform.AddDefaultComponents();
 
             builder.Build().Run();
             #endregion
@@ -39,7 +41,7 @@ public class QuickStart
                 .WithLicenseFromFile("license.xml");
 
             //ServiceControl database setup
-            var serviceControlDb = platform.AddPersistenceRavenDb("particular-persistence");
+            var serviceControlDb = platform.AddStorageRavenDB("particular-persistence");
 
             //error instance setup
             var servicecontrol = platform.AddServiceControlErrorInstance("particular-error", serviceControlDb)
@@ -76,7 +78,7 @@ public class QuickStart
                 .WithLicenseFromFile("license.xml");
 
             //ServiceControl database setup
-            var serviceControlDb = platform.AddPersistenceRavenDb("particular-persistence");
+            var serviceControlDb = platform.AddStorageRavenDB("particular-persistence");
 
             //error instance setup
             var servicecontrol = platform.AddServiceControlErrorInstance("particular-error", serviceControlDb)
