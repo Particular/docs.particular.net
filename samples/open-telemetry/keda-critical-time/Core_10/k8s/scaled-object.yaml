@@ -14,7 +14,6 @@ spec:
     metricType: Value
     metadata:
       serverAddress: http://prometheus.nservicebus-keda.svc.cluster.local:9090
-      # Target critical time in seconds
       threshold: "5"
       query: >-
         histogram_quantile(0.95, sum by (le) (rate(
@@ -23,24 +22,17 @@ spec:
   # startcode queue-length-trigger
   - type: rabbitmq
     metadata:
-      # The management API also counts messages that are being processed
       protocol: http
       queueName: Samples.KedaCriticalTime.Receiver
       mode: QueueLength
-      # Any message in the queue starts the first instance
       activationValue: "0"
-      # Too high to ever require more than one instance. Critical time controls scale-out
       value: "1000000"
     authenticationRef:
       name: rabbitmq-management
   # endcode
   # startcode scale-to-zero-timing
-  # How often KEDA checks whether to scale from or to zero. The default is 30 seconds
   pollingInterval: 5
-  # Time without activity before the last instance is removed. Longer than the
-  # HPA needs to scale in to one instance, so that the instances are removed gradually
   cooldownPeriod: 300
-  # Keeps the first instance running long enough to create the queue
   initialCooldownPeriod: 120
   # endcode
   # startcode scaling-behavior
@@ -53,7 +45,6 @@ spec:
             value: 2
             periodSeconds: 30
         scaleDown:
-          # Short values to keep the sample responsive. Use a longer window in production
           stabilizationWindowSeconds: 60
           policies:
           - type: Pods
@@ -62,7 +53,6 @@ spec:
   # endcode
 ---
 # startcode rabbitmq-authentication
-# The default guest user of the RabbitMQ container. Use a dedicated, read-only user in production
 apiVersion: v1
 kind: Secret
 metadata:
