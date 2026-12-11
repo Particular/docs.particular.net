@@ -88,11 +88,13 @@ On Windows, run the commands from the instance's installation folder, for exampl
 docker run --rm -it --env-file servicecontrol.env particular/servicecontrol:{TAG} --migration-status
 ```
 
+On Kubernetes and Azure Container Apps, run them as a job with the same environment variables, as the [migration guide](error-instances.md#step-2-prepare-the-sql-database) shows for each.
+
 The Data migration page in ServicePulse and the `GET /api/migration` API show the same information as `--migration-status`.
 
 ### Running without a console
 
-`--start-data-migration` asks questions. To run it from a script, or in a container without `-it`, answer them with arguments:
+`--start-data-migration` asks questions. To run it from a script, as a Kubernetes or Container Apps job, or in a container without `-it`, answer them with arguments:
 
 | Argument | What it answers |
 | --- | --- |
