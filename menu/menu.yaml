@@ -134,6 +134,8 @@
     Url: platform
   - Title: Installation
     Url: platform/installation
+  - Title: Containers
+    Url: platform/containers
   - Title: Platform Sample installation
     Url: platform/platform-sample-package
   - Title: Aspire
@@ -315,6 +317,8 @@
         Title: Version 2 to 3
     - Title: NServiceBus Testing
       Articles:
+      - Url: nservicebus/upgrades/testing-10to11
+        Title: Version 10 to 11
       - Url: nservicebus/upgrades/testing-7to8
         Title: Version 7 to 8
       - Url: nservicebus/upgrades/testing-6to7
@@ -395,8 +399,6 @@
         Title: Uniform Session between message session and pipeline
       - Url: nservicebus/messaging/discard-old-messages
         Title: Discarding Expired Messages
-      - Url: nservicebus/messaging/non-durable-messaging
-        Title: Non-Durable Messaging
       - Url: nservicebus/messaging/forwarding
         Title: Forwarding
     - Url: nservicebus/messaging/delayed-delivery
@@ -580,22 +582,6 @@
     Articles:
     - Url: nservicebus/dependency-injection
       Title: About NServiceBus and dependency injection
-    - Url: nservicebus/dependency-injection/child-lifetime
-      Title: Child Lifetimes
-    - Url: nservicebus/dependency-injection/extensions-dependencyinjection
-      Title: Microsoft.Extensions.DependencyInjection
-    - Url: nservicebus/dependency-injection/autofac
-      Title: Autofac
-    - Url: nservicebus/dependency-injection/castlewindsor
-      Title: Castle Windsor
-    - Url: nservicebus/dependency-injection/ninject
-      Title: Ninject
-    - Url: nservicebus/dependency-injection/spring
-      Title: Spring
-    - Url: nservicebus/dependency-injection/structuremap
-      Title: StructureMap
-    - Url: nservicebus/dependency-injection/unity
-      Title: Unity
   - Title: Logging
     Articles:
     - Url: nservicebus/logging
@@ -701,7 +687,7 @@
       Title: Creating queues
   - Title: Upgrade Guides
     Articles:
-    - Title: Azure Storage Queues
+    - Title: Azure Queue Storage
       Articles:
       - Url: transports/upgrades/asq-14to15
         Title: Version 14 to 15
@@ -839,6 +825,8 @@
       Title: Configuration
     - Url: transports/azure-service-bus/native-message-access
       Title: Native message access
+    - Url: transports/azure-service-bus/ordered-delivery-with-sessions
+      Title: Ordered delivery with sessions
     - Url: transports/azure-service-bus/compatibility
       Title: Backwards compatibility
     - Url: transports/azure-service-bus/native-integration
@@ -854,10 +842,10 @@
       Title: Queue-scoped permissions
     - Url: transports/azure-service-bus/operational-scripting
       Title: Operational scripting
-  - Title: Azure Storage Queues
+  - Title: Azure Queue Storage
     Articles:
     - Url: transports/azure-storage-queues
-      Title: Azure Storage Queues transport
+      Title: Azure Queue Storage transport
     - Url: transports/azure-storage-queues/transaction-support
       Title: Transaction Support
       Articles:
@@ -1031,6 +1019,18 @@
       Title: Local development
     - Url: transports/sqs/troubleshooting
       Title: Troubleshooting
+  - Title: Google Pub/Sub
+    Articles:
+    - Url: transports/google-pub-sub
+      Title: Google Pub/Sub transport
+    - Url: transports/google-pub-sub/configuration
+      Title: Configuration
+    - Url: transports/google-pub-sub/topology
+      Title: Topology
+    - Url: transports/google-pub-sub/transaction-support
+      Title: Transaction support and recoverability
+    - Url: transports/google-pub-sub/operations-scripting
+      Title: Operations and scripting
 
 - Name: Persistence
   Topics:
@@ -1114,6 +1114,8 @@
         Title: Version 1 to 2
     - Title: SQL
       Articles:
+      - Url: persistence/upgrades/sql-9to10
+        Title: Version 9 to 10
       - Url: persistence/upgrades/sql-8to9
         Title: Version 8 to 9
       - Url: persistence/upgrades/sql-6to7
@@ -1498,8 +1500,8 @@
       Articles:
         - Url: servicepulse
           Title: About ServicePulse
-        - Url: servicepulse/installation
-          Title: Installation
+        - Url: servicepulse/windows-installer
+          Title: Windows installer
         - Url: servicepulse/license
           Title: Licensing
         - Url: servicepulse/containerization
@@ -1595,6 +1597,8 @@
     Articles:
     - Title: Upgrade tips
       Url: servicecontrol/upgrades
+    - Title: Version 6 to 7
+      Url: servicecontrol/upgrades/6to7
     - Title: Version 6.19 to 6.20
       Url: servicecontrol/upgrades/6.19to6.20
     - Title: Version 6.4 to 6.5
@@ -1631,6 +1635,8 @@
         Url: servicecontrol/security/configuration/cors
     - Title: Hosting guide
       Url: servicecontrol/security/hosting-guide
+    - Title: SMTP account for email notifications
+      Url: servicecontrol/security/smtp-account
     - Title: Examples
       Articles:
       - Title: Microsoft Entra ID Authentication Guide
@@ -1641,7 +1647,7 @@
       Url: servicecontrol/servicecontrol-in-practice
     - Title: Hardware Considerations
       Url: servicecontrol/servicecontrol-instances/hardware
-    - Title: Capacity planning
+    - Title: Capacity planning for RavenDB storage
       Url: servicecontrol/capacity-and-planning
     - Title: Security
       Url: servicecontrol/securing-servicecontrol
@@ -1672,6 +1678,8 @@
         Url: servicecontrol/servicecontrol-instances/deployment/powershell
       - Title: Using ServiceControl Management Utility
         Url: servicecontrol/servicecontrol-instances/deployment/scmu
+      - Title: Scaling out ingestion
+        Url: servicecontrol/servicecontrol-instances/scaling-out-ingestion
       - Title: Queues
         Url: servicecontrol/queues
     - Title: Configuration
@@ -1680,10 +1688,10 @@
         Url: servicecontrol/servicecontrol-instances/configuration
       - Title: Transport configuration
         Url: servicecontrol/transports
+      - Title: Storage configuration
+        Url: servicecontrol/storage
       - Title: Configure the URI
         Url: servicecontrol/setting-custom-hostname
-      - Title: RavenDB location
-        Url: servicecontrol/configure-ravendb-location
       - Title: Logging
         Url: servicecontrol/logging
       - Title: Forwarding queues
@@ -1701,6 +1709,8 @@
           Url: servicecontrol/audit-instances/deployment/powershell
         - Title: Using ServiceControl Management Utility
           Url: servicecontrol/audit-instances/deployment/scmu
+        - Title: Scaling out ingestion
+          Url: servicecontrol/audit-instances/scaling-out-ingestion
         - Title: Queues
           Url: servicecontrol/queues
       - Title: Configuration
@@ -1709,10 +1719,10 @@
           Url: servicecontrol/audit-instances/configuration
         - Title: Transport configuration
           Url: servicecontrol/transports
+        - Title: Storage configuration
+          Url: servicecontrol/storage
         - Title: Configure the URI
           Url: servicecontrol/setting-custom-hostname
-        - Title: RavenDB location
-          Url: servicecontrol/configure-ravendb-location
         - Title: Logging
           Url: servicecontrol/logging
         - Title: Forwarding queues
@@ -1744,18 +1754,40 @@
     Articles:
     - Title: Data expiration
       Url: servicecontrol/how-purge-expired-data
-    - Title: Accessing ServiceControl database
-      Url: servicecontrol/ravendb/accessing-database
-    - Title: Backup
-      Url: servicecontrol/backup-sc-database
-    - Title: Containers
-      Url: servicecontrol/ravendb/containers
-    - Title: Compacting the database
-      Url: servicecontrol/db-compaction
-    - Title: Move database location
-      Url: servicecontrol/move-database-location
-    - Title: RavenDB search engine
-      Url: servicecontrol/ravendb/search-engine
+    - Title: SQL Server
+      Url: servicecontrol/storage/sqlserver
+    - Title: PostgreSQL
+      Url: servicecontrol/storage/postgresql
+    - Title: Sizing SQL Server and PostgreSQL storage
+      Url: servicecontrol/storage/sql-sizing
+    - Title: External message body storage
+      Url: servicecontrol/storage/external-body
+      Articles:
+      - Title: File system
+        Url: servicecontrol/storage/external-body/file
+      - Title: Azure Blob Storage
+        Url: servicecontrol/storage/external-body/azure-blob
+      - Title: Amazon S3
+        Url: servicecontrol/storage/external-body/amazon-s3
+    - Title: RavenDB
+      Url: servicecontrol/storage/ravendb
+      Articles:
+      - Title: Hardware
+        Url: servicecontrol/storage/ravendb/hardware
+      - Title: RavenDB location
+        Url: servicecontrol/storage/ravendb/configure-ravendb-location
+      - Title: Accessing ServiceControl database
+        Url: servicecontrol/storage/ravendb/accessing-database
+      - Title: Containers
+        Url: servicecontrol/storage/ravendb/containers
+      - Title: Compacting the database
+        Url: servicecontrol/storage/ravendb/compaction
+      - Title: Backup
+        Url: servicecontrol/storage/ravendb/backup-sc-database
+      - Title: Move database location
+        Url: servicecontrol/storage/ravendb/move-database-location
+      - Title: RavenDB search engine
+        Url: servicecontrol/storage/ravendb/search-engine
   - Title: Integration
     Articles:
     - Title: Integration events
@@ -1796,6 +1828,8 @@
         Url: servicecontrol/migrations/replacing-audit-instances/containers
     - Title: New persistence format
       Url: servicecontrol/migrations/new-persistence
+    - Title: RavenDB to SQL storage
+      Url: servicecontrol/migrations/ravendb-to-sql
   - Title: Troubleshooting
     Articles:
     - Title: ServiceControl troubleshooting

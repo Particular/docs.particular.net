@@ -7,7 +7,7 @@ public class Components
         #region aspire-components-explicit
 
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         var error = platform.AddServiceControlErrorInstance("servicecontrol", serviceControlDb);
         var monitoring = platform.AddServiceControlMonitoringInstance("monitoring");
@@ -20,7 +20,7 @@ public class Components
     public void Error(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-components-error
 
@@ -34,7 +34,7 @@ public class Components
     public void Audit(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
         var error = platform.AddServiceControlErrorInstance("servicecontrol", serviceControlDb);
 
         #region aspire-components-audit
@@ -48,7 +48,7 @@ public class Components
     public void Monitoring(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
         var error = platform.AddServiceControlErrorInstance("servicecontrol", serviceControlDb);
 
         #region aspire-components-monitoring
@@ -63,7 +63,7 @@ public class Components
     public void ServicePulse(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
         var error = platform.AddServiceControlErrorInstance("servicecontrol", serviceControlDb);
         var monitoring = platform.AddServiceControlMonitoringInstance("monitoring");
 
@@ -77,7 +77,7 @@ public class Components
     public void VersionOtherThanLatest(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-components-version
 

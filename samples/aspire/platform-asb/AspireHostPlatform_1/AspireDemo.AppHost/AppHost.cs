@@ -13,7 +13,7 @@ var platform = builder
 #endregion
 
 #region persistence
-var persistence = platform.AddPersistenceRavenDb("particular-persistence");
+var persistence = platform.AddStorageRavenDB("particular-persistence");
 #endregion
 
 #region throughput-reporting-params
@@ -35,10 +35,10 @@ platform.AddDefaultComponents();
 #endregion
 
 #region endpoints
-var sales = builder.AddProject<Projects.Sales>("Sales")
+var sales = builder.AddDotnetProject("Sales", "../Sales/Sales.csproj")
     .WithParticularPlatform(platform);
 
-builder.AddProject<Projects.ClientUI>("ClientUI")
+builder.AddDotnetProject("ClientUI", "../ClientUI/ClientUI.csproj")
     .WaitFor(sales)
     .WithParticularPlatform(platform);
 #endregion

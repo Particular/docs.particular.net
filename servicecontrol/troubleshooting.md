@@ -2,11 +2,11 @@
 title: ServiceControl Troubleshooting
 summary: Troubleshooting ServiceControl installation and common issues
 component: ServiceControl
-reviewed: 2025-06-11
+reviewed: 2026-12-01
 ---
 
 > [!NOTE]
-> Many issues can be resolved by upgrading to the [latest version of ServiceControl](https://particular.net/downloads) and by ensuring the host meets the minimum [general hardware considerations for ServiceControl](/servicecontrol/servicecontrol-instances/hardware.md#general-recommendations).
+> Many issues can be resolved by upgrading to the [latest version of ServiceControl](https://particular.net/downloads) and by ensuring the host meets the [hardware considerations for ServiceControl](/servicecontrol/servicecontrol-instances/hardware.md).
 
 ## Check configuration
 
@@ -17,15 +17,15 @@ Review the instance configuration for each instance:
 
 ## Service stops unexpectedly
 
-ServiceControl instances are configured to stop when essentialy dependencies (such as the message transport) are unavailable for too long, so that administrators are notified of the problem.
+ServiceControl instances are configured to stop when essential dependencies (such as the message transport) are unavailable for too long, so that administrators are notified of the problem.
 
-ServiceControl Windows Services are configured for automatic restart via Windows Service recoverability policy. The services are restarted after 1 minute of the unplanned shutdown.
+ServiceControl Windows Services are configured for automatic restart via Windows Service recoverability policy. The services are restarted 1 minute after the unplanned shutdown.
 
 ## Service fails to start
 
-There are various reasons that can cause the ServiceControl Windows Service fail to start. Details can be found in the [ServiceControl logs](logging.md).
+There are various reasons that can cause the ServiceControl Windows Service to fail to start. Details can be found in the [ServiceControl logs](logging.md).
 
-In Windows applications, critical exception thrown at service start up will be reported via an error message in the `Application` Windows Event Log.
+In Windows applications, a critical exception thrown at service startup is reported via an error message in the `Application` Windows Event Log.
 
 ## ServiceControl instance upgrade failure
 
@@ -51,7 +51,7 @@ Contact [Particular support](https://particular.net/support) if the issue persis
 
 When adding a ServiceControl instance the configured port number is checked to ensure it is available. This is not infallible though as another application or service that uses the same port may not be running at the time the service is added.
 
-In the event that the service fails to start to check if the configured port (typically port 33333) is available. To do this open up an elevated command prompt and issue the following command:
+If the service fails to start, check if the configured port (typically port 33333) is available. To do this, open an elevated command prompt and issue the following command:
 
 ```shell
 netstat -a -b
@@ -70,37 +70,20 @@ Some transports have access controls built into them. Ensure the instance has su
 
 ## Service won't start after changing service accounts (Windows)
 
- 1. The service account has access read rights to the directory the service is installed
- 1. The service account has access read/write rights to the database and logs directories specified in the configuration.
+ 1. The service account has read access to the directory the service is installed
+ 1. The service account has read/write access to the database and logs directories specified in the configuration.
  1. The service account has the logon as a service privilege.
- 1. Confirm that the service account has sufficient writes to manage the configured queues. See [Configuring a Non-Privileged Service Account](configure-non-privileged-service-account.md) for a breakdown of the queues to check.
-
-## Service fails to start: EsentInstanceUnavailableException
-
-_ServiceControl 4.x and below only._
-
-If ServiceControl fails to start and the logs contain a `Microsoft.Isam.Esent.Interop.EsentInstanceUnavailableException` ensure that ServiceControl [database directory](configure-ravendb-location.md), sub-directory and files, is excluded from any anti-virus and anti-malware real-time and scheduled scan.
-
-## Service fails to start: EsentDatabaseDirtyShutdownException
-
-_ServiceControl 4.x and below only._
-
-If ServiceControl fails to start and the logs contain a `Microsoft.Isam.Esent.Interop.EsentDatabaseDirtyShutdownException` run Esent Recovery against the ServiceControl database followed by an Esent Repair.
-
- 1. Open an elevated command prompt and navigate to the ServiceControl [database directory](configure-ravendb-location.md) (the default is `%PROGRAMDATA%\Particular\ServiceControl\Particular.ServiceControl\DB`)
- 1. Run `esentutl /r RVN /l "logs"` to run Recovery (bringing all databases to a clean-shutdown state) and wait for it to finish
- 1. Run `esentutl /p Data` to run Repair (Repairs a corrupted or damaged database) and wait for it to finish
- 1. Restart ServiceControl
+ 1. Confirm that the service account has sufficient rights to manage the configured queues. See [Configuring a Non-Privileged Service Account](configure-non-privileged-service-account.md) for a breakdown of the queues to check.
 
 ## Service fails to start: SqlException certificate chain not trusted
 
-If ServiceControl fails to start and the logs contain the following exception, then ServiceControl is not able to connect to the SQL Server instance.
+If ServiceControl fails to start and the logs contain the following exception, then ServiceControl is not able to connect to the SQL Server instance. This applies to the SQL Server transport and, from ServiceControl 7, to SQL Server storage.
 
 ```
-System.Data.SqlClient.SqlException
+Microsoft.Data.SqlClient.SqlException
   HResult=0x80131904
   Message=A connection was successfully established with the server, but then an error occurred during the login process. (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)
-  Source=.Net SqlClient Data Provider
+  Source=Core Microsoft SqlClient Data Provider
 ```
 
 When encryption is enabled, SQL Server uses a certificate to encrypt communication between itself and ServiceControl. Version 4 of the `Microsoft.Data.SqlClient` package includes a [breaking change](https://github.com/dotnet/SqlClient/pull/1210) to set `Encrypt=true` by default (the previous default was `false`) which causes this exception.
@@ -127,9 +110,9 @@ The internal *FailedMessageRetries* collection must be purged in order to restor
 
 1. Upgrade to the [latest ServiceControl version](https://particular.net/downloads)
 1. Ensure that currently there are no retry operations active
-1. [Access the ServiceControl database](/servicecontrol/ravendb/accessing-database.md)
+1. [Access the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md)
 1. Select the "FailedMessageRetries" collection in the left tree
-2. Delete all documents in the collection
+1. Delete all documents in the collection
 
 ## SmartScreen blocks the installer (Windows)
 
@@ -149,7 +132,7 @@ Systems are affected by severe index lag when the following custom check message
 
 > At least one index significantly stale. Please run maintenance mode if this custom check persists to ensure index(es) can recover. See log file in `{LogPath}` for more details.
 
-A warning message is seen in the logs when the Indexing lag exceeds the default threshold value of 10,000
+A warning message is seen in the logs when the indexing lag exceeds the default threshold value of 10,000
 
 ```txt
 2023-07-03 09:41:08.4189|6|Warn|ServiceControl.CheckRavenDBIndexLag|Index [ExpiryKnownEndpointsIndex] IndexingLag 22,242 is above warning threshold (10,000). Launch in maintenance mode to let indexes catch up.
@@ -157,7 +140,7 @@ A warning message is seen in the logs when the Indexing lag exceeds the default 
 
 This can be resolved by temporarily stopping message ingestion to let the indexes catch up:
 
-* For Windows instances, launch the ServiceControl instance in [maintenance mode](/servicecontrol/ravendb/accessing-database.md#windows-deployment-maintenance-mode), which runs the database but does not ingest new messages.
+* For Windows instances, launch the ServiceControl instance in [maintenance mode](/servicecontrol/storage/ravendb/accessing-database.md#windows-deployment-maintenance-mode), which runs the database but does not ingest new messages.
 * For container instances, stop the ServiceControl container temporarily, but keep the connected database container running.
 
 While message ingestion is disabled, the database engine still runs and messages will continue to queue. This ensures that any tasks related to index rebuilding or index scanning can run without interruption. This is useful to resolve situations where the storage isn't fast enough to do both message ingestion and index operations, such as when an unexpected spike in message processing occurred.
@@ -174,39 +157,9 @@ Index issues are usually automatically corrected at start-up time but sometimes 
 
 > Detected RavenDB index errors, please start maintenance mode and resolve the following issues:
 
-Sometimes [indexes get corrupted](#corrupted-indexes). Resolve these errors by [accessing the ServiceControl database](/servicecontrol/ravendb/accessing-database.md) and inspecting the errors directly.
+Sometimes indexes get corrupted. Resolve these errors by [accessing the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md) and inspecting the errors directly.
 
 Contact [Particular support](https://particular.net/support) for assistance.
-
-## Corrupted indexes
-
-Sometimes the following error may be observed:
-
-```txt
-Raven.Abstractions.Exceptions.IndexDisabledException: The index has been disabled due to errors
-```
-
-or
-
-```txt
-2021-03-23 09:27:50.0593|14|Warn|Raven.Database.DocumentDatabase|Could not create index batch
-System.InvalidOperationException: Cannot modify indexes while indexing is in progress (already waited full minute). Try again later
-```
-
-This risk of these error occurring is mitigated by:
-
-- [Excluding the database storage folder from virus scanning](servicecontrol-in-practice.md#anti-virus-checks)
-- [Ensuring enough storage space is available](capacity-and-planning.md#storage-size)
-- [Setting up server monitoring and proactively monitoring free storage space](servicecontrol-in-practice.md#server-monitoring)
-
-#### Reset selected indexes
-
-To resolve these errors, the affected indexes must be rebuilt:
-
-- [Access the ServiceControl database](/servicecontrol/ravendb/accessing-database.md)
-- In RavenDB Management Studio, navigate to the Indexes view
-- [Reset the relevant index(es)](https://ravendb.net/docs/article-page/5.4/csharp/indexes/index-administration)
-
 
 ## High CPU utilization
 
@@ -227,23 +180,13 @@ Usually this fixes itself over time as long as the process is not terminated. Ag
 Resolution:
 
 - Ensure all the latest performance enhancements are available by having the latest version of ServiceControl installed. The most recent version is available at <https://particular.net/downloads>
-- Ensure storage disks are **at least** capable of 7,500 IOPS as stated in the [hardware considerations for ServiceControl](/servicecontrol/servicecontrol-instances/hardware.md). If the system continuously produces messages or generates many or substantial messages (several kilobytes or larger), ServiceControl requires even faster disks than specified by the **minimum** requirements.
-- Ensure no custom checks shown in ServicePulse indicate index issues. The log file could indicate the type of index issues (See [stale indexes](#stale-indexes), [index errors](#index-errors), and [corrupted indexes](#corrupted-indexes))
+- Ensure storage disks are **at least** capable of 7,500 IOPS as stated in the [hardware recommendations for RavenDB storage](/servicecontrol/storage/ravendb/hardware.md#disk-recommendations). If the system continuously produces messages or generates many or substantial messages (several kilobytes or larger), ServiceControl requires even faster disks than specified by the **minimum** requirements.
+- Ensure no custom checks shown in ServicePulse indicate index issues. The log file could indicate the type of index issues (See [stale indexes](#stale-indexes), and [index errors](#index-errors))
 - Ensure the RavenDB indexes use the Lucene search engine. Indexes that still use Corax are reported by the `Error Database Search Engine` or `Audit Database Search Engine` custom check, see [indexes using the Corax search engine](#indexes-using-the-corax-search-engine)
 - Consider disabling message bodies and headers *Full-Text search* as this causes most resource utilization for CPU and disk IO. This can be disabled in the latest version of ServiceControl by configuring each ServiceControl instance: open configuration (gear icon), scroll down to Advanced Configuration and set "Full-Text Search On Message Bodies" to Off, finally select Save, and then restart the instance.
 
 > [!WARNING]
 > Disabling *Full-Text Search* causes text search to be unavailable in ServicePulse.
-
-## Logs contain EsentOutOfLongValueIDsException
-
-If ServiceControl logs contain a `Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)` error similar to the following snippet, its [database must be compacted](db-compaction.md).
-
-```txt
-2022-03-25 18:46:50.6564|287|Warn|ServiceControl.Audit.Auditing.AuditIngestionComponent|OnCriticalError. 'Failed to execute recoverability policy for message with native ID: `4f6d43c9-5a78-4232-8daa-6065201edeac`'
-Raven.Abstractions.Connection.ErrorResponseException: Url: "/bulk_docs"
-Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)
-```
 
 ## API is slow
 
@@ -288,32 +231,10 @@ This error is caused if there is no setting for `ServiceControl.Audit/ServiceCon
 <add key="ServiceControl.Audit/ServiceControlQueueAddress" value="[QUEUENAMEGOESHERE]"/>
 ```
 
-## File/Folder used by another process
-
-Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) could have the following errors:
-
-```txt
-System.IO.IOException: Error during flush for FailedMessageFacetsIndex ---> System.IO.IOException: The process cannot access the file 'D:\ServiceControl-Share\Particular.Servicecontrol\DB\Indexes\10\_49l.cfs' because it is being used by another process.
-```
-
- or
-
-```txt
- 2023-06-01 16:58:02.9925|8|Error|Raven.Database.DocumentDatabase|Could not initialize transactional storage, not creating database
-System.InvalidOperationException: Could not write to location: C:\ProgramData\Particular\ServiceControl\Particular.servicecontrol.audit\DB\
-Make sure there is  read/write permissions for this path.
-Microsoft.Isam.Esent.Interop.EsentFileAccessDeniedException: Cannot access file, the file is locked or in use
-   at Microsoft.Isam.Esent.Interop.Api.JetInit(JET_INSTANCE& instance)
-```
-
-Such errors indicate that the file or folder is being used by another process. A symptom of this could also be high CPU usage or errors when ServiceControl is starting.
-
-Ensure that the ServiceControl and ServiceControl Audit database directories, sub-directories, and files are [excluded from any anti-virus](servicecontrol-in-practice.md#anti-virus-checks) and anti-malware real-time and scheduled scans. If there are no virus scans on the file or folder, then use [Process Explorer](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) or a similar tool to determine what other application may be opening or loading the file or folder.
-
 ## Unable to connect to ServiceControl
 
-By default, ServiceControl uses "localhost" as the hostname (Eg: http://localhost:33333/api/) to connect as anyone who can access the ServiceControl URL has complete access to the message data stored within ServiceControl. Users who try to connect to ServiceControl either using the machine name or the IP address can get the following error in the browser if the hostname is not configured correctly.
-Eg: Connect to http://my-machine:33333/api/
+By default, ServiceControl uses "localhost" as the hostname (for example, `http://localhost:33333/api/`) to connect as anyone who can access the ServiceControl URL has complete access to the message data stored within ServiceControl. Users who try to connect to ServiceControl either using the machine name or the IP address can get the following error in the browser if the hostname is not configured correctly.
+For example, connect to `http://my-machine:33333/api/`:
 
 ```txt
 Bad Request - Invalid Hostname
@@ -326,29 +247,33 @@ The hostname can be configured via the [config file 'ServiceControl/HostName' ](
 
 This indicates a severe issue with the RavenDB database. To recover the database:
 
-1. Go to the [RavenDB download page](https://ravendb.net/download)
-2. Click the `Tools` button to download the `Voron.recover.exe` tool
-3. Once downloaded, extract the archive
-4. Open an admin console (elevated to have write permissions on protected paths)
-5. Navigate to the tool folder
-6. Run
-    ```
-    .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\audit" "C:\DBRecoverFolder"
-    ```
+1. Go to the [RavenDB download page](https://ravendb.net/download).
+2. Click the `Tools` button to download the `Voron.recover.exe` tool.
+3. Extract the archive.
+4. Open an admin console with write permissions on protected paths and navigate to the tool folder.
 
-The `[DBFOLDERPATH]` can be found by opening SCMU and clicking on the DB Path link for the audit instance.
+### Audit instance
 
-Folder `C:\DBRecoverFolder` will now contain RavenDB recovery files. Rename the original database folder to act as a backup, then start the ServiceControl audit instance again. Once started, a new and empty database will be created. To [import the RavenDB recovery files into the new database](https://ravendb.net/docs/article-page/5.4/csharp/studio/database/tasks/import-data/import-data-file):
+In SCMU, click the Audit instance's **DB Path** link to find `[DBFOLDERPATH]`.
 
-1. Open a browser
-2. Navigate to: http://localhost:44445
-3. Click on the **"Databases"** link in the bottom left of the screen
-4. Click on the database named **"audit"**
-5. Click on the **"Tasks"** icon near the top left of the screen
-6. Click on **"Import data"**
-7. Click **"browse"**
-8. Navigate to the RavenDB recovery files
-9. Select all of the recovery files to import them
+1. Run:
+   ```
+   .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\audit" "C:\DBRecoverFolder"
+   ```
+2. Rename the original `audit` database folder to keep it as a backup, then restart the Audit instance Windows service. ServiceControl creates a new, empty database.
+3. Open RavenDB Studio at `http://localhost:44445`, select the `audit` database, and use **Tasks** > **Import data** to import the recovered files from `C:\DBRecoverFolder`. For details, see the RavenDB [Import data](https://ravendb.net/docs/article-page/5.4/csharp/studio/database/tasks/import-data/import-data-file) documentation.
+
+### Error instance
+
+In SCMU, click the Error instance's **DB Path** link to find `[DBFOLDERPATH]`.
+
+1. Run the command for each affected database, using a separate recovery folder for each. Omit the command for any unaffected database.
+   ```
+   .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\primary" "C:\DBRecoverFolder\primary"
+   .\Voron.Recovery.exe recover "[DBFOLDERPATH]\Databases\throughput" "C:\DBRecoverFolder\throughput"
+   ```
+2. Rename the original folders for the affected databases to keep them as backups, then restart the Error instance Windows service. ServiceControl creates new, empty databases.
+3. Open RavenDB Studio at `http://localhost:33334`. For each affected database (`primary` or `throughput`), select the database and use **Tasks** > **Import data** to import its recovered files from the matching folder. For details, see the RavenDB [Import data](https://ravendb.net/docs/article-page/5.4/csharp/studio/database/tasks/import-data/import-data-file) documentation.
 
 Contact [Particular support](https://particular.net/support) for assistance.
 
@@ -358,7 +283,7 @@ ServiceControl will halt ingestion when low on storage. [Capacity planning](/ser
 
 To mitigate growth or not having enough storage:
 
-1. Mount a new disk that is larger, stop the ServiceControl instance, [move the database](/servicecontrol/configure-ravendb-location.md) to the new disk, adjust the drive letter or update the location in the ServiceControl configuration, and re-start instance
+1. Mount a new disk that is larger, stop the ServiceControl instance, [move the database](/servicecontrol/storage/ravendb/configure-ravendb-location.md) to the new disk, adjust the drive letter or update the location in the ServiceControl configuration, and re-start instance
 
 2. Enlarge the storage partition if the environment supports it:
 
@@ -370,7 +295,7 @@ To mitigate growth or not having enough storage:
    - [ServiceControl - Error instance setting `ServiceControl/ErrorRetentionPeriod`](/servicecontrol/servicecontrol-instances/configuration.md#data-retention-servicecontrolerrorretentionperiod)
    - [ServiceControl - Error instance setting `ServiceControl/EventRetentionPeriod`](/servicecontrol/servicecontrol-instances/configuration.md#data-retention-servicecontroleventretentionperiod)
    - [ServiceControl - Audit instance setting `ServiceControl.Audit/AuditRetentionPeriod`](/servicecontrol/audit-instances/configuration.md#data-retention-servicecontrol-auditauditretentionperiod)
-   - [ServiceControl - How to compact database](/servicecontrol/db-compaction.md)
+   - [ServiceControl - How to compact database](/servicecontrol/storage/ravendb/compaction.md)
    - [ServiceControl - How to purge expired data](/servicecontrol/how-purge-expired-data.md)
 
 4. Disable auditing on endpoints that don't require it:
@@ -381,7 +306,7 @@ To mitigate growth or not having enough storage:
 
    - [NServiceBus.AuditFilter](https://github.com/NServiceBusCommunity/NServiceBus.AuditFilter)
 
-6. Setup multiple audit instances with different retention periods if retention requirements can vary between endpoints:
+6. Set up multiple audit instances with different retention periods if retention requirements can vary between endpoints:
 
    - [ServiceControl remote instances  Sharding audit messages with split audit queues](/servicecontrol/servicecontrol-instances/remotes.md#overview-sharding-audit-messages-with-split-audit-queues)
 
@@ -394,7 +319,7 @@ To mitigate growth or not having enough storage:
 When the following conditions are met:
 
 - ServiceControl Audit instances are installed on Windows as a service
-- The audit database size is above 100Gb
+- The audit database size is above 100 GB
 - There is a constant load on the database due to:
   - Continuously ingesting messages from the audit queue
   - Deletion of expired audit messages
@@ -405,16 +330,14 @@ There is a higher probability that the database engine cannot shut down graceful
 > [!NOTE]
 > Although no data will be lost, an ungraceful shutdown will delay a restart. The database engine will be required to run a lengthy recovery operation, resulting in a lot of storage I/O.
 
-To mitigate this situation, migrate the full-text search indexes from Corax to the Lucene indexing engine. See [RavenDB search engine](/servicecontrol/ravendb/search-engine.md) for the migration procedure.
+To mitigate this situation, migrate the full-text search indexes from Corax to the Lucene indexing engine. See [RavenDB search engine](/servicecontrol/storage/ravendb/search-engine.md) for the migration procedure.
 
 It might be sufficient to migrate only the `MessagesViewIndex` (even though full-text search is enabled), which has the highest load.
 
 > [!NOTE]
-> Starting with ServiceControl version 6.20, new databases use Lucene by default and instances report indexes that still use Corax via a custom check and a start-up warning. Existing databases are not migrated automatically; migrating them is recommended, see [indexes using the Corax search engine](#indexes-using-the-corax-search-engine).
+> New databases use Lucene by default and instances report indexes that still use Corax via a custom check and a start-up warning. Existing databases are not migrated automatically; migrating them is recommended, see [indexes using the Corax search engine](#indexes-using-the-corax-search-engine).
 
 ## Indexes using the Corax search engine
-
-_Available in version 6.20_
 
 Error and audit instances report indexes that still use the Corax search engine with the following custom check message, from the `Error Database Search Engine` or `Audit Database Search Engine` custom check:
 
@@ -423,13 +346,11 @@ Error and audit instances report indexes that still use the Corax search engine 
 > [!NOTE]
 > The same message is logged with a warning severity in the ServiceControl instance logs at every start-up.
 
-Migrating the reported indexes to Lucene is recommended. Corax has shown performance and stability issues on large ServiceControl databases, which get worse as the database grows. Lucene indexes are smaller, use less memory, and perform better for the [ServiceControl workload](/servicecontrol/ravendb/search-engine.md) of continuous message ingestion and deletion combined with occasional queries. Typical symptoms are frequent [stale indexes](#stale-indexes), [high CPU utilization](#high-cpu-utilization), high RAM utilization or [RavenDB dirty memory](#ravendb-dirty-memory) warnings, and [corrupted indexes after a service shutdown](#audit-instances-corrupted-indexes-or-corrupted-database-after-a-service-shutdown). Instances that show these symptoms should be migrated as soon as possible; other instances in the next planned maintenance window.
+Migrating the reported indexes to Lucene is recommended. Corax has shown performance and stability issues on large ServiceControl databases, which get worse as the database grows. Lucene indexes are smaller, use less memory, and perform better for the [ServiceControl workload](/servicecontrol/storage/ravendb/search-engine.md) of continuous message ingestion and deletion combined with occasional queries. Typical symptoms are frequent [stale indexes](#stale-indexes), [high CPU utilization](#high-cpu-utilization), high RAM utilization or [RavenDB dirty memory](#ravendb-dirty-memory) warnings, and [corrupted indexes after a service shutdown](#audit-instances-corrupted-indexes-or-corrupted-database-after-a-service-shutdown). Instances that show these symptoms should be migrated as soon as possible; other instances in the next planned maintenance window.
 
-The migration requires a full index rebuild and should be planned separately for each environment. See [RavenDB search engine](/servicecontrol/ravendb/search-engine.md) for guidance on planning the migration and for the migration procedure.
+The migration requires a full index rebuild and should be planned separately for each environment. See [RavenDB search engine](/servicecontrol/storage/ravendb/search-engine.md) for guidance on planning the migration and for the migration procedure.
 
 ## RavenDB dirty memory
-
-_Available in version 6.5_
 
 Each ServiceControl instance stores its data in a RavenDB database. RavenDB immediately writes data to the journal files and synchronizes writes to the data files in the background. The amount of data that needs to be flushed to disk is called "dirty memory."
 
@@ -449,7 +370,7 @@ Dirty memory issues can be mitigated using one or more of the following strategi
 
 ## Benchmarking storage performance on Linux containers
 
-Storage performance can be tested on containers by using [Flexible I/O tester (fio)](https://fio.readthedocs.io/en/latest/). Use a distro image like `[alpine:latest](https://www.alpinelinux.org/)` which is lightweight.
+Storage performance can be tested on containers by using [Flexible I/O tester (fio)](https://fio.readthedocs.io/en/latest/). Use a distro image like [`alpine:latest`](https://www.alpinelinux.org/) which is lightweight.
 
 Replace `/path/to/test` with the mounted volume.
 
@@ -498,3 +419,69 @@ Run status group 0 (all jobs):
 ```
 
 The reported `write: IOPS=` value provides a reasonably accurate estimate on storage performance.
+
+## Legacy: RavenDB 3.5
+
+> [!WARNING]
+> This section applies only to instances using the RavenDB 3.5 storage engine, which is no longer supported. In ServiceControl 4, Error instances use RavenDB 3.5, as do Audit instances created before ServiceControl 4.26. Audit instances created with ServiceControl 4.26 or later use RavenDB 5. This section is kept to help recognize and troubleshoot errors on legacy installations. All other sections of this page apply to supported versions.
+
+### Corrupted indexes
+
+Sometimes the following error may be observed:
+
+```txt
+Raven.Abstractions.Exceptions.IndexDisabledException: The index has been disabled due to errors
+```
+
+or
+
+```txt
+2021-03-23 09:27:50.0593|14|Warn|Raven.Database.DocumentDatabase|Could not create index batch
+System.InvalidOperationException: Cannot modify indexes while indexing is in progress (already waited full minute). Try again later
+```
+
+This risk of these error occurring is mitigated by:
+
+- [Excluding the database storage folder from virus scanning](servicecontrol-in-practice.md#anti-virus-checks)
+- [Ensuring enough storage space is available](capacity-and-planning.md#storage-size)
+- [Setting up server monitoring and proactively monitoring free storage space](servicecontrol-in-practice.md#server-monitoring)
+
+#### Reset selected indexes
+
+To resolve these errors, the affected indexes must be rebuilt:
+
+- [Access the ServiceControl database](/servicecontrol/storage/ravendb/accessing-database.md)
+- In RavenDB Management Studio, navigate to the Indexes view
+- [Reset the relevant index(es)](https://ravendb.net/docs/article-page/5.4/csharp/indexes/index-administration)
+
+### Logs contain EsentOutOfLongValueIDsException
+
+If ServiceControl logs contain a `Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)` error similar to the following snippet, its [database must be compacted](storage/ravendb/compaction.md).
+
+```txt
+2022-03-25 18:46:50.6564|287|Warn|ServiceControl.Audit.Auditing.AuditIngestionComponent|OnCriticalError. 'Failed to execute recoverability policy for message with native ID: `4f6d43c9-5a78-4232-8daa-6065201edeac`'
+Raven.Abstractions.Connection.ErrorResponseException: Url: "/bulk_docs"
+Microsoft.Isam.Esent.Interop.EsentOutOfLongValueIDsException: Long-value ID counter has reached maximum value. (perform offline defrag to reclaim free/unused LongValueIDs)
+```
+
+### File/Folder used by another process
+
+Sometimes the [RavenDB logs](/servicecontrol/logging.md#ravendb-logging) could have the following errors:
+
+```txt
+System.IO.IOException: Error during flush for FailedMessageFacetsIndex ---> System.IO.IOException: The process cannot access the file 'D:\ServiceControl-Share\Particular.Servicecontrol\DB\Indexes\10\_49l.cfs' because it is being used by another process.
+```
+
+ or
+
+```txt
+ 2023-06-01 16:58:02.9925|8|Error|Raven.Database.DocumentDatabase|Could not initialize transactional storage, not creating database
+System.InvalidOperationException: Could not write to location: C:\ProgramData\Particular\ServiceControl\Particular.servicecontrol.audit\DB\
+Make sure there is  read/write permissions for this path.
+Microsoft.Isam.Esent.Interop.EsentFileAccessDeniedException: Cannot access file, the file is locked or in use
+   at Microsoft.Isam.Esent.Interop.Api.JetInit(JET_INSTANCE& instance)
+```
+
+Such errors indicate that the file or folder is being used by another process. A symptom of this could also be high CPU usage or errors when ServiceControl is starting.
+
+Ensure that the ServiceControl and ServiceControl Audit database directories, sub-directories, and files are [excluded from any anti-virus](servicecontrol-in-practice.md#anti-virus-checks) and anti-malware real-time and scheduled scans. If there are no virus scans on the file or folder, then use [Process Explorer](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) or a similar tool to determine what other application may be opening or loading the file or folder.

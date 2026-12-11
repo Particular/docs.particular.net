@@ -76,6 +76,10 @@ RabbitMQ checks the TTBR value, but only for the message at the front of the que
 
 The Azure transports evaluate the TTBR for a message only when the client requests it. Expired messages are not removed from the queue, and their disk space will not be reclaimed, until they reach the front of the queue and a consumer tries to read them. Using TTBR as a storage-saving measure on the Azure transports is not a good choice for queues with long-lived messages like audit and forward.
 
+### Google Pub/Sub transport
+
+The Google Pub/Sub transport evaluates the TTBR when an endpoint receives the message. It compares the current time, corrected for clock skew, with the time Pub/Sub published the message. Expired messages stay in the subscription until they are received by an endpoint and discarded. See [time to be received](/transports/google-pub-sub/transaction-support.md#time-to-be-received) for details.
+
 ### SQL transport
 
 The SQL Server transport runs a periodic task that removes expired messages from the queue. The task is first executed when the endpoint starts and is subsequently scheduled to execute 5 minutes after the previous run, when the task has been completed. Expired messages are not received from the queue and their disk space will be reclaimed when the periodic task executes.

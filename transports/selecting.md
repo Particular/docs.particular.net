@@ -21,8 +21,9 @@ Other queueing technologies are "federated" and deployed on every machine that s
 Each of the following sections describes the advantages and disadvantages of each supported transport and some reasons for choosing that transport.
 
 * [Azure Service Bus](#azure-service-bus)
-* [Azure Storage Queues](#azure-storage-queues)
+* [Azure Queue Storage](#azure-queue-storage)
 * [Amazon SQS](#amazon-sqs)
+* [Google Pub/Sub](#google-pubsub)
 * [RabbitMQ](#rabbitmq)
 * [IBM MQ](#ibm-mq)
 * [SQL Server](#sql-server)
@@ -40,8 +41,9 @@ graph TD
 S((Start))-->Q{<center>Targeting<br/>the cloud?</center>}
 Q-->|Yes|Y{<center>Preferred<br/>cloud provider?</center>}
 Q-->|No|N{<center>Is interop<br/>with existing<br/>systems needed?</center>}
-Y-->|Azure/no preferences|Y1[<center>Azure Service Bus/<br/>Azure Storage Queues</center>]
+Y-->|Azure/no preferences|Y1[<center>Azure Service Bus/<br/>Azure Queue Storage</center>]
 Y-->|Amazon|Y2[Amazon SQS]
+Y-->|Google|Y3[Google Pub/Sub]
 N-->|Yes|NY{<center>Do those systems<br/>use SQL Server?</center>}
 N-->|No|P{<center>Is this only a PoC,<br/>spike, or learning<br/>exercise?</center>}
 P-->|Yes|L[Learning Transport]
@@ -114,12 +116,12 @@ Azure provides multiple messaging technologies. One of the most advanced and rel
 
 - When the application is running on Microsoft Azure
 - For enterprise messaging features, such as [additional reliability](https://learn.microsoft.com/en-us/azure/reliability/reliability-service-bus)
-- When messages are too large for Azure Storage Queues
+- When messages are too large for Azure Queue Storage
 - When elastic scaling is required
 
-## Azure Storage Queues
+## Azure Queue Storage
 
-Azure Storage Queues has fewer features than Azure Service Bus, but can be more cost-effective.
+Azure Queue Storage has fewer features than Azure Service Bus, but can be more cost-effective.
 
 ### Advantages
 
@@ -267,6 +269,31 @@ This is a popular transport for systems hosted in AWS, the Amazon Cloud offering
 - For integration with other systems that are already running on Amazon SQS
 - Simple queueing requirements
 
+## Google Pub/Sub
+
+[Google Pub/Sub](https://docs.cloud.google.com/pubsub/docs/overview) is the managed messaging service of Google Cloud.
+
+### Advantages
+
+- Fully managed, turn-key infrastructure
+- Automatic, elastic scaling
+- Offers a native publish-subscribe mechanism. Does not require a database for storing event subscriptions (via NServiceBus persistence). Explicit routing for publish/subscribe is not required
+- Up to 10 MB message size
+- Local development supported using the [Pub/Sub emulator](/transports/google-pub-sub/configuration.md#emulator)
+
+### Disadvantages
+
+- Does not support [delayed delivery](/transports/google-pub-sub/transaction-support.md#delayed-delivery), which includes saga timeouts
+- Each [delayed retry](/transports/google-pub-sub/transaction-support.md#retries-delayed-retries) is limited to 600 seconds
+- Atomic message receive and data manipulation requires the [Outbox](/nservicebus/outbox)
+- Pub/Sub discards messages without an error in some situations, for example when a topic has no subscription. See the [topology](/transports/google-pub-sub/topology.md) of the transport
+- A subscription keeps messages for at most 31 days, including messages in the error queue
+- Subscribing to a base class or an interface requires a [mapping for each concrete event type](/transports/google-pub-sub/topology.md#events-base-types-and-interfaces)
+
+### When to select this transport
+
+- When the application is running on Google Cloud
+- When the system does not need delayed delivery or saga timeouts
 
 ## MSMQ
 

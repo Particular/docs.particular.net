@@ -1,13 +1,14 @@
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Particular.Aspire.Hosting.ServicePlatform.ThroughputReporting;
+using Particular.Aspire.Hosting.ServicePlatform.Transport;
 
 public class ThroughputReporting
 {
     public void AzureServiceBus(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-asb
 
@@ -29,19 +30,16 @@ public class ThroughputReporting
     public void RabbitMQ(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-rabbitmq
 
-        var apiUrl = builder.AddParameter("rabbit-api-url");
-        var username = builder.AddParameter("rabbit-username");
-        var password = builder.AddParameter("rabbit-password", secret: true);
+        var rabbit = builder.AddRabbitMQ("rabbit")
+            .WithManagementPlugin();
 
-        platform.AddServiceControlErrorInstance("servicecontrol", serviceControlDb)
-            .WithThroughputReporting(new ThroughputReportingRabbitMq(
-                ReferenceExpression.Create($"{apiUrl.Resource}"),
-                ReferenceExpression.Create($"{username.Resource}"),
-                ReferenceExpression.Create($"{password.Resource}")));
+        platform
+            .WithTransportRabbitMQ(RabbitMqRouting.QuorumConventionalRouting, rabbit)
+            .AddServiceControlErrorInstance("servicecontrol", serviceControlDb);
 
         #endregion
     }
@@ -49,7 +47,7 @@ public class ThroughputReporting
     public void AmazonSQS(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-sqs
 
@@ -70,7 +68,7 @@ public class ThroughputReporting
     public void SQLServer(DistributedApplicationBuilder builder)
     {
         var platform = builder.AddParticularPlatform("particular");
-        var serviceControlDb = platform.AddPersistenceRavenDb("ravendb");
+        var serviceControlDb = platform.AddStorageRavenDB("ravendb");
 
         #region aspire-throughput-sqlserver
 

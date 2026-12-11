@@ -1,10 +1,10 @@
 ---
 title: Migrating from NServiceBus.MongoDB
 component: mongodb
-versions: '[1,)'
+versions: '[3,)'
 related:
  - persistence/mongodb/migrating-from-tekmaven
-reviewed: 2025-06-05
+reviewed: 2026-12-01
 ---
 
 This package was designed to be fully compatible with the community [`NServiceBus.MongoDB`](https://github.com/sbmako/NServiceBus.MongoDB) package with some minor configuration.

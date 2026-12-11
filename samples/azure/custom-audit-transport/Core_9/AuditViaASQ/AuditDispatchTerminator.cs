@@ -7,12 +7,9 @@ namespace AuditViaASQ;
 #region auditDispatchTerminator
 public class AuditDispatchTerminator :
     PipelineTerminator<IAuditContext>
-{    
+{
     protected override async Task Terminate(IAuditContext context)
     {
-        var sendOptions = new SendOptions();
-        sendOptions.SetDestination(context.AuditAddress);
-
         foreach (var item in context.AuditMetadata)
         {
             context.Message.Headers[item.Key] = item.Value;

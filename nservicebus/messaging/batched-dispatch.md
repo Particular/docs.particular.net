@@ -15,3 +15,4 @@ This is the case for:
 - [Azure Service Bus](/transports/azure-service-bus)
 - [SQS](/transports/sqs)
 - [RabbitMQ](/transports/rabbitmq)
+- [Google Pub/Sub](/transports/google-pub-sub)

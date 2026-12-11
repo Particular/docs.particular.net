@@ -13,6 +13,8 @@ If you're missing certain capabilities to use Aspire with NServiceBus, [share th
 
 ## Running the sample
 
+Install the [Aspire CLI and .NET SDK](/platform/aspire/#prerequisites) before building or running the sample.
+
 1. Run the AspireDemo.AppHost project
 2. Open the Aspire dashboard
 3. Review the metrics, traces, and structured log entries of each of the resources
@@ -28,6 +30,7 @@ If you're missing certain capabilities to use Aspire with NServiceBus, [share th
 The [Aspire orchestration project](https://aspire.dev/get-started/app-host/?lang=csharp) defines multiple resources and the relationships between them:
 
 - A Particular platform resource named `particular`, which includes:
+  - A RavenDB container for the ServiceControl data
   - Default ServiceControl error, audit and monitoring instances
   - ServicePulse
   - Learning transport
@@ -37,7 +40,7 @@ The [Aspire orchestration project](https://aspire.dev/get-started/app-host/?lang
 
 #### Platform configuration
 
-`AddParticularPlatform` registers the Particular Platform as a resource named `particular`. The `.WithDefaultComponents` registers the remaining platform components using their default configuration — the ServiceControl error, audit and monitoring instances, ServicePulse, Learning transport and RavenDB for the database.
+`AddParticularPlatform` registers the Particular Platform as a resource named `particular`. `AddStorageRavenDB` adds a [RavenDB](/servicecontrol/storage/ravendb/) container for the ServiceControl data. `AddDefaultComponents` registers the remaining platform components using their default configuration: the ServiceControl error, audit, and monitoring instances, ServicePulse, and the Learning transport.
 
 snippet: platform-config
 
@@ -59,7 +62,7 @@ Each endpoint project configures the learning transport:
 
 snippet: transport-config
 
-Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport and ServiceControl database are recreated and will not contain the queues and tables needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
+Finally, each endpoint enables NServiceBus installers. Every time the application host is run, the transport is recreated and will not contain the queues needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
 
 snippet: enable-installers
 

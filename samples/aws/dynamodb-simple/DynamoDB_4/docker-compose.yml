@@ -1,5 +1,4 @@
-﻿version: '3.8'
-services:
+﻿services:
   dynamodb-local:
     command: "-jar DynamoDBLocal.jar -sharedDb -inMemory true"
     image: "amazon/dynamodb-local:latest"

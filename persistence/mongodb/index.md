@@ -1,20 +1,20 @@
 ---
 title: MongoDB Persistence
+summary: Configure MongoDB persistence for NServiceBus sagas, Outbox records, and subscriptions, including when to use shared transactions and installers.
 component: mongodb
-versions: '[2,)'
+versions: '[3,)'
 related:
 - samples/mongodb
 - samples/outbox/mongodb
 redirects:
 - persistence/mongodb-tekmaven
 - nservicebus/messaging/databus/mongodb-tekmaven
-reviewed: 2025-06-05
+reviewed: 2026-11-30
 ---
 
-Uses the [MongoDB document database](https://www.mongodb.com/) for storage.
+MongoDB persistence uses the [MongoDB document database](https://www.mongodb.com/) for storage.
 
-> [!NOTE]
-> NServiceBus.Storage.MongoDB supports MongoDB server versions 3.6 and higher
+Use a MongoDB server version that is compatible with the version of `MongoDB.Driver` your endpoint uses. See the [MongoDB driver compatibility tables](https://www.mongodb.com/docs/drivers/compatibility/#std-label-csharp-compatibility-tables).
 
 ## Persistence at a glance
 
@@ -24,9 +24,9 @@ For a description of each feature, see the [persistence at a glance legend](/per
 |:---                       |---
 |Supported storage types    |Sagas, Outbox, Subscriptions
 |Transactions               |Enabled and required by default
-|Concurrency control        |Pessimistic concurrency only
+|Concurrency control        |Pessimistic locking for saga updates and deletes when transactions are enabled
 |Scripted deployment        |Not supported
-|Installers                 |None. Documents are created in database at runtime as needed.
+|Installers                 |[Index creation depends on the persistence version](#installer)
 
 
 ## Usage
@@ -39,7 +39,7 @@ snippet: MongoDBUsage
 
 By default, a `MongoClient` is created that connects to `mongodb://localhost:27017` and uses the endpoint name as its database name.
 
-Customize the server, port, and authentication database using the following configuration API:
+To customize the connection, pass a `MongoClient` configured with your connection string in place of `SharedMongoUrl`:
 
 snippet: MongoDBClient
 
@@ -51,13 +51,10 @@ partial: provider
 
 ## Transactions
 
-MongoDB [transactions](https://docs.mongodb.com/manual/core/transactions/) are enabled and required by default. This allows the persister to use pessimistic locking and to update multiple saga instances and commit them atomically during message processing.
+MongoDB persistence enables and requires [transactions](https://www.mongodb.com/docs/manual/core/transactions/) by default. Transactions let the persistence use pessimistic locking and commit updates to multiple saga instances atomically during message processing.
 
 > [!WARNING]
-> MongoDB transactions require a replica set or sharded cluster. Refer to the [MongoDB transaction documentation](https://docs.mongodb.com/manual/core/transactions/#transactions-and-atomicity) for more information about supported configurations and required MongoDB server versions.
-
-> [!NOTE]
-> The MongoDB persister supports transactions on shared clusters starting from version 2.1.
+> MongoDB transactions require a replica set or sharded cluster. See the [MongoDB transaction requirements](https://www.mongodb.com/docs/manual/core/transactions-production-consideration/#feature-compatibility) for the minimum feature compatibility version for each configuration.
 
 ### Disabling transactions
 
@@ -71,19 +68,16 @@ Note that this disables the ability to use pessimistic locking for sagas, which 
 
 NServiceBus supports sharing MongoDB sessions between Saga persistence, Outbox storage, and business data. The shared session can be used to persist multiple document updates atomically.
 
-To use the shared transaction in a message handler:
+> [!WARNING]
+> Pass the MongoDB session to each collection API call that needs to participate in the shared transaction.
+
+To access the shared session in a message handler:
 
 snippet: MongoDBHandlerSharedTransaction
 
-> [!WARNING]
-> In order to participate in the shared transaction the MongoDB session must be passed into collection API calls as demonstrated above.
-
-The shared session can also be accessed via dependency injection using the `IMongoSynchronizedStorageSession` interface:
+To access the session through dependency injection, use `IMongoSynchronizedStorageSession`:
 
 snippet: MongoDBSharedTransactionDI
-
-> [!WARNING]
-> In order to participate in the shared transaction, the MongoDB session must be passed into collection API calls as demonstrated above.
 
 > [!NOTE]
 > The `IMongoSynchronizedStorageSession` lifetime is scoped to the message processing pipeline. Do not resolve the shared session into dependencies with a _Singleton_ lifetime.
@@ -110,7 +104,7 @@ partial: outboxfallback
 
 ## Saga concurrency
 
-When simultaneously handling messages, conflicts may occur. See below for examples of the exceptions which are thrown. _[Saga concurrency](/nservicebus/sagas/concurrency.md)_ explains how these conflicts are handled and contains guidance for high-load scenarios.
+Concurrent message handling can cause conflicts. See [Saga concurrency](/nservicebus/sagas/concurrency.md) for how NServiceBus handles these conflicts and for guidance on high-load scenarios.
 
 ### Starting a saga
 
@@ -122,20 +116,12 @@ MongoDB.Driver.MongoCommandException: Command insert failed: WriteConflict.
 
 ### Updating or deleting saga data
 
-Starting from version 2.2, MongoDB persistence uses [exclusive locks](https://docs.mongodb.com/manual/faq/concurrency/) when updating or deleting saga data. The saga persister tries to acquire an exclusive lock on the saga data for up to 60 seconds. If, within this time period, an exclusive lock cannot be acquired, a `TimeoutException` is thrown and regular message retry policies are applied.
+When transactions are enabled, MongoDB persistence uses [exclusive locks](https://www.mongodb.com/docs/manual/faq/concurrency/) for saga updates and deletes. It tries to acquire a lock for up to 60 seconds. If it cannot acquire one in that time, it throws a `TimeoutException` and the regular message retry policies apply.
 
 Example exception:
 
 ```text
 System.TimeoutException: Unable to acquire exclusive write lock for saga on collection 'collectionName'
-```
-
-In versions before version 2.2, MongoDB persistence uses [optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control) when updating or deleting saga data.
-
-Example exception:
-
-```text
-MongoDB.Driver.MongoCommandException: Command update failed: WriteConflict.
 ```
 
 include: saga-concurrency

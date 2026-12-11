@@ -2,20 +2,17 @@
 title: ServiceControl Hardware Considerations
 summary: Hardware recommendations for running ServiceControl instances
 component: ServiceControl
-reviewed: 2026-01-29
+reviewed: 2026-12-08
 ---
 
-This article provides recommendations and performance benchmarks to help select resources for a ServiceControl production environment.
+This article provides recommendations for the machines that run ServiceControl instances, whatever storage they use. The database requirements depend on the storage type; see [database requirements](#database-requirements).
 
 ## General recommendations
 
-* A dedicated set of production servers for installing ServiceControl instances (Error, Audit, and Monitoring). 
-* A minimum of 16 GB of RAM (excluding RAM for OS and other services).
-* 3 GHz quad-core CPU or better.
-* A dedicated, non-virtual and non-ephemeral, pre-allocated SSD for ServiceControl databases (not the disk where the operating system is installed).
+* Use a dedicated set of production servers, or container hosts, for ServiceControl instances (Error, Audit, and Monitoring).
 
 > [!IMPORTANT]
-> It's recommended to not install more than one ServiceControl instance per server.
+> It's recommended to not install more than one instance of each [type](/servicecontrol/#servicecontrol-instance-types) (Error, Audit, and Monitoring) per server.
 
 ### Scaling ServiceControl
 
@@ -27,32 +24,6 @@ The requirements for a server hosting ServiceControl may change over time as the
 
 Disk, CPU, RAM, and network performance may be monitored using the Windows Resource Monitor and/or Windows Performance counters.
 
-### Storage recommendations
-
-* Store ServiceControl data on a dedicated disk. This makes low-level resource monitoring easier and ensures applications are not competing for storage IOPS.
-* Store multiple ServiceControl databases on separate physical disks to prevent multiple instances competing for the same disk resources.
-* Disable disk write caching (read caching can remain enabled) to prevent data corruption if the (virtual) server or disk controller fails. This is a general best practice for databases.
-* [Database paths](/servicecontrol/servicecontrol-instances/configuration.md#embedded-database-servicecontroldbpath) should be located on disks suitable for low-latency write operations (e.g., fiber, solid-state drives, RAID 10), with a recommended IOPS of at least 7500.
-* Use fixed-size (not dynamically expanding virtual) disks
-* Use solid-state drives (SSDs) to significantly reduce seek times and increase throughput
-* RavenDB storage compaction requires an amount of free disk space equal to the database to compact; account for the compaction operation when determining storage disk sizes 
-
-> [!NOTE]
-> To measure disk performance, use a storage benchmark tool such as Windows System Assessment Tool (`winsat disk -drive g`), [CrystalDiskMark](https://crystalmark.info/en/software/crystaldiskmark/), or [DiskSpd](https://github.com/Microsoft/diskspd).
-
-> [!NOTE]
-> Do not use an ephemeral AWS or Azure disk for ServiceControl data because these disks will be erased when the virtual machine reboots.
-
-### Message ingestion performance baseline
-
-When using a virtual machine with the following hardware specs:
-
-- 4 cores with hyperthreading (e.g, L4 or E4 series in Azure)
-- 32 GB of RAM
-- A dedicated premium SSD with 6400 IOPS and a max throughput of 250 MBps
-
-It's reasonable to expect that the ServiceControl instance can ingest up to 250 msgs/sec for a database of 1TB.
-
 ### Hosting in the cloud
 
 ServiceControl can be hosted in the cloud by:
@@ -60,63 +31,45 @@ ServiceControl can be hosted in the cloud by:
 - Using a virtual machine
 - Using a container hosting service.
 
-> [!WARNING]
-> Due to [RavenDB networked disk limitations](https://docs.ravendb.net/6.2/start/installation/deployment-considerations#storage-considerations) there may be [difficulties running the RavenDB container in the cloud with PaaS services](https://github.com/Particular/ServiceControl/issues/3340#issuecomment-2313694640) like [Azure Container Instances](https://azure.microsoft.com/en-us/products/container-instances) or [AWS Elastic Container Service](https://aws.amazon.com/ecs/). ServiceControl containers are compatible with [RavenDB Cloud](https://ravendb.net/cloud).
+The database can also run in the cloud; see the [database requirements](#database-requirements) for the chosen storage type.
+
+## Database requirements
+
+Error and Audit instances store their data in a database. What the database needs depends on the [storage type](/servicecontrol/storage/):
+
+- **Embedded RavenDB**, as deployed by the ServiceControl Management Utility and PowerShell, runs on the same machine as the instance, so that machine must be sized and provisioned as a database server. See [hardware for RavenDB storage](/servicecontrol/storage/ravendb/hardware.md).
+- **The RavenDB container or an external RavenDB server** runs on its own machine or container host. Size that machine following the [hardware for RavenDB storage](/servicecontrol/storage/ravendb/hardware.md).
+- **SQL Server and PostgreSQL** run on their own server or managed database service. See [sizing SQL Server and PostgreSQL storage](/servicecontrol/storage/sql-sizing.md).
+
+Monitoring instances do not store data and do not need a database.
 
 ## Improving performance
 
-### Increase RAM
-
-The embedded RavenDB will use additional RAM to improve indexing performance. During times of high load, ServiceControl can peak to 12GB or more.
+These suggestions apply to every storage type. For RavenDB-specific tuning, see [improving RavenDB performance](/servicecontrol/storage/ravendb/hardware.md#improving-performance).
 
 ### Message size / MaxBodySizeToStore
 
 In general, [the smaller the messages](https://particular.net/blog/putting-your-events-on-a-diet), the faster ServiceControl will process audit records. For larger message payloads, consider using the [data bus feature](/nservicebus/messaging/claimcheck/).
 
-For audit messages, lower the [`ServiceControl.Audit/MaxBodySizeToStore`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditmaxbodysizetostore) setting to skip storage of larger audit messages. This setting will only reduce load if non-binary [serialization](/nservicebus/serialization/) is used.
+For audit messages, lower the [`ServiceControl.Audit/MaxBodySizeToStore`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditmaxbodysizetostore) setting to reduce the size of the data stored in the database. This setting will only reduce load if non-binary [serialization](/nservicebus/serialization/) is used. What happens to larger bodies depends on the storage type:
 
-> [!WARNING]
-> When using ServicePulse, the message body is not viewable for messages that exceed the `ServiceControl/MaxBodySizeToStore` limit.
+- With RavenDB storage, larger bodies are not stored, and ServicePulse cannot show the message body for messages that exceed the limit.
+- With SQL Server and PostgreSQL storage, larger bodies are stored in the [external message body store](/servicecontrol/storage/external-body/) and remain viewable. Their first `MaxBodySizeToStore` bytes are also kept in the database for full-text search. Audit instances without an external store [do not store large or binary bodies](/servicecontrol/storage/external-body/#storage-providers-servicecontrol-auditmessagebodystoragetype).
 
-### Separate disks for database, index, and journal files
+### Tune ingestion concurrency and writers
 
-> [!NOTE]
-> This suggestion applies to ServiceControl primary instances. Audit instances have three indexes, and only one is performance-critical; in this case, the performance gain from using multiple disks is not worth the cost. 
+Ingestion throughput depends on the transport, storage, and message mix, so there is no universal setting that is guaranteed to be faster. Test changes with a representative load, and monitor CPU, RAM, disk, network, and index lag before and after each change.
 
-Besides using a dedicated disk for the ServiceControl [database paths](/servicecontrol/servicecontrol-instances/configuration.md#embedded-database-servicecontroldbpath), it's possible to store the embedded database index files on a separate disk.
+The following example raises the concurrency level and the number of parallel writers. The parallel writer settings are available from ServiceControl 7. Error instances support concurrent writers only with SQL Server and PostgreSQL storage; RavenDB error instances always use one writer.
 
-#if-version [5,)
+```bash
+# Error instance (SQL Server or PostgreSQL storage only)
+SERVICECONTROL_MAXIMUMCONCURRENCYLEVEL=100
+SERVICECONTROL_ERRORINGESTIONMAXPARALLELWRITERS=4
 
-Use [symbolic links (soft links) to map any RavenDB storage subfolder](https://ravendb.net/docs/article-page/5.4/csharp/server/storage/customizing-raven-data-files-locations) to other physical drives.
+# Audit instance
+SERVICECONTROL_AUDIT_MAXIMUMCONCURRENCYLEVEL=100
+SERVICECONTROL_AUDIT_AUDITINGESTIONMAXPARALLELWRITERS=4
+```
 
-#end-if
-#if-version [,5)
-
-> [!NOTE]
-> Only applies to instances that use the RavenDB 3.5 storage engine
-
-Use the [`Raven/IndexStoragePath`](/servicecontrol/servicecontrol-instances/configuration.md?version=servicecontrol_4#embedded-database-ravenindexstoragepath) setting to change the index storage location.
-
-#end-if
-
-### Azure disk limitations
-
-Using multiple 7500 IOPS disks in striped mode in Azure may not improve performance due to increased latency; consider [scaling out ServiceControl to multiple instances](#general-recommendations-scaling-servicecontrol) instead.
-
-### Turn off full-text search
-
-Updating the full-text index requires a considerable amount of CPU and disk space. If the full-text search on message bodies is not required, consider turning it off by doing either one of the following:
-
-- Turn off the 'FULL TEXT SEARCH ON MESSAGE BODIES' in the settings configuration of ServiceControl Management Utility
-- Modify the [ServiceControl.Audit/EnableFullTextSearchOnBodies](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditenablefulltextsearchonbodies) setting in the configuration file
-
-### Disable RavenDB document prefetching
-
-## Persistently high disk I/O levels on audit instances
-
-> [!NOTE]
-> Starting with ServiceControl Version 6.20.0, prefetching is disabled by default.
-
-Audit instances with full-text indexing and message expiration enabled, and affected by constant high throughput on the audit queue, might show persistently high disk I/O levels. Some of the I/O is caused by document prefetching to optimize query performance. Considering that, under those premises, there is a disproportionate amount of I/O time dedicated to writes, it is better to disable prefetching by setting the system-wide environment variable `RAVEN_Storage_EnablePrefetching` to `false`. Once set, restart the ServiceControl instances.
-
-Once instances have been restarted, validate the setting has been applied by going to instance settings -> Database Settings -> Filter by `EnablePrefetching`, the reported value is `false`.
+The batch size is not set, so each writer uses a batch size of `25` (concurrency divided by writers), and the batch timeout keeps its default of 100 milliseconds. More concurrency and writers increase resource pressure on the server and storage. Custom message enrichers must be thread-safe when multiple writers are used. See the [Error instance performance settings](/servicecontrol/servicecontrol-instances/configuration.md#performance-tuning) and [Audit instance performance settings](/servicecontrol/audit-instances/configuration.md#performance-tuning) for details.

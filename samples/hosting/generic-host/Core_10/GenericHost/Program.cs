@@ -32,7 +32,11 @@ builder.Services.AddNServiceBusEndpoint(endpointConfiguration);
 
 #region generic-host-worker-registration
 
-builder.Services.AddHostedService<Worker>();
+// The setup run only provisions resources, so it doesn't need the worker
+if (!isSetup)
+{
+    builder.Services.AddHostedService<Worker>();
+}
 
 #endregion
 

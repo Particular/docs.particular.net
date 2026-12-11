@@ -1,15 +1,20 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <LangVersion>14.0</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>14.0</LangVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SharedMessages\SharedMessages.csproj" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="NServiceBus" Version="10.*" />
     <PackageReference Include="NServiceBus.Persistence.DynamoDB" Version="4.*" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\SharedMessages\SharedMessages.csproj" />
-  </ItemGroup>
+
 </Project>

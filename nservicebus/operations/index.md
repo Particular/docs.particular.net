@@ -35,7 +35,7 @@ Some of these tasks apply to every endpoint. The rest are best reviewed from the
 * [Scripting](/transports/azure-service-bus/operational-scripting.md)
 * [Queue-scoped permissions](/transports/azure-service-bus/queue-scoped-permissions.md)
 
-### [Azure Storage Queues Transport](/transports/azure-storage-queues/)
+### [Azure Queue Storage Transport](/transports/azure-storage-queues/)
 
 * [Performance Tuning](/transports/azure-storage-queues/performance-tuning.md)
 * [Use multiple accounts for scale out](/transports/azure-storage-queues/multi-storageaccount-support.md)
@@ -47,6 +47,13 @@ Some of these tasks apply to every endpoint. The rest are best reviewed from the
 * [Performance Tuning](/transports/sqs/performance-tuning.md)
 * [Scripting](/transports/sqs/operations-scripting.md)
 * [Troubleshooting](/transports/sqs/troubleshooting.md)
+
+### [Google Pub/Sub Transport](/transports/google-pub-sub/)
+
+* [Scripting](/transports/google-pub-sub/operations-scripting.md)
+* [Permissions](/transports/google-pub-sub/operations-scripting.md#permissions)
+* [Subscription retention](/transports/google-pub-sub/topology.md#subscription-retention)
+* [Dead-letter topics](/transports/google-pub-sub/topology.md#dead-letter-topics)
 
 ### [RabbitMQ Transport](/transports/rabbitmq/)
 

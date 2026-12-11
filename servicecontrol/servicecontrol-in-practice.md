@@ -1,7 +1,7 @@
 ---
 title: Optimizing ServiceControl for use in different environments
 summary: Optimize ServiceControl installation and deployment for better performance; hardware, message throughput, plugin and performance considerations
-reviewed: 2025-04-03
+reviewed: 2026-10-28
 isLearningPath: true
 ---
 
@@ -13,7 +13,7 @@ Each capability and plugin should be considered carefully for each environment t
 
 Here are some considerations when installing and deploying ServiceControl for better performance.
 
-## Hardware & installation considerations:
+## Hardware & installation considerations
 
 Read the [general hardware recommendations](/servicecontrol/servicecontrol-instances/hardware.md) for more details.
 
@@ -25,26 +25,26 @@ In addition:
 
 ## Message throughput considerations
 
-Depending on the number of endpoints and message volume, audit messages can have a significant impact on performance. Turn off [message auditing](/nservicebus/operations/auditing.md) if it is not needed. The primary reason for the audit ingestion capability of ServiceControl is to support system analysis with ServicePulse. If ServicePulse message visualizations are not in use, turn off messaging auditing for each endpoint. Message auditing may be important for some endpoints but not others.
+ServicePulse uses audit data to visualize message flows. However, [message auditing](/nservicebus/operations/auditing.md) increases processing. Depending on the number of endpoints and message volume, it can noticeably impact performance, so only enable it for the endpoints that need it. 
 
 > [!NOTE]
-> If message auditing is required without the use of ServicePulse, configure endpoints and ServiceControl to use different audit queues. Audit messages going to an audit queue that is not managed by ServiceControl must be cleaned up manually.
+> If message auditing is needed without using ServicePulse, configure endpoints and ServiceControl to use different audit queues. Audit messages going to an audit queue that is not managed by ServiceControl must be cleaned up manually.
 
-Turn off [audit forwarding](/servicecontrol/errorlog-auditlog-behavior.md) if it is not needed. ServiceControl sends a copy of each audited message to a configured audit forwarding queue. If these messages are not being used, turn this feature off.
+When [audit forwarding](/servicecontrol/errorlog-auditlog-behavior.md) is enabled, ServiceControl sends a copy of each audited message to a configured audit forwarding queue. Disable this feature if these messages are not being used.
 
 ## Plugin considerations
 
-Plugins are installed in an endpoint and send data to ServiceControl. This communication uses messaging over the configured transport of the endpoint. Each instance of a plugin adds more messages to the ServiceControl queue which can delay the processing of each message and make ServiceControl less responsive.
+Plugins are installed in an endpoint and send data to ServiceControl. This communication uses messaging over the configured transport of the endpoint. Each instance of a plugin adds more messages to the ServiceControl queue, which can delay the processing of each message and make ServiceControl less responsive.
 
 ### Heartbeats
 
-Not all endpoints are mission critical and need to be monitored with [heartbeats](/monitoring/heartbeats/) using the same SLA. For endpoints that are less critical, [adjust the heartbeat interval](/monitoring/heartbeats/install-plugin.md). Increasing the interval ensures that ServiceControl is able to process heartbeats in a timely manner. Increasing the heartbeat interval for endpoints requires a corresponding increase in the [heartbeat grace period](/servicecontrol/servicecontrol-instances/configuration.md#plugin-specific-servicecontrolheartbeatgraceperiod) in ServiceControl.
+Not all endpoints are mission-critical and need to be monitored with [heartbeats](/monitoring/heartbeats/) using the same SLA. For endpoints that are less critical, [adjust the heartbeat interval](/monitoring/heartbeats/install-plugin.md). Increasing the interval ensures that ServiceControl is able to process heartbeats in a timely manner. Increasing the heartbeat interval for endpoints requires a corresponding increase in the [heartbeat grace period](/servicecontrol/servicecontrol-instances/configuration.md#plugin-specific-servicecontrolheartbeatgraceperiod) in ServiceControl.
 
 Heartbeat messages tend to be frequent, and a large backlog can occur if ServiceControl is offline for an extended period. When this happens, it can take ServiceControl some time to process old heartbeats when it restarts.
 
 ### Saga audit
 
-The [Saga Audit](/nservicebus/sagas/saga-audit.md) can add significant load on ServiceControl due to volume of messages it sends but is invaluable when diagnosing issues with Saga behavior. In order to use it in the production environment make sure to use ServiceControl 4.13.0 or later and configure the Saga Audit plugin to send messages to the `audit` queue. If necessary consider [scaling out the audit processing](/servicecontrol/servicecontrol-instances/remotes.md).
+The [Saga Audit](/nservicebus/sagas/saga-audit.md) can add significant load on ServiceControl due to volume of messages it sends but is invaluable when diagnosing issues with Saga behavior. In order to use it in the production environment configure the Saga Audit plugin to send messages to the `audit` queue. If necessary consider [scaling out the audit processing](/servicecontrol/servicecontrol-instances/remotes.md).
 
 ## Performance considerations
 
@@ -60,9 +60,14 @@ When an infrastructure outage occurs in a production environment it's possible t
 
 ## Anti-virus checks
 
-Exclude the ServiceControl and ServiceControl Audit database directories from antivirus real-time and scheduled scans. Both ServiceControl Error and ServiceControl Audit instances use an embedded RavenDB database and produce significant storage I/O. Antivirus software adds overhead to I/O operations, which causes a significant performance impact and can also cause data corruption when the virus scanner <!-- intentionally for SEO, keep this term --> quarantines or removes files.
+When using an embedded RavenDB database, exclude the ServiceControl and ServiceControl Audit database directories from antivirus real-time and scheduled scans. Embedded RavenDB databases produce significant storage I/O. Antivirus software adds overhead to I/O operations, which causes a significant performance impact and can also cause data corruption when the virus scanner <!-- intentionally for SEO, keep this term --> quarantines or removes files.
+
+When using SQL Server or PostgreSQL storage with file system message body storage, exclude the [message body directories](#anti-virus-checks-message-body-directories) instead. These instances have no local database directory.
 
 ### Database directories
+
+> [!NOTE]
+> This section applies to instances using an embedded RavenDB database. For instances using SQL Server or PostgreSQL storage, see [Message body directories](#anti-virus-checks-message-body-directories).
 
 > [!NOTE]
 > For container deployments, the database location differs. See [ServiceControl container deployment](/servicecontrol/servicecontrol-instances/deployment/containers.md) or [ServiceControl Audit container deployment](/servicecontrol/audit-instances/deployment/containers.md) for details.
@@ -77,6 +82,20 @@ The database paths can be customized. To find the configured paths:
 - **Error instance**: See [ServiceControl DBPath configuration](/servicecontrol/servicecontrol-instances/configuration.md)
 - **Audit instance**: See [ServiceControl Audit DBPath configuration](/servicecontrol/audit-instances/configuration.md)
 
+### Message body directories
+
+> [!NOTE]
+> This section applies to Error and Audit instances that use SQL Server or PostgreSQL storage with file system message body storage. It does not apply when message bodies are stored in Azure Blob Storage or Amazon S3.
+
+With file system message body storage, an instance writes each message body to a separate file. An Audit instance that ingests many messages creates a large number of small files. Antivirus real-time scanning inspects each new file. This increases the CPU usage of the machine and decreases the ingestion throughput.
+
+Exclude the message body directory of each instance from antivirus real-time and scheduled scans.
+
+The ServiceControl Management Utility suggests `%PROGRAMDATA%\Particular\ServiceControl\<instance_name>\MessageBodies`. To find the configured path:
+
+- **Error instance**: See [ServiceControl/MessageBody/FileSystem/StoragePath](/servicecontrol/servicecontrol-instances/configuration.md#message-body-storage-servicecontrolmessagebodyfilesystemstoragepath)
+- **Audit instance**: See [ServiceControl.Audit/MessageBody/FileSystem/StoragePath](/servicecontrol/audit-instances/configuration.md#message-body-storage-servicecontrol-auditmessagebodyfilesystemstoragepath)
+
 ### Executable exclusions (optional)
 
 > [!NOTE]
@@ -87,7 +106,7 @@ Microsoft recommends excluding database process executables from active antiviru
 - `ServiceControl.exe`
 - `ServiceControl.Audit.exe`
 
-The exclusion should be applied also to the `<InstallationPath>.old` and `<InstallationPath>.new` folders which are temporary locations created and deleted during ServiceControl instance upgrade process.
+The exclusion should also be applied to the `<InstallationPath>.old` and `<InstallationPath>.new` folders which are temporary locations created and deleted during ServiceControl instance upgrade process.
 
 > [!NOTE]
 > On Windows systems using Microsoft Defender, process exclusions apply to child processes. Since RavenDB runs as a subprocess in embedded mode, excluding the ServiceControl executable also excludes the embedded database process.
@@ -112,7 +131,7 @@ For more information, see the [RavenDB embedded deployment guidance](https://rav
 
 ## Version downgrades
 
-Do not downgrade releases of ServiceControl. ServiceControl uses an embedded database and changes to the internal data structures can occur between releases. Rolling back may cause index corruption or data loss. Perform testing in a lower environment before upgrading in production environments.
+Do not downgrade releases of ServiceControl without the supervision of Particular Software support, as described in the [downgrading guidance](/servicecontrol/upgrades/#downgrading-servicecontrol). Changes to the internal data structures can occur between releases. Rolling back may cause index corruption or data loss. Perform testing in a lower environment before upgrading in production environments.
 
 ## Server monitoring
 
@@ -124,7 +143,7 @@ It is recommended to monitor the following metrics on the server hosting the Ser
 * Disk queue length
 * Disk read/write/total IO
 
-These metrics can be viewed using *Resource Monitor* but it is advised to use server monitoring since it stores historic data in a durable format.
+These metrics can be viewed using *Resource Monitor*, but it is advised to use server monitoring since it stores historic data in a durable format.
 
 ## Automated OS patching
 

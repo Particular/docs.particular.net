@@ -46,7 +46,7 @@ When doing native intergration and there is a need to parse the timestamp the `.
 
 ### NServiceBus.NonDurableMessage
 
-The `NonDurableMessage` header controls [non-durable messaging](non-durable-messaging.md) persistence behavior of in-flight messages. The behavior is transport-specific, but the intent is to not store the message durably on disk and only keep it in memory.
+The `NonDurableMessage` header controls the persistence behavior of in-flight messages. The behavior is transport-specific, but the intent is to not store the message durably on disk and only keep it in memory. It is supported by the [RabbitMQ](/transports/rabbitmq/#controlling-delivery-mode) and [IBM MQ](/transports/ibmmq/#message-persistence) transports.
 
 ### NServiceBus.TimeToBeReceived
 
@@ -337,6 +337,22 @@ _Added in version 10.3._
 The span ID value of the NServiceBus send or publish operation in the same format as W3C `traceparent` header.
 
 Introduced to ensure that the transport SDKs do not override the trace information with their own OpenTelemetry instrumentation data.
+#end-if
+
+#if-version [9,)
+
+### NServiceBus.OpenTelemetry.StartNewTrace
+
+In NServiceBus version 9.1 and above, this header tells the receiving endpoint whether to start a new trace instead of continuing the sender's trace. When the value is `True` and the message has a `traceparent` header, the receiving endpoint starts a new trace and links it to the sender's span. See [span relationships](/nservicebus/operations/opentelemetry.md#traces-span-relationships).
+
+The value is `True` for:
+
+* Published events, unless the publisher calls `PublishOptions.ContinueExistingTraceOnReceive()`
+* Messages sent with `SendOptions.StartNewTraceOnReceive()`
+* Delayed messages and delayed retries that have a `traceparent` header
+
+Other sends have the value `False`.
+
 #end-if
 
 ## Audit headers

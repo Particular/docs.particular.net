@@ -17,7 +17,7 @@ The critical error action:
 
 snippet: generic-host-critical-error
 
-To simulate work, a BackgroundService called `Worker` is registered as a hosted service:
+To simulate work, a BackgroundService called `Worker` is registered as a hosted service. It is not registered when the application runs with `--setup`, because that run only provisions resources and the endpoint does not start:
 
 snippet: generic-host-worker-registration
 

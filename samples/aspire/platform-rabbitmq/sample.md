@@ -13,6 +13,8 @@ If you're missing certain capabilities to use Aspire with NServiceBus, [share th
 
 ## Running the sample
 
+Install the [Aspire CLI and .NET SDK](/platform/aspire/#prerequisites) before building or running the sample.
+
 1. Run the AspireDemo.AppHost project
 2. Open the Aspire dashboard
 3. Review the metrics, traces, and structured log entries of each of the resources
@@ -35,6 +37,7 @@ The [Aspire orchestration project](https://aspire.dev/get-started/app-host/?lang
   - `billing`
   - `sales`
   - `shipping` - also has a reference to the `shipping-db` resource
+- A RavenDB container for the ServiceControl data
 - ServiceControl error, audit and monitoring instances
 - ServicePulse
 
@@ -58,11 +61,11 @@ The service defaults extension method retrieves the connection string for the Ra
 
 snippet: transport-config
 
-The Shipping endpoint additionally retrieves the connection string for the PostgreSQL database and configures NServiceBus to use it as a ServiceControl database:
+The Shipping endpoint additionally retrieves the connection string for the PostgreSQL database and configures [SQL persistence](/persistence/sql/) to use it:
 
 snippet: persistence-config
 
-Additionally, the shared config enables NServiceBus installers. Every time the application host is run, the transport and ServiceControl database are recreated and will not contain the queues and tables needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
+Additionally, the shared config enables NServiceBus installers. Every time the application host is run, the RabbitMQ broker and the PostgreSQL database are recreated and will not contain the queues and tables needed for the endpoints to run. Enabling installers allows NServiceBus to set up the assets that it needs at runtime.
 
 snippet: enable-installers
 

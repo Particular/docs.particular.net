@@ -6,7 +6,7 @@ reviewed: 2026-01-05
 ---
 
 > [!WARNING]
-> [ServiceControl.TransportAdapter](/nservicebus/upgrades/supported-versions.md#other-packages-servicecontrol-transportadapter) is obsolete. Use the [Messaging bridge](/nservicebus/bridge) instead.
+> `ServiceControl.TransportAdapter` is no longer supported. Use the [Messaging bridge](/nservicebus/bridge) instead.
 
 The ServiceControl Transport Adapter decouples ServiceControl from the specifics of the business endpoint's transport to support scenarios where the endpoint's transport uses physical routing features [not compatible with ServiceControl](#incompatible-features) or where endpoints use mixed transports or multiple instances of a message broker.
 
@@ -165,7 +165,7 @@ Some features of NServiceBus, particularly related to physical routing of messag
 
 ### SQL Server transport
 
-Multi-instance, where endpoints connect to different instances of SQL Server, is not supported. Multi-catalog and multi-schema modes are supported in ServiceControl version 3.0 and above.
+Multi-instance, where endpoints connect to different instances of SQL Server, is not supported. Multi-catalog and multi-schema modes are supported.
 
 
 ### RabbitMQ transport
@@ -173,7 +173,7 @@ Multi-instance, where endpoints connect to different instances of SQL Server, is
 [Custom topologies](/transports/rabbitmq/routing-topology.md#custom-routing-topology) are not supported.
 
 
-### Azure Storage Queues transport
+### Azure Queue Storage transport
 
  * Leveraging [multiple storage accounts](/transports/azure-storage-queues/multi-storageaccount-support.md) requires setup of multiple ServiceControl instances.
  * Choosing a [non-default serializer for the message wrapper](/transports/azure-storage-queues/configuration.md#configuration-parameters-serializemessagewrapperwith) or using a [custom envelope wrapper](/transports/azure-storage-queues/native-integration.md) may lead to incompatible wire formats.

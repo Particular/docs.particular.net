@@ -1,0 +1,17 @@
+### ServiceControl.Audit/RavenDBLogLevel
+
+_Applies only to RavenDB storage_
+
+Controls the LogLevel of the RavenDB logs.
+
+| Context | Name |
+| --- | --- |
+| **Environment variable** | `SERVICECONTROL_AUDIT_RAVENDBLOGLEVEL` |
+| **App config key** | `ServiceControl.Audit/RavenDBLogLevel` |
+| **SCMU field** | N/A |
+
+| Type | Default value |
+| --- | --- |
+| string | `Operations` |
+
+Valid settings are: `None`, `Information`, `Operations`.
