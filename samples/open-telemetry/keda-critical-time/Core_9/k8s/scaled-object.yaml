@@ -7,7 +7,7 @@ metadata:
 spec:
   scaleTargetRef:
     name: receiver
-  minReplicaCount: 1
+  minReplicaCount: 0
   maxReplicaCount: 8
   triggers:
   - type: prometheus
@@ -20,6 +20,29 @@ spec:
         histogram_quantile(0.95, sum by (le) (rate(
         nservicebus_messaging_critical_time_seconds_bucket{nservicebus_queue="Samples.KedaCriticalTime.Receiver"}[1m])))
 # endcode
+  # startcode queue-length-trigger
+  - type: rabbitmq
+    metadata:
+      # The management API also counts messages that are being processed
+      protocol: http
+      queueName: Samples.KedaCriticalTime.Receiver
+      mode: QueueLength
+      # Any message in the queue starts the first instance
+      activationValue: "0"
+      # Too high to ever require more than one instance. Critical time controls scale-out
+      value: "1000000"
+    authenticationRef:
+      name: rabbitmq-management
+  # endcode
+  # startcode scale-to-zero-timing
+  # How often KEDA checks whether to scale from or to zero. The default is 30 seconds
+  pollingInterval: 5
+  # Time without activity before the last instance is removed. Longer than the
+  # HPA needs to scale in to one instance, so that the instances are removed gradually
+  cooldownPeriod: 300
+  # Keeps the first instance running long enough to create the queue
+  initialCooldownPeriod: 120
+  # endcode
   # startcode scaling-behavior
   advanced:
     horizontalPodAutoscalerConfig:
@@ -37,3 +60,25 @@ spec:
             value: 1
             periodSeconds: 30
   # endcode
+---
+# startcode rabbitmq-authentication
+# The default guest user of the RabbitMQ container. Use a dedicated, read-only user in production
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rabbitmq-management
+  namespace: nservicebus-keda
+stringData:
+  host: http://guest:guest@rabbitmq.nservicebus-keda.svc.cluster.local:15672/
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: rabbitmq-management
+  namespace: nservicebus-keda
+spec:
+  secretTargetRef:
+  - parameter: host
+    name: rabbitmq-management
+    key: host
+# endcode
