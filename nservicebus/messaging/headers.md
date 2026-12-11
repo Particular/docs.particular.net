@@ -1,7 +1,7 @@
 ---
 title: Message Headers
 summary: List of built-in NServiceBus message headers.
-reviewed: 2025-06-16
+reviewed: 2026-12-11
 component: Core
 versions: '[5.0,)'
 redirects:
@@ -21,13 +21,9 @@ The headers of a message are similar to HTTP headers and contain metadata about 
 For all timestamp message headers, the format is `yyyy-MM-dd HH:mm:ss:ffffff Z`, where the time is UTC. The helper class `DateTimeOffsetHelper` supports converting from UTC to wire format and vice versa by using the `ToWireFormattedString(DateTimeOffset)` and `ToDateTimeOffset(string)` methods.
 #end-if
 
-#if-version [,8)
-For all timestamp message headers, the format is `yyyy-MM-dd HH:mm:ss:ffffff Z` where the time is UTC. The helper class `DateTimeExtensions` supports converting from UTC to wire format and vice versa by using the `ToWireFormattedString(DateTime)` and `ToUtcDateTime(string)` methods.
-#end-if
-
 ### ISO 8601 format
 
-This is NOT the [ISO 8601 format](https://nl.wikipedia.org/wiki/ISO_8601) but a custom format.
+This is NOT the [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) but a custom format.
 
 Differences:
 
@@ -40,13 +36,13 @@ ISO 8601:    yyyy-MM-ddTHH:mm:ss.ffffffZ
 NServiceBus: yyyy-MM-dd HH:mm:ss:ffffff Z
 ```
 
-When doing native intergration and there is a need to parse the timestamp the `.` as second and milli/microsecond separator is where regular timestamp parsers often fail.
+When parsing these timestamps in a native integration, note that NServiceBus separates seconds from microseconds with `:` instead of `.`. Regular timestamp parsers often fail on this separator.
 
 ## Transport headers
 
 ### NServiceBus.NonDurableMessage
 
-The `NonDurableMessage` header controls the persistence behavior of in-flight messages. The behavior is transport-specific, but the intent is to not store the message durably on disk and only keep it in memory. It is supported by the [RabbitMQ](/transports/rabbitmq/#controlling-delivery-mode) and [IBM MQ](/transports/ibmmq/#message-persistence) transports.
+The `NonDurableMessage` header controls the persistence behavior of in-flight messages. The behavior is transport-specific, but the intent is to not store the message durably on disk and only keep it in memory. It is supported by the [IBM MQ](/transports/ibmmq/#message-persistence) transport. The RabbitMQ transport uses its own option instead; see [controlling delivery mode](/transports/rabbitmq/#controlling-delivery-mode).
 
 ### NServiceBus.TimeToBeReceived
 
@@ -69,7 +65,7 @@ The type of serialization used for the message, for example, `text/xml`, `text/j
 In some cases, the `NServiceBus.Version` header may be useful for determining how to use the value in this header appropriately.
 
 > [!WARNING]
-> Although this header mimicks the [HTTP Content-Type header](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type) the values are case-sensitive. The header value does not behave like HTTP headers where everything after `;` is used to order and match the best qualified (application/json) serializer. Adding a suffix like `; systemjson` requires **all** endpoints involved to use this full key (for example: `application/json; systemjson`).
+> Although this header mimics the [HTTP Content-Type header](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type), the values are case-sensitive. The header value does not behave like HTTP headers where everything after `;` is used to order and match the best qualified (application/json) serializer. Adding a suffix like `; systemjson` requires **all** endpoints involved to use this full key (for example: `application/json; systemjson`).
 
 ### NServiceBus.EnclosedMessageTypes
 
@@ -92,7 +88,7 @@ A [unique ID for the current message](/nservicebus/messaging/message-identity.md
 
 NServiceBus implements the [Correlation Identifier](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CorrelationIdentifier.html) pattern by using a `Correlation Id` header.
 
-Message correlation connects request messages with their corresponding response messages. The `Correlation Id` of the response message is the `Correlation Id` of its corresponding request message. Each outgoing message which is sent outside of a message handler will have its `Correlation Id` set to its `Message Id`.
+Message correlation connects request messages with their corresponding response messages. The `Correlation Id` of the response message is the `Correlation Id` of its corresponding request message. Each outgoing message that is sent outside of a message handler will have its `Correlation Id` set to its `Message Id`.
 
 An example of Correlation Identifier usage within NServiceBus can be found in [callbacks](/nservicebus/messaging/callbacks.md).
 
@@ -100,7 +96,7 @@ Messages sent from a [saga](/nservicebus/sagas/) using the `ReplyToOriginator` m
 
 ### CorrId
 
-`CorrId` is an MSMQ specific header semantically identical to `NServiceBus.CorrelationId`. It is included only for backward compatibility with endpoints running version 3 or older of NServiceBus.
+`CorrId` is an MSMQ-specific header semantically identical to `NServiceBus.CorrelationId`. It is included only for backward compatibility with endpoints running version 3 or older of NServiceBus.
 
 ### NServiceBus.ConversationId
 
@@ -117,7 +113,7 @@ partial: conversationid
 > [!WARNING]
 > Attempting to override an existing Conversation ID is not supported and will produce the following error:
 > ```
-> Cannot set the NServiceBus.ConversationId header to 'XXXXX' as it cannot override the incoming header value ('2f4076a0-d8de-4297-9d18-a830015dd42a').
+> Cannot set the NServiceBus.ConversationId header to 'XXXXX' as it cannot override the incoming header value ('2f4076a0-d8de-4297-9d18-a830015dd42a'). To start a new conversation use sendOptions.StartNewConversation().
 > ```
 
 > [!NOTE]
@@ -140,11 +136,11 @@ Message intent can have one of the following values:
 
 | Value       | Description                                                                                                                                                        |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Send        | Regular point-to-point send. Note that messages sent to the error queue will also have a `Send` intent                                                             |
+| Send        | Regular point-to-point send. Note that messages moved to the error queue keep the intent of the original message.                                                            |
 | Publish     | The message is an event that has been published and will be sent to all subscribers.                                                                               |
-| Subscribe   | A [control message](#messaging-interaction-headers-nservicebus-messageintent) indicating that the source endpoint wants to subscribe to a specific message.   |
-| Unsubscribe | A [control message](#messaging-interaction-headers-nservicebus-messageintent) indicating that the source endpoint wants to unsubscribe to a specific message. |
-| Reply       | The message has been initiated by doing a Reply or a Return from within a Handler or a Saga.                                                                       |
+| Subscribe   | A [control message](#messaging-interaction-headers-nservicebus-controlmessage) indicating that the source endpoint wants to subscribe to a specific message.     |
+| Unsubscribe | A [control message](#messaging-interaction-headers-nservicebus-controlmessage) indicating that the source endpoint wants to unsubscribe from a specific message. |
+| Reply       | The message has been initiated by doing a Reply or a Return from within a Handler or a saga.                                                                       |
 
 ### NServiceBus.ControlMessage
 
@@ -189,10 +185,11 @@ snippet: HeaderWriterPublish
 
 ## Return from a handler
 
-When returning a message instead of replying:
+When a handler replies with an `int` or `enum` value that the sender handles with [callbacks](/nservicebus/messaging/callbacks.md):
 
-* The Return has the same points as the Reply example above but with some additions.
-* The `ReturnMessage.ErrorCode` contains the value supplied to the `Bus.Return` method.
+* The message is a [control message](#messaging-interaction-headers-nservicebus-controlmessage) without a body, so it has no `NServiceBus.ContentType` or `NServiceBus.EnclosedMessageTypes` header.
+* The `NServiceBus.ReturnMessage.ErrorCode` header contains the value that the handler replied with.
+* The other headers are the same as in the reply example above.
 
 ### Example return headers
 
@@ -203,24 +200,6 @@ snippet: HeaderWriterReturnSending
 The headers of the reply message will be:
 
 snippet: HeaderWriterReturnReturning
-
-## Timeout headers
-
-### NServiceBus.ClearTimeouts
-
-This is a header to indicate that the contained [control message](#messaging-interaction-headers-nservicebus-messageintent) requests that timeouts be cleared for a given saga.
-
-### NServiceBus.Timeout.Expire
-
-A timestamp that indicates when a timeout should be fired.
-
-### NServiceBus.Timeout.RouteExpiredTimeoutTo
-
-The queue name to which a timeout should be routed back to when it expires.
-
-### NServiceBus.IsDeferredMessage
-
-A header to indicate that this message resulted from a message deferral.
 
 ## Saga-related headers
 
@@ -235,7 +214,7 @@ snippet: HeaderWriterSagaSending
 
 ### Replying to a saga
 
-A message reply is performed from a saga will have the following headers:
+A reply sent from a saga has the following headers:
 
 * The send headers are the same as a standard reply header with a few additions.
 * Since this reply is from a secondary saga, then `OriginatingSagaId` and `OriginatingSagaType` will match the second saga.
@@ -243,7 +222,7 @@ A message reply is performed from a saga will have the following headers:
 
 ### Example "replying to a saga" headers
 
-#### Via calling Bus.Reply
+#### Via calling Reply
 
 snippet: HeaderWriterSagaReplying
 
@@ -255,9 +234,9 @@ snippet: HeaderWriterSagaReplyingToOriginator
 
 When requesting a timeout from a saga:
 
-* The `OriginatingSagaId`, `OriginatingSagaType`, `SagaId` and `SagaType` will all match the Saga that requested the Timeout.
-* The `Timeout.RouteExpiredTimeoutTo` header contains the queue name for where the callback for the timeout should be sent.
-* The `Timeout.Expire` header contains the timestamp for when the timeout should fire.
+* The `OriginatingSagaId`, `OriginatingSagaType`, `SagaId`, and `SagaType` headers all match the saga that requested the Timeout.
+* The `IsSagaTimeoutMessage` header is `True`.
+* The `DeliverAt` header contains the timestamp for when the timeout should be delivered.
 
 #### Example timeout headers
 
@@ -277,11 +256,10 @@ Headers used to give visibility into the "where," "when," and "by whom" of a mes
 
 ### $.diagnostics
 
-The [host details](/nservicebus/hosting/override-hostid.md) of the endpoint where the message was being processed. This header contains three parts:
+Headers that start with `$.diagnostics` contain [host details](/nservicebus/hosting/override-hostid.md):
 
-* `$.diagnostics.hostdisplayname`
-* `$.diagnostics.hostid`
-* `$.diagnostics.originating.hostid`
+* `$.diagnostics.originating.hostid`: the host ID of the endpoint that sent the message.
+* `$.diagnostics.hostid` and `$.diagnostics.hostdisplayname`: the host ID and display name of the endpoint that processed the message. They are added when the message is audited or moved to the error queue.
 
 ### NServiceBus.TimeSent
 
@@ -359,7 +337,7 @@ Given an initiating message with the following headers:
 
 snippet: HeaderWriterAuditSend
 
-when that message fails to be processed, it will be sent to the error queue with the following headers:
+When that message is processed successfully, it is sent to the audit queue with the following headers:
 
 snippet: HeaderWriterAuditAudit
 
@@ -369,7 +347,7 @@ snippet: HeaderWriterAuditAudit
 Headers used to facilitate [retries](/nservicebus/recoverability/).
 
 > [!NOTE]
-> These headers only exist after the first round of immediate reties has finished and are removed before sending a message to the error queue after all allowed retry attempts are exhausted.
+> These headers are added when the first delayed retry is scheduled, after the immediate retries are exhausted. When the message is moved to the error queue, `NServiceBus.Retries` is removed and `NServiceBus.Retries.Timestamp` is kept.
 
 ### NServiceBus.Retries
 
@@ -389,27 +367,35 @@ The queue at which the message processing failed.
 
 ### NServiceBus.ExceptionInfo.ExceptionType
 
-The [Type.FullName](https://msdn.microsoft.com/en-us/library/system.type.fullname.aspx) of the Exception. It is obtained by calling `Exception.GetType().FullName`.
+The [Type.FullName](https://learn.microsoft.com/en-us/dotnet/api/system.type.fullname) of the Exception. It is obtained by calling `Exception.GetType().FullName`.
 
 ### NServiceBus.ExceptionInfo.InnerExceptionType
 
-The full type name of the [InnerException](https://msdn.microsoft.com/en-us/library/system.exception.innerexception.aspx) if it exists. It is obtained by calling `Exception.InnerException.GetType().FullName`.
+The full type name of the [InnerException](https://learn.microsoft.com/en-us/dotnet/api/system.exception.innerexception) if it exists. It is obtained by calling `Exception.InnerException.GetType().FullName`.
 
 ### NServiceBus.ExceptionInfo.HelpLink
 
-The [exception help link](https://msdn.microsoft.com/en-us/library/system.exception.helplink.aspx).
+The [exception help link](https://learn.microsoft.com/en-us/dotnet/api/system.exception.helplink).
 
 ### NServiceBus.ExceptionInfo.Message
 
-The [exception message](https://msdn.microsoft.com/en-us/library/system.exception.message.aspx).
+The [exception message](https://learn.microsoft.com/en-us/dotnet/api/system.exception.message).
 
 ### NServiceBus.ExceptionInfo.Source
 
-The [exception source](https://msdn.microsoft.com/en-us/library/system.exception.source.aspx).
+The [exception source](https://learn.microsoft.com/en-us/dotnet/api/system.exception.source).
 
 ### NServiceBus.ExceptionInfo.StackTrace
 
-The [exception stack trace](https://msdn.microsoft.com/en-us/library/system.exception.stacktrace.aspx).
+The [exception stack trace](https://learn.microsoft.com/en-us/dotnet/api/system.exception.stacktrace).
+
+### NServiceBus.ExceptionInfo.Data.*
+
+One header for each entry in the exception's [Data](https://learn.microsoft.com/en-us/dotnet/api/system.exception.data) collection that has a value. The entry key is the header suffix, and the header value is the entry value converted to a string. For example, NServiceBus adds entries such as `Message ID` and `Handler type`, which appear as `NServiceBus.ExceptionInfo.Data.Message ID` and `NServiceBus.ExceptionInfo.Data.Handler type`.
+
+### NServiceBus.TimeOfFailure
+
+The timestamp when the message was moved to the error queue.
 
 ### Example error headers
 
@@ -417,7 +403,7 @@ Given an initiating message with the following headers:
 
 snippet: HeaderWriterErrorSending
 
-when that message fails to be processed, it will be sent to the error queue with the following headers:
+When that message fails to be processed, it will be sent to the error queue with the following headers:
 
 snippet: HeaderWriterErrorError
 
@@ -473,15 +459,13 @@ snippet: HeaderWriterDataBusConventionBody
 
 Value: Queue name
 
-When present in a failed message to ServiceControl, ServiceControl will send the message to this queue instead of the queue name value from [NServiceBus.FailedQ](#error-forwarding-headers-nservicebus-failedq)
-
-This is used by the ServiceControl transport adapter to bridge failed messages between different transports.
+When present in a failed message, ServiceControl sends the retried message to this queue instead of the queue in [NServiceBus.FailedQ](#error-forwarding-headers-nservicebus-failedq). The [MassTransit Connector](/servicecontrol/masstransit/) sets this header so that retried messages return to the connector, which forwards them to the original MassTransit queue.
 
 ### ServiceControl.TargetEndpointAddress
 
 Value: Queue name
 
-Used by the [messaging bridge](/nservicebus/bridge) to return failed messages back to the correct queue
+Added by ServiceControl to a retried message. Contains the address of the queue where the message failed, from [NServiceBus.FailedQ](#error-forwarding-headers-nservicebus-failedq), or the address that the failed endpoint is redirected to. ServiceControl sends the retried message to this queue unless `ServiceControl.RetryTo` is present. In that case, ServiceControl keeps this header so that the component receiving the retry, such as the MassTransit Connector, can forward the message to this queue.
 
 ### ServiceControl.Retry.AcknowledgementQueue
 
@@ -491,14 +475,14 @@ The queue to send an acknowledgement system message back to a specific ServiceCo
 
 ### ServiceControl.Retry.Successful
 
-Contains a timestamp in the format `yyyy-MM-dd HH:mm:ss:ffffff Z` to indicate when a message was succesfully processed after a retry from ServiceControl.
+Contains a timestamp in the format `yyyy-MM-dd HH:mm:ss:ffffff Z` to indicate when a message was successfully processed after a retry from ServiceControl.
 
 Part of the control message sent to ServiceControl to signal that a message was manually retried in ServicePulse/Control and flagged as processed successfully.
 
 ### ServiceControl.Retry.UniqueMessageId
 
-Contains the [NServiceBus.MessageId](#messaging-interaction-headers-nservicebus-messageid) value of the successfully processed message.
+Contains the ServiceControl identifier of the failed message. ServiceControl creates this identifier from the [NServiceBus.MessageId](#messaging-interaction-headers-nservicebus-messageid) value and the name of the endpoint that processed the message.
 
-Part of the control message send back to ServiceControl to signal that a message that was manually retried in ServicePulse/Control and flagged as processed successfully.
+ServiceControl adds this header to retried messages. It is also part of the control message sent back to ServiceControl to signal that a message that was manually retried in ServicePulse/Control was processed successfully.
 
 The presence of any header key that starts with `ServiceControl.` indicates that the message has been retried from ServiceControl.
