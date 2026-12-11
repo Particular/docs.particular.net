@@ -7,6 +7,8 @@ component: ServiceControl
 
 Version 6.13 of ServiceControl and above include integrated ServicePulse. Integrated ServicePulse is hosted in the same host process as the ServiceControl Error instance, and is automatically configured to use it.
 
+Integrated ServicePulse is the recommended way to run ServicePulse. It always matches the version of the Error instance, so features that need both a new ServiceControl and a new ServicePulse, such as the [Error instance migration from RavenDB to SQL storage](/servicecontrol/migrations/ravendb-to-sql/error-instances.md), are available as soon as the Error instance is upgraded. A standalone ServicePulse must be upgraded separately.
+
 Benefits:
 - No need for a standalone ServicePulse installation. Install and manage ServiceControl and ServicePulse in one place.
 - No need to configure ServicePulse with the ServiceControl Error instance url. Integrated ServicePulse is preconfigured to connect to the ServiceControl installation it runs in.
@@ -15,8 +17,6 @@ Benefits:
 
 Drawbacks:
 - A ServiceControl Monitoring instance is not served through integrated ServicePulse. A standalone ServicePulse container can front both ServiceControl and Monitoring on a single address with its [built-in reverse proxy](/servicepulse/containerization/#reverse-proxy), whereas a Monitoring instance used with integrated ServicePulse must be [reachable by the browser directly](integrated-servicepulse-remote-access.md#step-4-make-servicecontrol-monitoring-reachable).
-- Can not use a single ServicePulse instance to control multiple ServiceControl installations. Each ServiceControl Error instance can be configured with a dedicated integrated ServicePulse.
-
 > [!NOTE]
 > Standalone ServicePulse installations continue to function normally and can be used in conjunction with integrated ServicePulse.
 
