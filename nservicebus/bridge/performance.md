@@ -55,4 +55,4 @@ graph LR
   end
 ```
 
-To decide when to tune or scale out the bridge, monitor it and the bridged transports with ServiceControl. See [bridging platform queues](/nservicebus/bridge/configuration.md#bridging-platform-queues) for how to configure the bridge for monitoring.
+To decide when to tune or scale out the bridge, monitor its CPU, network, and disk usage and the queue backlogs on the bridged transports. For bridge health monitoring with ServiceControl, see [monitoring](/nservicebus/bridge/configuration.md#monitoring).
