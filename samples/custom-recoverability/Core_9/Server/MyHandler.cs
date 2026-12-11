@@ -1,5 +1,4 @@
 ﻿using NServiceBus;
-using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 
 #region MyHandler
@@ -10,7 +9,6 @@ public class MyHandler :
 
     public MyHandler(ILogger<MyHandler> logger)
     {
-        logger.LogInformation("Hello World! Logging is {Description}.", "fun");
         this.logger = logger;
     }
 

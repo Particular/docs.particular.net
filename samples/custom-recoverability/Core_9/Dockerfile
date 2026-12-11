@@ -29,9 +29,8 @@ RUN dotnet build --framework net9.0
 
 # Create fault scenario version by modifying the handler
 RUN cp -r Server Server_Fault
-RUN sed -i 's|//throw new ArgumentNullException("Uh oh - something went wrong....");|throw new ArgumentNullException("Uh oh - something went wrong....");|' Server_Fault/MyHandler.cs
+RUN sed -i 's|//throw new System.ArgumentNullException("Uh oh - something went wrong....");|throw new System.ArgumentNullException("Uh oh - something went wrong....");|' Server_Fault/MyHandler.cs
 RUN sed -i 's|return Task.CompletedTask;|//return Task.CompletedTask;|' Server_Fault/MyHandler.cs
-RUN sed -i '1i using System;' Server_Fault/MyHandler.cs
 
 # Build the fault version
 RUN dotnet build Server_Fault/Server.csproj --framework net9.0
