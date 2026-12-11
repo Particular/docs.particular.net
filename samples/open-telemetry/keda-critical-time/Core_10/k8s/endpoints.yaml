@@ -5,6 +5,7 @@ metadata:
   name: receiver
   namespace: nservicebus-keda
 spec:
+  # No replicas value: the autoscaler controls the number of instances
   selector:
     matchLabels:
       app: receiver
@@ -24,6 +25,7 @@ spec:
           value: http://prometheus:9090/api/v1/otlp
         - name: OTEL_EXPORTER_OTLP_PROTOCOL
           value: http/protobuf
+        # In milliseconds. The default is 60 seconds, which is too slow for scaling decisions
         - name: OTEL_METRIC_EXPORT_INTERVAL
           value: "5000"
 # endcode
@@ -34,6 +36,7 @@ metadata:
   name: sender
   namespace: nservicebus-keda
 spec:
+  # Scale to 1 to start the load, and back to 0 to stop it
   replicas: 0
   selector:
     matchLabels:

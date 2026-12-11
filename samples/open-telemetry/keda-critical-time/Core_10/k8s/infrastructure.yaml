@@ -1,3 +1,4 @@
+# RabbitMQ and Prometheus, configured for local use only: no authentication, no persistent storage
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -23,6 +24,7 @@ spec:
         ports:
         - containerPort: 5672
         - containerPort: 15672
+        # rabbitmq-diagnostics as a probe can crash the broker during startup
         readinessProbe:
           tcpSocket:
             port: 5672

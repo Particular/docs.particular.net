@@ -68,7 +68,7 @@ kind load docker-image keda-critical-time-receiver:latest keda-critical-time-sen
 
 ### Deploy the sample
 
-Deploy RabbitMQ and Prometheus first, and wait until they are available. They are configured for local use only, without authentication and without persistent storage:
+Deploy RabbitMQ and Prometheus first, and wait until they are available:
 
 ```shell
 kubectl apply -f k8s/infrastructure.yaml
@@ -164,9 +164,6 @@ The endpoint has no Prometheus-specific code. The exporter is configured with th
 
 snippet: receiver-deployment
 
-- The deployment has no `replicas` value, because the autoscaler controls the number of instances.
-- `OTEL_METRIC_EXPORT_INTERVAL` is five seconds. The default of 60 seconds is too slow for scaling decisions.
-
 Prometheus accepts OTLP metrics directly when its [OTLP receiver](https://prometheus.io/docs/guides/opentelemetry/) is enabled:
 
 snippet: prometheus-otlp-receiver
@@ -204,8 +201,6 @@ The trigger connects to the management API with the credentials in a secret:
 
 snippet: rabbitmq-authentication
 
-The sample uses the default `guest` user of the RabbitMQ container. In production, use a dedicated user that has only the permissions that KEDA requires.
-
 The timing of the first and the last instance is controlled by KEDA, not by the HPA:
 
 snippet: scale-to-zero-timing
@@ -221,8 +216,6 @@ The first instance needs time to start after it is added. Messages that arrive w
 Critical time reacts slowly. Messages that are already in the queue still report a high critical time after new instances have started. The one-minute window in the query adds to the delay: a shorter window reacts faster, but is more sensitive to short peaks. Without limits, the autoscaler keeps adding instances during this delay. The scaling behavior therefore limits how fast instances are added and removed:
 
 snippet: scaling-behavior
-
-The scale-down values are short to keep the sample responsive. Use a longer stabilization window in production.
 
 The autoscaler still adds more instances than the load requires. While there is a backlog, every message reports a high critical time, so the autoscaler adds instances until the backlog has been processed. The additional instances are not wasted: they process the backlog faster. They are removed when critical time falls. Adding instances more slowly does not prevent this: the backlog grows for longer, which increases critical time and the time to process the backlog. Use `maxReplicaCount` to limit the number of instances.
 
