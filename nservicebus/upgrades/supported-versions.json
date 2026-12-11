@@ -947,6 +947,15 @@
       "Versions": []
     },
     {
+      "PackageId": "NServiceBus.Transport.GooglePubSub",
+      "Versions": [
+        {
+          "Minor": "1.0",
+          "SupportLevel": "Mainstream"
+        }
+      ]
+    },
+    {
       "PackageId": "NServiceBus.Transport.IBMMQ",
       "Versions": [
         {

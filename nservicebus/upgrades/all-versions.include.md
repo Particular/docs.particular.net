@@ -233,6 +233,12 @@
 | [~~10.0.x~~](https://www.nuget.org/packages/NServiceBus.Transport.AzureStorageQueues/10.0.6)| ~~Unsupported~~ | ~~2021-03-16~~ | ~~2024-11-17~~    | ~~2026-11-17~~ |
 | [~~9.0.x~~](https://www.nuget.org/packages/NServiceBus.Transport.AzureStorageQueues/9.0.4)| ~~Unsupported~~ | ~~2020-11-25~~ | ~~2022-03-16~~    | ~~Ineligible~~ |
 
+#### [NServiceBus.Transport.GooglePubSub](/nuget/NServiceBus.Transport.GooglePubSub)
+
+| Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
+|:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
+| [1.0.x](https://www.nuget.org/packages/NServiceBus.Transport.GooglePubSub/1.0.0)| **Current** | 2026-12-10     | Active            | Active |
+
 #### [NServiceBus.Transport.IBMMQ](/nuget/NServiceBus.Transport.IBMMQ)
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
