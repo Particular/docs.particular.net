@@ -9,7 +9,7 @@
 # Docker: docker run -it --rm custom-recoverability-core10
 # Podman: podman run -it --rm custom-recoverability-core10
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0-preview AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 # Install expect for automation
 RUN apt-get update && apt-get install -y expect procps && rm -rf /var/lib/apt/lists/*
@@ -31,9 +31,8 @@ RUN dotnet build Client --framework net10.0
 
 # Create fault scenario version by modifying the handler
 RUN cp -r Server Server_Fault
-RUN sed -i 's|//throw new ArgumentNullException("Uh oh - something went wrong....");|throw new ArgumentNullException("Uh oh - something went wrong....");|' Server_Fault/MyHandler.cs
+RUN sed -i 's|//throw new System.ArgumentNullException("Uh oh - something went wrong....");|throw new System.ArgumentNullException("Uh oh - something went wrong....");|' Server_Fault/MyHandler.cs
 RUN sed -i 's|return Task.CompletedTask;|//return Task.CompletedTask;|' Server_Fault/MyHandler.cs
-RUN sed -i '1i using System;' Server_Fault/MyHandler.cs
 
 # Build the fault version
 RUN dotnet build Server_Fault/Server.csproj --framework net10.0
@@ -43,7 +42,7 @@ COPY samples/custom-recoverability/Core_10/run_sample.sh /src/run_sample.sh
 RUN chmod +x /src/run_sample.sh
 
 # Set runtime image
-FROM mcr.microsoft.com/dotnet/runtime:10.0-preview
+FROM mcr.microsoft.com/dotnet/runtime:10.0
 
 # Install expect and process tools for runtime
 RUN apt-get update && apt-get install -y expect procps && rm -rf /var/lib/apt/lists/*

@@ -1,6 +1,3 @@
-using System;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
 using NServiceBus;
 using NServiceBus.Transport;
@@ -61,7 +58,7 @@ class Program
         return (config, errorContext) =>
           errorContext.Exception is ArgumentNullException
               ? DefaultRecoverabilityPolicy.Invoke(config, errorContext)
-              : RecoverabilityAction.MoveToError("error");
+              : RecoverabilityAction.MoveToError(config.Failed.ErrorQueue);
     }
     #endregion
 
