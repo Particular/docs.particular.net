@@ -17,6 +17,9 @@ namespace Core8.Pipeline
             {
                 var headers = context.Headers;
                 headers["MyCustomHeader"] = outgoingLogicalMessage.Instance.ToString();
+            // The body is empty and there is no NServiceBus.EnclosedMessageTypes header,
+            // so mark the message as a control message to tell receivers not to deserialize it.
+            headers[Headers.ControlMessageHeader] = bool.TrueString;
                 context.SkipSerialization();
             }
             return next();
