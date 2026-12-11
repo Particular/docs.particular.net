@@ -31,7 +31,7 @@ NServiceBus addresses some of these limitations:
 - Pub/Sub has no queues. The Google Pub/Sub transport builds each queue from [a topic and a subscription](/transports/google-pub-sub/topology.md#queues).
 - Without transactions, a message can be processed more than once. The [Outbox](/nservicebus/outbox/) deduplicates messages and keeps outgoing messages consistent with business data.
 - NServiceBus provides customizable [immediate](/nservicebus/recoverability/configure-immediate-retries.md) and [delayed](/nservicebus/recoverability/configure-delayed-retries.md) retry policies. Pub/Sub limits each [delayed retry](/transports/google-pub-sub/transaction-support.md#retries-delayed-retries) to 600 seconds.
-- The [claim check pattern](/nservicebus/messaging/claimcheck/) allows payloads larger than 10 MB. NServiceBus has no claim check implementation for Cloud Storage, so use the [file share implementation](/nservicebus/messaging/claimcheck/file-share.md) or a [custom implementation](/nservicebus/messaging/claimcheck/custom.md).
+- The [claim check pattern](/nservicebus/messaging/claimcheck/) allows payloads larger than 10 MB. NServiceBus has no claim check implementation for Cloud Storage. In Cloud Run, the [file share implementation](/nservicebus/messaging/claimcheck/file-share.md) can store payloads in a bucket through a [Cloud Storage volume mount](https://docs.cloud.google.com/run/docs/configuring/workerpools/cloud-storage-volume-mounts). A [custom implementation](/nservicebus/messaging/claimcheck/custom.md) can use the Cloud Storage client library instead.
 
 [**Try the Google Pub/Sub transport sample →**](/samples/google-pub-sub/simple/)
 
