@@ -1,7 +1,7 @@
 ---
 title: Aspire
 summary: Describes how to orchestrate the Particular Platform via an Aspire AppHost
-reviewed: 2026-12-03
+reviewed: 2026-12-08
 component: AspireHostPlatform
 related:
 - samples/aspire/platform
@@ -48,6 +48,7 @@ If you are using the Particular Service Platform with Aspire today and would lik
 | [Azure Queue Storage](/transports/azure-storage-queues/) | Not yet supported            |
 | [PostgreSQL](/transports/postgresql/)                     | Not yet supported            |
 | [IBM MQ](/transports/ibmmq/)                              | Not yet supported            |
+| [Google Pub/Sub](/transports/google-pub-sub/)             | Not yet supported            |
 
 ### ServiceControl database
 

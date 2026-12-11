@@ -1,7 +1,7 @@
 ---
 title: Usage Report Requirements
 summary: Minimal setup required for generating a usage report for licensing of the Particular Service Platform.
-reviewed: 2026-10-27
+reviewed: 2026-12-08
 related:
   - nservicebus/licensing
   - servicepulse/usage-reporting-with-servicepulse
@@ -28,7 +28,7 @@ ServiceControl can be installed in the following ways, each running ServicePulse
 - [Windows](#windows-installation), using the ServiceControl Management Utility or PowerShell
 
 > [!NOTE]
-> When installing ServiceControl, a connection string to a [transport](/transports/) is required. Since this may differ in format from the native connection string for the underlying queuing technology, please check the associated `Configuration` or `Connection Settings` page for your selected transport.
+> When installing ServiceControl, a connection string to a [transport](/transports/) is generally required. Since this may differ in format from the native connection string for the underlying queuing technology, please check the associated `Configuration` or `Connection Settings` page for your selected transport.
 >
 > - [Azure Service Bus](/transports/azure-service-bus/configuration.md)
 > - [Azure Queue Storage](/transports/azure-storage-queues/configuration.md)
@@ -36,6 +36,7 @@ ServiceControl can be installed in the following ways, each running ServicePulse
 > - [RabbitMQ](/transports/rabbitmq/connection-settings.md)
 > - [SQL Server](/transports/sql/connection-settings.md)
 > - [PostgreSQL](/transports/postgresql/connection-settings.md)
+> - [Google Pub/Sub](/transports/google-pub-sub/configuration.md)
 
 ## Container Installation
 
@@ -45,7 +46,7 @@ Run a [ServiceControl container](/servicecontrol/servicecontrol-instances/deploy
 
 From ServiceControl 7, the ServiceControl container must select its storage with the [`STORAGETYPE`](/servicecontrol/servicecontrol-instances/deployment/containers.md#required-settings-storage-selection) environment variable; there is no default. Versions before 7 support only RavenDB.
 
-- **SQL Server or PostgreSQL:** Set `STORAGETYPE` to `SQLServer` or `PostgreSQL` and point ServiceControl at an existing database, such as a managed SQL Server or PostgreSQL service from the cloud provider. These options also need an [external message body store](/servicecontrol/storage/external-body/), such as [Azure Blob Storage](/servicecontrol/storage/external-body/azure-blob.md) or [Amazon S3](/servicecontrol/storage/external-body/amazon-s3.md). See [SQL Server storage](/servicecontrol/storage/sqlserver/) or [PostgreSQL storage](/servicecontrol/storage/postgresql/).
+- **SQL Server or PostgreSQL:** Set `STORAGETYPE` to `SQLServer` or `PostgreSQL` and point ServiceControl at an existing database, such as a managed SQL Server or PostgreSQL service from the cloud provider. These options also need an [external message body store](/servicecontrol/storage/external-body/), such as [Azure Blob Storage](/servicecontrol/storage/external-body/azure-blob.md), [Amazon S3](/servicecontrol/storage/external-body/amazon-s3.md), or a [file system](/servicecontrol/storage/external-body/file.md) volume. See [SQL Server storage](/servicecontrol/storage/sqlserver/) or [PostgreSQL storage](/servicecontrol/storage/postgresql/).
 - **RavenDB:** Set `STORAGETYPE` to `RavenDB` and run a [RavenDB container](/servicecontrol/storage/ravendb/containers.md), or supply the [connection string](/servicecontrol/storage/ravendb/containers.md#basic-usage-ravendb-connection-string) of an external RavenDB server. See [RavenDB licensing for ServiceControl](/servicecontrol/storage/ravendb/containers.md#licensing). Examples are available in the [Platform Container Examples repository](https://github.com/Particular/PlatformContainerExamples), including [Kubernetes manifests](https://github.com/Particular/PlatformContainerExamples/blob/main/helm/README.md#ravendb-deployment) for AKS or EKS. Where RavenDB's [storage requirements](https://ravendb.net/docs/article-page/6.2/csharp/start/installation/deployment-considerations#storage-considerations) cannot be met, use [RavenDB Cloud](https://ravendb.net/cloud) to host the database.
 
 ## Windows Installation
