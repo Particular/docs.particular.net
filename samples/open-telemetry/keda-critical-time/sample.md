@@ -82,7 +82,7 @@ kubectl apply -f k8s/endpoints.yaml
 kubectl apply -f k8s/scaled-object.yaml
 ```
 
-The receiver starts with one instance, which creates its queue. The sender has no instances yet, so there is no load. If the load is not started within two minutes, KEDA removes the receiver instance. This does not affect the rest of the sample: the receiver starts again when the first message arrives.
+The receiver starts with one instance, which creates its queue. The sender has no instances yet, so there is no load. If the load is not started within two minutes, KEDA removes the receiver instance. The receiver starts again when the first message arrives.
 
 ### Start the load
 
