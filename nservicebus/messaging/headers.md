@@ -465,7 +465,7 @@ When present in a failed message, ServiceControl sends the retried message to th
 
 Value: Queue name
 
-Added by ServiceControl to a retried message. Contains the address of the queue where the message failed, from [NServiceBus.FailedQ](#error-forwarding-headers-nservicebus-failedq), or the address that the failed endpoint is redirected to. ServiceControl sends the retried message to this queue unless `ServiceControl.RetryTo` is present. In that case, ServiceControl keeps this header so that the component receiving the retry, such as the MassTransit Connector, can forward the message to this queue.
+Added by ServiceControl to a retried message. Contains the address of the queue where the message failed, from [NServiceBus.FailedQ](#error-forwarding-headers-nservicebus-failedq), or the address that the failed endpoint is redirected to. ServiceControl sends the retried message to this queue unless `ServiceControl.RetryTo` is present. In that case, ServiceControl keeps this header so that the component receiving the retry, such as the MassTransit Connector, can forward the message to this queue. When endpoints are connected through the [messaging bridge](/nservicebus/bridge), the bridge translates `NServiceBus.FailedQ` to the endpoint's address on the ServiceControl side, so this header routes the retried message back through the bridge to the endpoint.
 
 ### ServiceControl.Retry.AcknowledgementQueue
 
