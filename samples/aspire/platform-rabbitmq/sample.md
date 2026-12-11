@@ -2,7 +2,7 @@
 title: Particular Platform with RabbitMQ in Aspire
 summary: Orchestrating the Particular Platform with RabbitMQ transport via Aspire
 component: AspireHostPlatform
-reviewed: 2026-05-20
+reviewed: 2026-12-11
 ---
 
 [Aspire](https://aspire.dev/) is a stack for developing distributed applications provided by Microsoft.
@@ -30,16 +30,18 @@ The [Aspire orchestration project](https://aspire.dev/get-started/app-host/?lang
 
 - A RabbitMQ instance named `transport`
 - A PostgreSQL server named `database`
-  - A database named `shipping-db`
-  - An instance of [pgweb](https://sosedoff.github.io/pgweb/) to access the database
+  - A database named `shipping-db` for the Shipping endpoint
+  - A database named `servicecontrol` for the ServiceControl data
+  - An instance of [pgAdmin](https://www.pgadmin.org/) to access the databases
 - Four projects, each of which is an NServiceBus endpoint. All of these projects reference the `transport` resource.
   - `clientui`
   - `billing`
   - `sales`
   - `shipping` - also has a reference to the `shipping-db` resource
-- A RavenDB container for the ServiceControl data
 - ServiceControl error, audit and monitoring instances
 - ServicePulse
+
+`WithStoragePostgreSql` stores the ServiceControl data in the `servicecontrol` database, on the same PostgreSQL server as the Shipping endpoint's database. The Error and Audit instances use separate schemas in that database. ServiceControl stores large and binary message bodies outside the database; `MessageBodyStorageFileSystem` stores them in a container volume. See [PostgreSQL storage](/platform/aspire/#configuring-servicecontrol-database-postgresql) for the other options.
 
 snippet: app-host
 

@@ -1,5 +1,6 @@
 #region app-host
 
+using Particular.Aspire.Hosting.ServicePlatform.MessageBodyStorage;
 using Particular.Aspire.Hosting.ServicePlatform.Transport;
 
 var builder = DistributedApplication.CreateBuilder(args);
@@ -23,12 +24,12 @@ database.WithPgAdmin(resource =>
 });
 
 var shippingDB = database.AddDatabase("shipping-db");
+var serviceControlDb = database.AddDatabase("servicecontrol");
 
 var platform = builder
     .AddParticularPlatform("particular")
-    .WithTransportRabbitMQ(RabbitMqRouting.QuorumConventionalRouting, transport);
-
-platform.AddStorageRavenDB("particular-persistence");
+    .WithTransportRabbitMQ(RabbitMqRouting.QuorumConventionalRouting, transport)
+    .WithStoragePostgreSql(serviceControlDb, new MessageBodyStorageFileSystem());
 
 platform.AddDefaultComponents();
 
