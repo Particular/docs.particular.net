@@ -337,7 +337,7 @@ Given an initiating message with the following headers:
 
 snippet: HeaderWriterAuditSend
 
-When that message fails to be processed, it will be sent to the error queue with the following headers:
+When that message is processed successfully, it is sent to the audit queue with the following headers:
 
 snippet: HeaderWriterAuditAudit
 
