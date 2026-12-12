@@ -27,7 +27,7 @@ NServiceBus supports the [JSON format](https://github.com/cloudevents/spec/blob/
 
 This section describes [CloudEvents bindings](https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents/bindings) supported by NServiceBus.
 
-### Structured Content Mode for HTTP and AMQP
+### Structured Content Mode
 
 NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#32-structured-content-mode) and [AMQP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#32-structured-content-mode) content modes. For each content mode, two implementations are provided:
 
@@ -36,25 +36,38 @@ NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/
 
 #### Strict mode
 
-In Strict mode, the CloudEvents message `Content-Type` header must be equal to or contain `application/cloudevents+json`. The implementation will not attempt to deserialize the payload if the `Content-Type` header does not meet the requirements.
+In Strict mode, the `NServiceBus.ContentType` header must be equal to or contain `application/cloudevents+json`. The implementation will not attempt to deserialize the payload if the header does not meet the requirements. [Transports](#transports) describes how each transport sets this header.
 
 Fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type), and at least one of `data` or `data_base64` must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) is not required to be present or to equal to `1.0`.
 
 #### Permissive mode
 
-In Permissive mode, the CloudEvents message [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) field must be present. The `Content-Type` header is not verified, and a payload deserialization attempt is always executed.
+In Permissive mode, the CloudEvents message [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) field must be present. The `NServiceBus.ContentType` header is not verified, and a payload deserialization attempt is always executed.
 
-### Binary Content Mode for HTTP and AMQP
+> [!WARNING]
+> Permissive mode parses the body of every message the endpoint receives, including regular NServiceBus messages, saga timeouts, and delayed retries. A regular message whose JSON body has a top-level `type` property, such as a message class with a `Type` property, is unwrapped as a CloudEvent, and its message handlers might not run. Use Permissive mode only on endpoints that receive no regular messages with such a property.
+
+### Binary Content Mode
 
 NServiceBus supports the [HTTP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#31-binary-content-mode) and [AMQP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#31-binary-content-mode) content modes.
 
 To recognize the CloudEvents message, the fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), and [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) field is not required to be present or to equal to `1.0`.
 
-Field names must be encoded according to the binding specification (e.g. `ce-id` for the `id` field when using HTTP).
+The implementation recognizes the binding by the header prefix, on every transport: `ce-` for HTTP Binary, for example `ce-id` for the `id` field, and `cloudEvents:` for AMQP Binary. Header values are used as received. Percent-encoded `ce-` values are not decoded.
 
 The implementation will not attempt to deserialize the payload if the headers do not meet the requirements.
 
-The [HTTP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#311-http-content-type) and [AMQP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#321-amqp-content-type) headers are not validated.
+The [HTTP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#311-http-content-type) and [AMQP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#321-amqp-content-type) headers are not validated. The deserializer is selected from the `NServiceBus.ContentType` header, which only some transports set from the native content type. See [Transports](#transports).
+
+## Transports
+
+The CloudEvents unwrappers read the headers that the transport creates from the native message. What a producer has to set depends on the transport.
+
+- [Azure Service Bus](/transports/azure-service-bus/native-integration.md): the transport sets `NServiceBus.ContentType` from the `ContentType` property of the message, and each application property becomes a header with the same name.
+- [RabbitMQ](/transports/rabbitmq/native-integration.md): the transport sets `NServiceBus.ContentType` from the content type property, and each AMQP header becomes a header with the same name. The producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy).
+- [Amazon SQS](/transports/sqs/native-integration.md): each message attribute becomes a header with the same name. For Strict mode, the producer sets a message attribute named `NServiceBus.ContentType`. Amazon SQS allows at most 10 attributes for each message, and [attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, so AMQP Binary messages cannot be sent through Amazon SQS.
+- [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers): each message attribute becomes a header with the same name. For Strict mode, the producer sets an attribute named `NServiceBus.ContentType`.
+- [SQL Server](/transports/sql/native-integration.md) and [PostgreSQL](/transports/postgresql/design.md): the producer writes the headers, including `NServiceBus.ContentType` for Strict mode, as JSON to the `Headers` column.
 
 ## Configuration
 
