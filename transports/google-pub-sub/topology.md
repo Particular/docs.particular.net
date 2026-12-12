@@ -168,6 +168,8 @@ Set the maximum delivery attempts to at least that number. When it is lower:
 - The transport logs a warning when the endpoint starts. The warning names the subscription and the number of attempts needed.
 - On the last delivery attempt, the transport moves a failing message to the error queue instead of retrying it. Failing messages get fewer retries than configured. With the default retries and a maximum of 5, a message gets four immediate retries and no delayed retries.
 
+An endpoint whose recoverability policy retries without a fixed limit needs more than 100 attempts, so its subscriptions should have no dead-letter topic. See [retrying without a fixed limit](transaction-support.md#retries-retrying-without-a-fixed-limit).
+
 Some deliveries use an attempt although no handler failed:
 
 - A message that the endpoint [holds](configuration.md#prefetching) but has not started to process when it stops, or when [automatic rate limiting](/nservicebus/recoverability/#automatic-rate-limiting) starts or ends
