@@ -29,5 +29,5 @@ dotnet new nsbsaga --help
 # endcode
 
 # startcode docker-build
-docker build -f Dockerfile -t MyEndpoint ./..
+dotnet publish /t:PublishContainer
 #endcode
