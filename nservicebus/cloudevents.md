@@ -66,11 +66,18 @@ The [HTTP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudeve
 
 The CloudEvents unwrappers read the headers that the transport creates from the native message. What a producer has to set depends on the transport.
 
-- [Azure Service Bus](/transports/azure-service-bus/native-integration.md): the transport sets `NServiceBus.ContentType` from the `ContentType` property of the message, and each application property becomes a header with the same name.
-- [RabbitMQ](/transports/rabbitmq/native-integration.md): the transport sets `NServiceBus.ContentType` from the content type property, and each AMQP header becomes a header with the same name. The producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy). Send `ce-time` as a string. When it has the AMQP timestamp type, the message is not unwrapped, is processed as a regular message, and usually fails deserialization.
-- [Amazon SQS](/transports/sqs/native-integration.md): each message attribute becomes a header with the same name. The producer sets a message attribute named `NServiceBus.ContentType`, both for Strict mode and to select the deserializer for Binary Content Mode data. A `content-type` attribute is not used. Amazon SQS allows at most 10 attributes for each message, and [attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, so AMQP Binary messages cannot be sent through Amazon SQS.
-- [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers): each message attribute becomes a header with the same name. For Strict mode, the producer sets an attribute named `NServiceBus.ContentType`.
-- [SQL Server](/transports/sql/native-integration.md) and [PostgreSQL](/transports/postgresql/design.md): the producer writes the headers, including `NServiceBus.ContentType` for Strict mode, as JSON to the `Headers` column.
+| Transport | Native metadata becomes headers | Content type for Strict mode and deserialization | Binary Content Mode |
+|---|---|---|---|
+| [Azure Service Bus](/transports/azure-service-bus/native-integration.md) | Each application property, with the same name | The transport sets `NServiceBus.ContentType` from the `ContentType` property | HTTP and AMQP |
+| [RabbitMQ](/transports/rabbitmq/native-integration.md) | Each AMQP header, with the same name | The transport sets `NServiceBus.ContentType` from the content type property | HTTP and AMQP |
+| [Amazon SQS](/transports/sqs/native-integration.md) | Each message attribute, with the same name | Set a message attribute named `NServiceBus.ContentType`. A `content-type` attribute is not used | HTTP only. [Attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, and a message has at most 10 attributes |
+| [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers) | Each message attribute, with the same name | Set an attribute named `NServiceBus.ContentType` | HTTP and AMQP |
+| [SQL Server](/transports/sql/native-integration.md), [PostgreSQL](/transports/postgresql/design.md) | The JSON in the `Headers` column | Write `NServiceBus.ContentType` into the `Headers` JSON | HTTP and AMQP |
+
+On RabbitMQ:
+
+- The producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy).
+- Send `ce-time` as a string. When it has the AMQP timestamp type, the message is not unwrapped, is processed as a regular message, and usually fails deserialization.
 
 ## Configuration
 
