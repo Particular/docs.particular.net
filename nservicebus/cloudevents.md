@@ -75,6 +75,11 @@ The Binary unwrappers recognize an attribute prefix on every transport. The only
 | [Amazon SQS](/transports/sqs/native-integration.md) | Each message attribute, with the same name | Set a message attribute named `NServiceBus.ContentType`. A `content-type` attribute is not used | `ce-` only. [Attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, and a message has at most 10 attributes |
 | [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers) | Each message attribute, with the same name | Set an attribute named `NServiceBus.ContentType` | `ce-`, `cloudEvents:` |
 | [SQL Server](/transports/sql/native-integration.md), [PostgreSQL](/transports/postgresql/design.md) | The JSON in the `Headers` column | Write `NServiceBus.ContentType` into the `Headers` JSON | `ce-`, `cloudEvents:` |
+| [Azure Storage Queues](/transports/azure-storage-queues/native-integration.md) | The headers in the transport's message wrapper. Other message bodies are moved to the error queue, unless a custom message unwrapper handles them | Write `NServiceBus.ContentType` into the wrapper's headers | Only in the wrapper's headers |
+| [MSMQ](/transports/msmq/native-integration.md) | The headers in an XML list in the message extension. The message body is unchanged | Write `NServiceBus.ContentType` into the XML header list | Only in the XML header list |
+| [IBM MQ](/transports/ibmmq/native-integration.md) | Each message property, with the name decoded from the JMS encoding. The message ID, correlation ID, and reply queue also become headers | Set a property named `NServiceBus_x002EContentType` | `ce_x002Did` for `ce-id`, and `cloudEvents_x003Aid` for `cloudEvents:id` |
+| [Learning](/transports/learning/) | Each header in the headers file, with the same name | Write `NServiceBus.ContentType` into the headers | `ce-`, `cloudEvents:` |
+| [Non-durable](/transports/non-durable/) | Not applicable. The transport runs inside one process, so an outside producer cannot send to it | Not applicable | Not applicable |
 
 On RabbitMQ:
 
