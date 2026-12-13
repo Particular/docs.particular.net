@@ -56,7 +56,7 @@ NServiceBus supports the [HTTP Binary](https://github.com/cloudevents/spec/blob/
 
 To recognize the CloudEvents message, the fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), and [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) field is not required to be present or to equal to `1.0`.
 
-The implementation recognizes the binding by the header prefix, on every transport: `ce-` for HTTP Binary, for example `ce-id` for the `id` field, and `cloudEvents:` for AMQP Binary. The `cloudEvents_` prefix that the draft specification allows is not recognized. Header values are used as received. Percent-encoded `ce-` values are not decoded.
+The implementation recognizes the binding by the header prefix, on every transport: `ce-` for HTTP Binary, for example `ce-id` for the `id` field, and `cloudEvents:` for AMQP Binary.
 
 The implementation will not attempt to deserialize the payload if the headers do not meet the requirements.
 
