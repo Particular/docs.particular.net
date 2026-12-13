@@ -34,6 +34,9 @@ NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/
 - Strict
 - Permissive
 
+> [!NOTE]
+> Strict and Permissive are NServiceBus modes, not part of the CloudEvents specification. Strict mode follows the specification's rule that the content type identifies a structured CloudEvent. Permissive mode is for producers that cannot set that content type, for example on transports such as Amazon SQS, for which CloudEvents defines no binding.
+
 #### Strict mode
 
 In Strict mode, the `NServiceBus.ContentType` header must be equal to or contain `application/cloudevents+json`. The implementation will not attempt to deserialize the payload if the header does not meet the requirements. [Transports](#transports) describes how each transport sets this header.
