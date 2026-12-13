@@ -66,13 +66,15 @@ The [HTTP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudeve
 
 The CloudEvents unwrappers read the headers that the transport creates from the native message. What a producer has to set depends on the transport.
 
-| Transport | Native metadata becomes headers | Content type for Strict mode and deserialization | Binary Content Mode |
+The Binary unwrappers recognize an attribute prefix on every transport. The only combination that a CloudEvents binding defines is the `cloudEvents:` prefix on Azure Service Bus, through the AMQP binding. Every other combination is a convention between the producer and NServiceBus.
+
+| Transport | Native metadata becomes headers | Content type for Strict mode and deserialization | Binary attribute prefixes |
 |---|---|---|---|
-| [Azure Service Bus](/transports/azure-service-bus/native-integration.md) | Each application property, with the same name | The transport sets `NServiceBus.ContentType` from the `ContentType` property | HTTP and AMQP |
-| [RabbitMQ](/transports/rabbitmq/native-integration.md) | Each AMQP header, with the same name | The transport sets `NServiceBus.ContentType` from the content type property | HTTP and AMQP |
-| [Amazon SQS](/transports/sqs/native-integration.md) | Each message attribute, with the same name | Set a message attribute named `NServiceBus.ContentType`. A `content-type` attribute is not used | HTTP only. [Attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, and a message has at most 10 attributes |
-| [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers) | Each message attribute, with the same name | Set an attribute named `NServiceBus.ContentType` | HTTP and AMQP |
-| [SQL Server](/transports/sql/native-integration.md), [PostgreSQL](/transports/postgresql/design.md) | The JSON in the `Headers` column | Write `NServiceBus.ContentType` into the `Headers` JSON | HTTP and AMQP |
+| [Azure Service Bus](/transports/azure-service-bus/native-integration.md) | Each application property, with the same name | The transport sets `NServiceBus.ContentType` from the `ContentType` property | `ce-`, `cloudEvents:` |
+| [RabbitMQ](/transports/rabbitmq/native-integration.md) | Each AMQP header, with the same name | The transport sets `NServiceBus.ContentType` from the content type property | `ce-`, `cloudEvents:` |
+| [Amazon SQS](/transports/sqs/native-integration.md) | Each message attribute, with the same name | Set a message attribute named `NServiceBus.ContentType`. A `content-type` attribute is not used | `ce-` only. [Attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, and a message has at most 10 attributes |
+| [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers) | Each message attribute, with the same name | Set an attribute named `NServiceBus.ContentType` | `ce-`, `cloudEvents:` |
+| [SQL Server](/transports/sql/native-integration.md), [PostgreSQL](/transports/postgresql/design.md) | The JSON in the `Headers` column | Write `NServiceBus.ContentType` into the `Headers` JSON | `ce-`, `cloudEvents:` |
 
 On RabbitMQ:
 
