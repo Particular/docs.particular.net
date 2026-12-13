@@ -27,7 +27,7 @@ NServiceBus supports the [JSON format](https://github.com/cloudevents/spec/blob/
 
 This section describes [CloudEvents bindings](https://github.com/cloudevents/spec/tree/v1.0.2/cloudevents/bindings) supported by NServiceBus.
 
-### Structured Content Mode
+### Structured Content Mode for HTTP and AMQP
 
 NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#32-structured-content-mode) and [AMQP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#32-structured-content-mode) content modes. For each content mode, two implementations are provided:
 
@@ -50,7 +50,7 @@ In Permissive mode, the CloudEvents message [`type`](https://github.com/cloudeve
 > [!WARNING]
 > Permissive mode parses the body of every message the endpoint receives, including regular NServiceBus messages, saga timeouts, and delayed retries. A regular message whose JSON body has a top-level `type` property, such as a message class with a `Type` property, is unwrapped as a CloudEvent, and its message handlers might not run. This also applies to Binary Content Mode messages whose data has a top-level `type` property, because the Structured unwrapper runs before the Binary unwrappers. Use Permissive mode only on endpoints that receive no regular messages with such a property.
 
-### Binary Content Mode
+### Binary Content Mode for HTTP and AMQP
 
 NServiceBus supports the [HTTP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#31-binary-content-mode) and [AMQP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#31-binary-content-mode) content modes.
 
