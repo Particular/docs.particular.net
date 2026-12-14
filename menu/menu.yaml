@@ -126,6 +126,30 @@
         Url: architecture/aws/messaging
       - Title: Observability
         Url: architecture/aws/observability
+  - Title: Google Cloud
+    Articles:
+    - Title: Introduction
+      Url: architecture/google-cloud
+    - Title: Architectural styles
+      Articles:
+      - Title: Event-driven
+        Url: architecture/google-cloud/event-driven-architecture
+      - Title: Microservices
+        Url: architecture/google-cloud/microservices
+      - Title: Multi-tier
+        Url: architecture/google-cloud/multi-tier-architecture
+      - Title: Queue-based
+        Url: architecture/google-cloud/queue-based-architecture
+    - Title: Technology choices
+      Articles:
+      - Title: Compute
+        Url: architecture/google-cloud/compute
+      - Title: Data stores
+        Url: architecture/google-cloud/data-stores
+      - Title: Messaging
+        Url: architecture/google-cloud/messaging
+      - Title: Observability
+        Url: architecture/google-cloud/observability
 
 - Name: Service Platform
   LlmsRoot: platform
