@@ -138,7 +138,12 @@ The command refuses to start while retry, archive, or unarchive operations are u
 
 ### The SQL database already holds data
 
-The migration refuses a database in which the instance has already run, because the copy would mix with that data. Start again from [step 2](error-instances.md#step-2-prepare-the-sql-database) with a new, empty database.
+The migration refuses a database in which the instance has already run, because the copy would mix with that data. Failed messages that the instance took from the error queue during that time are stored only in that database, so retry them before replacing it:
+
+1. With the instance running on that database, retry its failed messages in ServicePulse, and wait until the retries finish.
+1. Stop the instance, and start again from [step 2](error-instances.md#step-2-prepare-the-sql-database) with a new, empty database.
+
+A message that fails again while the instance still runs on the refused database is stored there again. Keep that database and its message bodies until none of its failed messages are needed.
 
 ### A category is Failed
 

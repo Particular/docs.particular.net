@@ -64,7 +64,11 @@ Keep the instance running on RavenDB until the outage. Its configuration changes
 1. Run setup with the new settings. Setup creates the SQL schema, including the table in which the migration records its progress.
 
 > [!WARNING]
-> Do not start the instance on the new database before [step 5](#step-5-start-the-instance-on-sql-storage). A normal start writes data to the database, and the migration then refuses it. If that happens, start again with a new, empty database.
+> Do not start the instance on the new database before [step 5](#step-5-start-the-instance-on-sql-storage). A normal start moves messages from the error queue into that database, and the migration then refuses to use it. To avoid an accidental start:
+>
+> - Run setup with `--setup`, not `--setup-and-run`.
+>
+> If the instance has started on the new database, do not delete the database. It holds the only copy of those messages; see [the SQL database already holds data](error-instances-reference.md#troubleshooting-the-sql-database-already-holds-data).
 
 ### Windows
 
