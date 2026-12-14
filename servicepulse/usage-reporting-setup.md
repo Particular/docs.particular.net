@@ -243,7 +243,11 @@ Then reference the user in the ServiceControl connection string:
 host=<HOSTNAME>;virtualhost=<VHOST>;username=<TRANSPORT_USERNAME>;password=<TRANSPORT_PASSWORD>;ManagementApiUrl=<SCHEME://HOST:PORT>;ManagementApiUserName=sc_usage;ManagementApiPassword=<PASSWORD>
 ```
 
-The same management API credentials are also used by the transport itself. With the quorum queue topologies, ServiceControl creates a [delivery limit](/transports/rabbitmq/connection-settings.md#delivery-limit-validation) policy for its queues when it starts. A user with only the `monitoring` tag cannot create policies, and ServiceControl fails to start with a `401 (Unauthorized)` error. To use such a user, set `ValidateDeliveryLimits=false` in the connection string.
+The transport uses the same management API credentials to [validate delivery limits](/transports/rabbitmq/connection-settings.md#delivery-limit-validation) on quorum queues at startup. If the transport needs to create a policy, a user with only the `monitoring` tag cannot do so, and ServiceControl fails to start with a `401 (Unauthorized)` error.
+
+To keep validation enabled, have a broker administrator configure the required delivery limit policies before starting ServiceControl with the `monitoring` user. For example, start ServiceControl once with management API credentials that allow the transport to create the policies, then switch to the `monitoring` user. As long as the queues already meet the transport's requirements, the transport does not need to create policies.
+
+If the policies cannot be configured, set `ValidateDeliveryLimits=false` in the connection string to skip validation.
 
 > [!WARNING]
 > With delivery limit validation disabled, the transport cannot ensure that messages are not lost after repeated retries. Review the [delivery limit validation](/transports/rabbitmq/connection-settings.md#delivery-limit-validation) documentation before disabling it.
