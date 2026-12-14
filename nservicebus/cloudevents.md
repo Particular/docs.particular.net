@@ -68,7 +68,7 @@ The unwrappers read header names, whatever the transport, and only the enabled u
 
 These transport details affect CloudEvents:
 
-- Azure Service Bus and RabbitMQ set `NServiceBus.ContentType` from the native content type of the message, so Strict mode works when the producer sets the content type. On other transports, the producer sets a header or attribute named `NServiceBus.ContentType`.
+- Azure Service Bus and RabbitMQ set `NServiceBus.ContentType` from the native content type of the message, so Strict mode works when the producer sets the content type. On other transports, Strict mode requires the producer to set a header or attribute named `NServiceBus.ContentType`.
 - Amazon SQS [attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, so `cloudEvents:` headers cannot arrive through Amazon SQS. A message has at most 10 attributes.
 - On RabbitMQ, the producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy).
 
