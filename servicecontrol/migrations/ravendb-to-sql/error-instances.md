@@ -115,8 +115,13 @@ MESSAGEBODY_S3_BUCKETNAME=servicecontrol-bodies
 Then run [setup](/servicecontrol/servicecontrol-instances/deployment/containers.md#initial-setup) with the new file. The Error container can keep running:
 
 ```shell
-docker run --rm --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --setup
+docker run --rm {OPTIONS} --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --setup
 ```
+
+Replace `{OPTIONS}` with the Error container's network and volume options. Use the same options for the commands in steps 3 and 4, and for the new Error container in step 5:
+
+- **Network:** the container must be on a network where it can reach RavenDB and the SQL database, for example `--network servicecontrol`. Container names such as `servicecontrol-db` cannot be reached from Docker's default network.
+- **Volumes:** include the Error container's volumes, for example one that holds a certificate. With file system body storage, also [mount the body storage volume](/servicecontrol/servicecontrol-instances/deployment/containers.md#volumes). Without it, the message bodies are lost when the one-off container is removed.
 
 ### Kubernetes
 
@@ -138,7 +143,7 @@ Leave the Error Deployment as it is. The migration commands in steps 2 and 4 run
    kubectl create secret generic servicecontrol-error-sql --from-env-file=servicecontrol-sql.env
    ```
 
-1. Run setup as a Job. The Error Deployment can keep running:
+1. Run setup as a Job. The Error Deployment can keep running. Copy the Error Deployment's volumes, volume mounts, service account, and image pull secrets to this Job and to the Job in step 4:
 
    ```yaml
    apiVersion: batch/v1
@@ -194,7 +199,9 @@ Leave the Error container app as it is. The migration commands in steps 2 and 4 
      --args=--setup
    ```
 
-   Add the Error container app's other [environment variables](https://learn.microsoft.com/en-us/azure/container-apps/environment-variables) and [secrets](https://learn.microsoft.com/en-us/azure/container-apps/manage-secrets), such as the transport settings and the license, to `--env-vars` and `--secrets`. Two of the [job settings](https://learn.microsoft.com/en-us/azure/container-apps/jobs#job-settings) matter for the migration:
+   Add the Error container app's other [environment variables](https://learn.microsoft.com/en-us/azure/container-apps/environment-variables) and [secrets](https://learn.microsoft.com/en-us/azure/container-apps/manage-secrets), such as the transport settings and the license, to `--env-vars` and `--secrets`. Give the job the same [managed identities](https://learn.microsoft.com/en-us/azure/container-apps/managed-identity), registry credentials, and [volumes](https://learn.microsoft.com/en-us/azure/container-apps/storage-mounts) as the Error container app.
+
+   Two of the [job settings](https://learn.microsoft.com/en-us/azure/container-apps/jobs#job-settings) matter for the migration:
 
    - **Replica timeout:** the longest a run may take, in seconds. Set it longer than the outage can take.
    - **Retry limit:** platform maintenance can interrupt a long-running replica. With one retry, the job runs the command again, and the migration continues from where it stopped.
@@ -243,7 +250,7 @@ Use the row counts to plan the outage, and correct any failed check before the o
 1. Run the migration command as a one-off container, and answer `n` at "Start the copy?":
 
    ```shell
-   docker run --rm -it --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --start-data-migration
+   docker run --rm -it {OPTIONS} --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --start-data-migration
    ```
 
 1. Start the Error container again. Its own environment variables still use RavenDB.
@@ -306,10 +313,10 @@ Each run logs to its own file, `migration-<yyyy-MM-dd-HHmmss>.txt`, in the insta
 
 1. Stop the Error container and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md).
 1. [Turn off RavenDB document expiration](#step-4-copy-the-required-data-turn-off-ravendb-document-expiration-recommended) on the external RavenDB server.
-1. Run the migration command as a one-off container with the environment file from [step 2](#step-2-prepare-the-sql-database-containers), and answer its questions:
+1. Run the migration command as a one-off container with the environment file and options from [step 2](#step-2-prepare-the-sql-database-containers), and answer its questions:
 
    ```shell
-   docker run --rm -it --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --start-data-migration
+   docker run --rm -it {OPTIONS} --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --start-data-migration
    ```
 
 1. Check the exit code. `0` means the required data is copied and verified; continue with step 5.
@@ -424,7 +431,7 @@ An exit code other than `0` means the run needs attention; see [exit codes](erro
 After `--start-data-migration` exits with `0`, start the instance on SQL storage:
 
 - **Windows:** start the instance. Its configuration file already uses SQL storage.
-- **Containers:** replace the Error container with one that uses the environment file from [step 2](#step-2-prepare-the-sql-database-containers), and start it.
+- **Containers:** replace the Error container with one that uses the environment file and options from [step 2](#step-2-prepare-the-sql-database-containers), and start it.
 - **Kubernetes:** change the Error Deployment's environment variables to the settings from [step 2](#step-2-prepare-the-sql-database-kubernetes), for example in its manifest or Helm values, apply the change, and scale it back to one replica. The Deployment is at zero replicas, so the change starts no Pod on RavenDB.
 - **Azure Container Apps:** add the secrets from [step 2](#step-2-prepare-the-sql-database-azure-container-apps) to the Error container app, then change its environment variables. The change creates a [new revision](https://learn.microsoft.com/en-us/azure/container-apps/revisions#revision-scope-changes) on SQL storage and starts it. The RavenDB revision stays deactivated:
 

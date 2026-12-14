@@ -82,10 +82,10 @@ Abandoning a category also abandons the categories that depend on its data. For 
 | `--start-data-migration` | Checks the configuration, copies the required data, and verifies it. Run it with the instance and every ingestion worker stopped | Yes |
 | `--migration-status` | Shows the state, row counts, progress, and last error of every category, and the arguments that retry or abandon a Failed required category | No, so it can run at any time |
 
-On Windows, run the commands from the instance's installation folder, for example `ServiceControl.exe --migration-status`. In containers, run them as a one-off container of the same image with the same environment variables:
+On Windows, run the commands from the instance's installation folder, for example `ServiceControl.exe --migration-status`. In containers, run them as a one-off container of the same image, with the environment file and options from [step 2](error-instances.md#step-2-prepare-the-sql-database-containers) of the migration guide:
 
 ```shell
-docker run --rm -it --env-file servicecontrol.env particular/servicecontrol:{TAG} --migration-status
+docker run --rm -it {OPTIONS} --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --migration-status
 ```
 
 On Kubernetes and Azure Container Apps, run them as a job with the same environment variables, as the [migration guide](error-instances.md#step-2-prepare-the-sql-database) shows for each.
