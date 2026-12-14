@@ -72,8 +72,6 @@ These transport details affect CloudEvents:
 - Amazon SQS [attribute names](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html) cannot contain `:`, so `cloudEvents:` headers cannot arrive through Amazon SQS. A message has at most 10 attributes.
 - On RabbitMQ, the producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy).
 
-The package's tests cover the Learning transport, Azure Service Bus, and Amazon SQS.
-
 ## Configuration
 
 This section describes the configuration options.
