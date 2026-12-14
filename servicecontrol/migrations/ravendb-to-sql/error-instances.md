@@ -16,7 +16,7 @@ The migration copies the data in two parts:
 - **Optional data** is copied in the background after the instance has started on SQL storage. It includes older unresolved failed messages, archived and resolved failed messages, the event log, and failure group comments. ServicePulse shows the progress on its Data migration page.
 
 > [!IMPORTANT]
-> The migration never writes to RavenDB. Until the instance first starts on SQL storage, switching back to RavenDB loses nothing. Once it has started on SQL storage, there is no way back to RavenDB.
+> The migration never writes to RavenDB. Until the instance first starts on SQL storage, switching back to RavenDB is safe and no data will be lost. Once it has started on SQL storage, there is no safe way back to RavenDB.
 
 Audit instances are not migrated. To move them to SQL storage, replace them with new instances; see [Migrating from RavenDB to SQL storage](/servicecontrol/migrations/ravendb-to-sql/#audit-instances). Monitoring instances do not store data.
 
@@ -51,7 +51,7 @@ Leave the RavenDB connection settings in place, also after changing the storage 
 ## Step 1: Upgrade and start once on RavenDB
 
 1. Upgrade the Error instance to ServiceControl 7.1 or later, keeping it on RavenDB. See [Upgrade ServiceControl from version 7.0 to version 7.1](/servicecontrol/upgrades/7.0to7.1.md).
-1. Start the upgraded instance on RavenDB, and keep it running as usual until the outage in [step 4](#step-4-copy-the-required-data). At startup it creates the RavenDB indexes that the migration reads through.
+1. Start the upgraded instance on RavenDB, and keep it running as usual until the outage in [step 4](#step-4-copy-the-required-data). At startup it creates the RavenDB indexes that the migration needs.
 
 The version that copies the data must be the version that last ran against RavenDB. Do not upgrade ServiceControl again until the migration is finished.
 

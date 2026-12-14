@@ -36,4 +36,4 @@ When the retention period changes, the new value applies to all stored data from
 
 A sweep that keeps failing is reported by the [SQL storage retention custom checks](/servicecontrol/servicecontrol-instances/#notifications-health-monitoring-sql-storage-retention).
 
-While an Error instance is [migrating its data from RavenDB](/servicecontrol/migrations/ravendb-to-sql/error-instances.md), its retention sweep deletes nothing, so its database grows past the retention period. Retention resumes at the next sweep after every migration category is Done or Abandoned.
+While an Error instance is [migrating its data from RavenDB](/servicecontrol/migrations/ravendb-to-sql/error-instances.md), its retention sweep deletes nothing, so its database grows past the retention period. Retention resumes at the next sweep after every migration data category is Done or Abandoned.
