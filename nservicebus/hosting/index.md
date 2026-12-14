@@ -47,7 +47,7 @@ For more detailed infomration read [selecting a host](/nservicebus/hosting/selec
 Before deploying a hosted NServiceBus endpoint, verify that the host process and build pipeline meet these runtime constraints:
 
 * **Log file write access:** The endpoint process needs write access to write log files at their [configured or default location](/nservicebus/logging/).
-* **Startup diagnostics write access:** The endpoint process needs write access to write the startup diagnostics file.
+* **Startup diagnostics write access:** The endpoint process needs write access to write the [startup diagnostics](/nservicebus/hosting/startup-diagnostics.md) file.
 * **No ILMerging of `NServiceBus*` assemblies:** Do not ILMerge `NServiceBus*` assemblies. NServiceBus makes assumptions about aspects such as assembly names.
 * **Elevated permissions only when needed:** If running installers to create or configure resources such as queues, tables, or directories, restrict elevated permissions to initial setup or deployment rather than routine production runtime.
 
