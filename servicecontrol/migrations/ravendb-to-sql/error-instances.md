@@ -51,7 +51,12 @@ Leave the RavenDB connection settings in place, also after changing the storage 
 ## Step 1: Upgrade and start once on RavenDB
 
 1. Upgrade the Error instance to ServiceControl 7.1 or later, keeping it on RavenDB. See [Upgrade ServiceControl from version 7.0 to version 7.1](/servicecontrol/upgrades/7.0to7.1.md).
-1. Start the upgraded instance on RavenDB, and keep it running as usual until the outage in [step 4](#step-4-copy-the-required-data). At startup it creates the RavenDB indexes that the migration needs.
+1. Start the upgraded instance on RavenDB. At startup it creates the RavenDB indexes that the migration needs.
+1. Wait until RavenDB has built the indexes. [Open RavenDB Studio](/servicecontrol/storage/ravendb/backup-sc-database.md#open-ravendb-studio), and check the [list of indexes](https://docs.ravendb.net/6.2/studio/database/indexes/indexes-list-view) of the primary database. On a large database this can take some time.
+1. Keep the instance running as usual until the outage in [step 4](#step-4-copy-the-required-data).
+
+> [!WARNING]
+> Do not skip this step. The migration relies on these indexes. If an index is missing, the event log or the archived and resolved failed messages cannot be copied. If the background copy has already stopped for this reason, see [a background category stops with an index error](error-instances-reference.md#troubleshooting-a-background-category-stops-with-an-index-error).
 
 The version that copies the data must be the version that last ran against RavenDB. Do not upgrade ServiceControl again until the migration is finished.
 
