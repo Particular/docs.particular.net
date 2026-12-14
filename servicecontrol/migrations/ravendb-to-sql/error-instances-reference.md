@@ -160,7 +160,7 @@ Abandoning cannot be undone, and also abandons the categories that depend on the
 ### A background category stops with an index error
 
 - `The RavenDB index ... is missing or was deployed by another version of ServiceControl`: the new version was not started on RavenDB before the migration, as [step 1](error-instances.md#step-1-upgrade-and-start-once-on-ravendb) requires. Abandon the category. Do not start the instance on RavenDB to fix it, because it has already written new data to SQL.
-- `The RavenDB index ... holds ... of the ... documents in ...`: RavenDB could not index some documents. RavenDB Studio lists them. Fix them in RavenDB and resume the category, or abandon it.
+- `The RavenDB index ... holds ... of the ... documents in ...`: RavenDB could not index some documents. [RavenDB Studio](https://docs.ravendb.net/6.2/studio/database/indexes/indexes-list-view#indexes-list-view---errors) lists them. Fix them in RavenDB and resume the category, or abandon it.
 
 ### RavenDB cannot be reached
 
@@ -172,7 +172,7 @@ Abandoning cannot be undone, and also abandons the categories that depend on the
 | Error | Cause and resolution |
 | --- | --- |
 | `has no database named ...` | The database name in the named setting is wrong. Correct the setting |
-| `refused its client certificate access ...` | Give the certificate Read access to the database, or use a certificate that has it |
+| `refused its client certificate access ...` | Give the certificate [Read access](https://docs.ravendb.net/6.2/server/security/authorization/security-clearance-and-permissions) to the database, or use a certificate that has it |
 | `is secured but no client certificate is configured` | The connection string starts with `https://`. Configure the client certificate setting that the message names |
 | `is valid from ... to ..., which does not include now` | The client certificate has expired or is not yet valid. Use a current certificate |
 | `ServiceControl expects RavenDB Server version ... or higher` | The external RavenDB server is too old for this version of ServiceControl. Upgrade the RavenDB server |

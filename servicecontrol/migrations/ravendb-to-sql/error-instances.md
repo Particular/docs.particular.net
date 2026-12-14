@@ -30,7 +30,7 @@ For the list of what is copied, the commands, and troubleshooting, see the [Erro
 
 ### Supported setups
 
-- **RavenDB source:** embedded RavenDB, as deployed by the ServiceControl Management Utility and PowerShell, the RavenDB container, another external RavenDB server, or RavenDB Cloud. The primary database and the throughput database must be on the same server or cluster.
+- **RavenDB source:** embedded RavenDB, as deployed by the ServiceControl Management Utility and PowerShell, the RavenDB container, another external RavenDB server, or [RavenDB Cloud](https://ravendb.net/products/cloud). The primary database and the throughput database must be on the same server or cluster.
 - **SQL target:** a new, empty database on SQL Server with Full-Text Search installed, or on PostgreSQL. See [sizing SQL Server and PostgreSQL storage](/servicecontrol/storage/sql-sizing.md).
 - **Message body store:** an [external message body store](/servicecontrol/storage/external-body/), which SQL-backed Error instances require.
 - **Connectivity:** the machine or container that runs the instance must reach RavenDB, the SQL database, and the message body store at the same time. All data passes through it. When RavenDB and the SQL database are far apart, for example on-premises and in the cloud, each batch takes longer.
@@ -93,7 +93,7 @@ After, for example with SQL Server and file system body storage. Use the storage
 
 ### Containers
 
-Leave the Error container as it is. Create an environment file, for example `servicecontrol-sql.env`, with the Error container's environment variables and the changes below. The migration commands in steps 3 and 4 run as one-off containers with this file, and the Error container uses it from step 5.
+Leave the Error container as it is. Create an [environment file](https://docs.docker.com/reference/cli/docker/container/run/#env), for example `servicecontrol-sql.env`, with the Error container's environment variables and the changes below. The migration commands in steps 3 and 4 run as one-off containers with this file, and the Error container uses it from step 5.
 
 Before, the storage environment variables of the Error container:
 
@@ -120,7 +120,7 @@ docker run --rm --env-file servicecontrol-sql.env particular/servicecontrol:{TAG
 
 ### Kubernetes
 
-Leave the Error Deployment as it is. The migration commands in steps 2 and 4 run as Kubernetes Jobs with the new settings, and the Error Deployment uses them from step 5.
+Leave the Error Deployment as it is. The migration commands in steps 2 and 4 run as [Kubernetes Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/) with the new settings, and the Error Deployment uses them from step 5.
 
 1. Create an environment file, for example `servicecontrol-sql.env`, with every environment variable of the Error Deployment and the changes below. For example, with PostgreSQL and Amazon S3 body storage. Use the storage type and message body store that suit the deployment; [required settings](/servicecontrol/servicecontrol-instances/deployment/containers.md#required-settings) lists the variables for each:
 
@@ -132,7 +132,7 @@ Leave the Error Deployment as it is. The migration commands in steps 2 and 4 run
    MESSAGEBODY_S3_BUCKETNAME=servicecontrol-bodies
    ```
 
-1. Store the file in a Secret in the namespace of the Error Deployment:
+1. Store the file in a [Secret](https://kubernetes.io/docs/concepts/configuration/secret/) in the namespace of the Error Deployment:
 
    ```shell
    kubectl create secret generic servicecontrol-error-sql --from-env-file=servicecontrol-sql.env
@@ -194,7 +194,7 @@ Leave the Error container app as it is. The migration commands in steps 2 and 4 
      --args=--setup
    ```
 
-   Add the Error container app's other environment variables and secrets, such as the transport settings and the license, to `--env-vars` and `--secrets`.
+   Add the Error container app's other [environment variables](https://learn.microsoft.com/en-us/azure/container-apps/environment-variables) and [secrets](https://learn.microsoft.com/en-us/azure/container-apps/manage-secrets), such as the transport settings and the license, to `--env-vars` and `--secrets`. Two of the [job settings](https://learn.microsoft.com/en-us/azure/container-apps/jobs#job-settings) matter for the migration:
 
    - **Replica timeout:** the longest a run may take, in seconds. Set it longer than the outage can take.
    - **Retry limit:** platform maintenance can interrupt a long-running replica. With one retry, the job runs the command again, and the migration continues from where it stopped.
@@ -211,7 +211,7 @@ Leave the Error container app as it is. The migration commands in steps 2 and 4 
    az containerapp job execution list --name servicecontrol-error-migration --resource-group <resource-group> --output table
    ```
 
-   If it is `Failed`, read the job's console output in the `ContainerAppConsoleLogs_CL` table of the environment's Log Analytics workspace.
+   If it is `Failed`, read the job's console output in the `ContainerAppConsoleLogs_CL` table of the environment's [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/container-apps/log-monitoring).
 
 ## Step 3: Estimate the outage (optional)
 
@@ -318,14 +318,14 @@ The log goes to the console, so keep the console output.
 
 ### Kubernetes
 
-1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md) by scaling their Deployments to zero:
+1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md) by [scaling their Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#scaling-a-deployment) to zero:
 
    ```shell
    kubectl scale deployment/servicecontrol-error --replicas=0
    ```
 
 1. [Turn off RavenDB document expiration](#step-4-copy-the-required-data-turn-off-ravendb-document-expiration-recommended) on the external RavenDB server.
-1. Run the migration command as a Job. `backoffLimit: 0` keeps Kubernetes from running it again after a failure, so that the failure can be read and decided on first. Do not set `activeDeadlineSeconds`, which would stop a long copy:
+1. Run the migration command as a Job. [`backoffLimit: 0`](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-backoff-failure-policy) keeps Kubernetes from running it again after a failure, so that the failure can be read and decided on first. Do not set [`activeDeadlineSeconds`](https://kubernetes.io/docs/concepts/workloads/controllers/job/#job-termination-and-cleanup), which would stop a long copy:
 
    ```yaml
    apiVersion: batch/v1
@@ -361,7 +361,7 @@ To run the command again, delete the Job first, then apply it again. Keep the lo
 
 ### Azure Container Apps
 
-1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md) by deactivating their active revisions. For the Error container app, find its active revision, and deactivate it:
+1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md) by [deactivating their active revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions-manage#revision-deactivate). For the Error container app, find its active revision, and deactivate it:
 
    ```shell
    az containerapp revision list --name servicecontrol-error --resource-group <resource-group> --query "[?properties.active].name" --output tsv
@@ -385,7 +385,7 @@ To run the command again, delete the Job first, then apply it again. Keep the lo
    - --non-interactive
    ```
 
-1. Start the job with the file:
+1. [Start the job with the file](https://learn.microsoft.com/en-us/azure/container-apps/jobs#start-a-job-execution-on-demand):
 
    ```shell
    az containerapp job start --name servicecontrol-error-migration --resource-group <resource-group> --yaml migration.yaml
@@ -397,7 +397,7 @@ To run the command again, delete the Job first, then apply it again. Keep the lo
    az containerapp job execution list --name servicecontrol-error-migration --resource-group <resource-group> --output table
    ```
 
-   If it is `Failed`, the end of the job's console output in Log Analytics shows the cause.
+   If it is `Failed`, the end of the job's console output in [Log Analytics](https://learn.microsoft.com/en-us/azure/container-apps/log-monitoring) shows the cause.
 
 To run the command again, start the job with `--yaml migration.yaml` again. Without the file, the job runs setup.
 
@@ -426,7 +426,7 @@ After `--start-data-migration` exits with `0`, start the instance on SQL storage
 - **Windows:** start the instance. Its configuration file already uses SQL storage.
 - **Containers:** replace the Error container with one that uses the environment file from [step 2](#step-2-prepare-the-sql-database-containers), and start it.
 - **Kubernetes:** change the Error Deployment's environment variables to the settings from [step 2](#step-2-prepare-the-sql-database-kubernetes), for example in its manifest or Helm values, apply the change, and scale it back to one replica. The Deployment is at zero replicas, so the change starts no Pod on RavenDB.
-- **Azure Container Apps:** add the secrets from [step 2](#step-2-prepare-the-sql-database-azure-container-apps) to the Error container app, then change its environment variables. The change creates a new revision on SQL storage and starts it. The RavenDB revision stays deactivated:
+- **Azure Container Apps:** add the secrets from [step 2](#step-2-prepare-the-sql-database-azure-container-apps) to the Error container app, then change its environment variables. The change creates a [new revision](https://learn.microsoft.com/en-us/azure/container-apps/revisions#revision-scope-changes) on SQL storage and starts it. The RavenDB revision stays deactivated:
 
   ```shell
   az containerapp secret set --name servicecontrol-error --resource-group <resource-group> \
@@ -496,8 +496,8 @@ Before the instance has started on SQL storage, switching back loses nothing:
 
 - **Windows:** set `ServiceControl/StorageType` back to `RavenDB`, and start the instance.
 - **Containers:** start the Error container. Its environment variables were not changed.
-- **Kubernetes:** scale the Error Deployment back to one replica. Its environment variables were not changed.
-- **Azure Container Apps:** activate the RavenDB revision of the Error container app. Its environment variables were not changed.
+- **Kubernetes:** [scale the Error Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#scaling-a-deployment) back to one replica. Its environment variables were not changed.
+- **Azure Container Apps:** [activate the RavenDB revision](https://learn.microsoft.com/en-us/azure/container-apps/revisions-manage#revision-activate) of the Error container app. Its environment variables were not changed.
 
 To try the migration again later, start from [step 2](#step-2-prepare-the-sql-database) with a new, empty SQL database. Do not reuse the earlier copy. The migration skips the categories it finished, and misses everything RavenDB received after them.
 
