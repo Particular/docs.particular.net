@@ -1,6 +1,6 @@
 ### ServiceControl/Migration/HaltThresholdMinimum
 
-_Added in version 7.1.0_
+chip: Added in version 7.1
 
 _Applies only to an Error instance [migrating from RavenDB to SQL storage](/servicecontrol/migrations/ravendb-to-sql/error-instances.md)_
 

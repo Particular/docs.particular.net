@@ -1837,6 +1837,8 @@
         Url: servicecontrol/migrations/ravendb-to-sql/error-instances
       - Title: Error instance migration reference
         Url: servicecontrol/migrations/ravendb-to-sql/error-instances-reference
+      - Title: Error instance migration troubleshooting
+        Url: servicecontrol/migrations/ravendb-to-sql/error-instances-troubleshooting
   - Title: Troubleshooting
     Articles:
     - Title: ServiceControl troubleshooting

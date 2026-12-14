@@ -31,8 +31,10 @@ Until the old instance is decommissioned, the Error instance queries both Audit 
 
 ## Error instances
 
-From ServiceControl 7.1, an Error instance can move its data from RavenDB to SQL storage. The instance is switched in place and keeps its name, queues, and configuration. The data the instance needs to start is copied during a short outage, and the rest is copied in the background after the instance has started on SQL storage.
+chip: From ServiceControl 7.1
 
-See [Migrating an Error instance from RavenDB to SQL storage](error-instances.md) for the procedure, and the [Error instance migration reference](error-instances-reference.md) for what is copied, the commands, and troubleshooting.
+An Error instance can move its data from RavenDB to SQL storage. The instance is switched in place and keeps its name, queues, and configuration. The data the instance needs to start is copied during a short outage, and the rest is copied in the background after the instance has started on SQL storage.
+
+See [Migrating an Error instance from RavenDB to SQL storage](error-instances.md) for the procedure, the [Error instance migration reference](error-instances-reference.md) for what is copied and the options of the migration command, and [troubleshooting the Error instance migration](error-instances-troubleshooting.md) for how to resolve problems.
 
 Error and Audit instances can be moved independently, in either order. An Error instance that uses RavenDB can use Audit instances that use SQL storage, and the other way around.
