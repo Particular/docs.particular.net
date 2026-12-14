@@ -79,10 +79,7 @@ The unwrappers read header names, whatever the transport, and only the enabled u
 | [Learning](/transports/learning/) | Each header in the headers file, with the same name | Write `NServiceBus.ContentType` into the headers | None |
 | [Non-durable](/transports/non-durable/) | Not applicable. The transport runs inside one process, so an outside producer cannot send to it | Not applicable | Not applicable |
 
-On RabbitMQ:
-
-- The producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy).
-- Send `ce-time` as a string. When it has the AMQP timestamp type, the message is not unwrapped, is processed as a regular message, and usually fails deserialization.
+On RabbitMQ, the producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy).
 
 ## Configuration
 
