@@ -51,11 +51,5 @@ Before deploying a hosted NServiceBus endpoint, verify that the host process and
 * **No ILMerging of `NServiceBus*` assemblies:** Do not ILMerge `NServiceBus*` assemblies. NServiceBus makes assumptions about aspects such as assembly names.
 * **Elevated permissions only when needed:** If running installers to create or configure resources such as queues, tables, or directories, restrict elevated permissions to initial setup or deployment rather than routine production runtime.
 
-| Check | What to Verify | Why It Matters |
-| :--- | :--- | :--- |
-| **Log directory permissions** | Service or container user can write log files | Prevents startup or runtime [logging](/nservicebus/logging/) failures |
-| **Startup diagnostics permissions** | Endpoint process can write the [startup diagnostics](/nservicebus/hosting/startup-diagnostics.md) file | Preserves startup diagnostic output for troubleshooting |
-| **Assembly packaging** | `NServiceBus*` assemblies are not ILMerged | Avoids breaking assumptions based on assembly names |
-| **Privilege scope** | Installers are not left running routinely with elevated rights | Follows least-privilege operations and avoids extra startup work |
 
 ---
