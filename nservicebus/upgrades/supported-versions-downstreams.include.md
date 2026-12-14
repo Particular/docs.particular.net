@@ -554,7 +554,8 @@
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
 |:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
-| [1.2.x](https://www.nuget.org/packages/Particular.Aspire.Hosting.ServicePlatform/1.2.0)| **Current** | 2026-12-01     | Active            | Ineligible |
+| [1.3.x](https://www.nuget.org/packages/Particular.Aspire.Hosting.ServicePlatform/1.3.1)| **Current** | 2026-12-11     | Active            | Ineligible |
+| [1.2.x](https://www.nuget.org/packages/Particular.Aspire.Hosting.ServicePlatform/1.2.0)| Mainstream Support | 2026-12-01     | 2027-03-11        | Ineligible |
 | [1.1.x](https://www.nuget.org/packages/Particular.Aspire.Hosting.ServicePlatform/1.1.2)| Mainstream Support | 2026-06-16     | 2027-03-01        | Ineligible |
 
 #### [ServiceControl.Contracts](/nuget/ServiceControl.Contracts)
