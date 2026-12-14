@@ -35,7 +35,7 @@ NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/
 - Permissive
 
 > [!NOTE]
-> Strict and Permissive are NServiceBus modes, not part of the CloudEvents specification. Strict mode follows the specification's rule that the content type identifies a structured CloudEvent. Permissive mode is for producers that cannot set that content type, for example on transports such as Amazon SQS, for which CloudEvents defines no binding.
+> Strict and Permissive are NServiceBus modes, not part of the CloudEvents specification. Strict mode follows the specification's rule that the content type identifies a structured CloudEvent. Permissive mode is for producers that cannot set that content type.
 
 #### Strict mode
 
@@ -56,7 +56,7 @@ NServiceBus supports the [HTTP Binary](https://github.com/cloudevents/spec/blob/
 
 To recognize the CloudEvents message, the fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), and [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) field is not required to be present or to equal to `1.0`.
 
-The implementation recognizes the binding by the header prefix, on every transport: `ce-` for HTTP Binary, for example `ce-id` for the `id` field, and `cloudEvents:` for AMQP Binary.
+Field names follow the binding specification, for example `ce-id` for the `id` field in HTTP Binary and `cloudEvents:id` in AMQP Binary.
 
 The implementation will not attempt to deserialize the payload if the headers do not meet the requirements.
 
