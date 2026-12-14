@@ -379,9 +379,9 @@
   DocsUrl: /nservicebus/serialization/protobuf
   GitHubOwner: Particular
   Category: Serializer
-  ProjectUrl: https://github.com/Particular/NServiceBus.ProtoBufNet
+  ProjectUrl: https://github.com/Particular/NServiceBus.Serializer.ProtoBufNet
   NugetOrder:
-    - NServiceBus.ProtoBuf
+    - NServiceBus.Serializer.ProtoBufNet
 
 - Key: NHibernate
   Name: NHibernate Persistence

@@ -5,6 +5,6 @@
   <ItemGroup>
     <PackageReference Include="NServiceBus" Version="10.*" />
     <PackageReference Include="NServiceBus.Envelope.CloudEvents" Version="1.*" />
-    <PackageReference Include="NServiceBus.ProtoBuf" Version="5.*" />
+    <PackageReference Include="NServiceBus.Serializer.ProtoBufNet" Version="1.*" />
   </ItemGroup>
 </Project>

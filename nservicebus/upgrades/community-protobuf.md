@@ -1,23 +1,35 @@
 ---
-title: Upgrading from the community Protocol Buffers serializer
-summary: How to upgrade from the community-maintained NServiceBus.ProtoBuf package to the version supported by Particular Software.
-reviewed: 2026-12-07
+title: Migrating from the community Protocol Buffers serializer
+summary: How to migrate from the community NServiceBus.ProtoBuf package to NServiceBus.Serializer.ProtoBufNet.
+reviewed: 2026-12-14
 component: ProtoBuf
 related:
  - nservicebus/serialization/protobuf
 isUpgradeGuide: true
 ---
 
-The [NServiceBus.ProtoBuf](https://www.nuget.org/packages/NServiceBus.ProtoBuf) package is now maintained and supported by Particular Software. Version 5 continues from community version 4 with the same package ID, namespace, and API.
+The [NServiceBus.Serializer.ProtoBufNet](https://www.nuget.org/packages/NServiceBus.Serializer.ProtoBufNet) package replaces the community [NServiceBus.ProtoBuf](https://www.nuget.org/packages/NServiceBus.ProtoBuf) package. It is supported by Particular Software, and it is a separate package that starts at version 1.
 
-## Upgrading
+## Conversion from community package
 
-Version 5 requires NServiceBus 10 and .NET 10. Upgrade the endpoint to NServiceBus 10 first, then update the NServiceBus.ProtoBuf package reference to version 5.
+NServiceBus.Serializer.ProtoBufNet requires NServiceBus 10 and .NET 10. The last version of the community package, 4.0.0, targets NServiceBus 7. Replace the package as part of [upgrading the endpoint to NServiceBus 10](/nservicebus/upgrades/): remove the reference to NServiceBus.ProtoBuf and add a reference to NServiceBus.Serializer.ProtoBufNet.
 
-No code changes are required. `UseSerialization<ProtoBufSerializer>()`, `RuntimeTypeModel(...)`, and `ContentTypeKey(...)` work as before.
+The public types are in the `NServiceBus` namespace. Remove the `using NServiceBus.ProtoBuf;` statement, or, if full namespaces are used, replace:
+
+```csharp
+var serialization = endpointConfiguration.UseSerialization<NServiceBus.ProtoBuf.ProtoBufSerializer>();
+```
+
+with:
+
+```csharp
+var serialization = endpointConfiguration.UseSerialization<NServiceBus.ProtoBufSerializer>();
+```
+
+The `RuntimeTypeModel(...)` and `ContentTypeKey(...)` methods are unchanged.
 
 ## Message compatibility
 
-Version 5 writes messages in the same format as version 4, and the default content type is still `protobuf`. Endpoints on version 4 and version 5 can exchange messages during the upgrade, and messages already in queues remain readable.
+Both packages write messages in the same format and use `protobuf` as the default content type. Endpoints can be migrated one at a time: migrated endpoints exchange messages with endpoints that use the community package, and messages already in queues remain readable.
 
 To exchange messages with systems on other platforms, see [dates and times](/nservicebus/serialization/protobuf.md#exchanging-messages-with-other-platforms-dates-and-times) before changing the compatibility level of existing message contracts.
