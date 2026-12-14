@@ -208,11 +208,98 @@ User with rights to query [INFORMATION_SCHEMA].[COLUMNS] table.
 
 Refer to the [Usage Reporting when using the RabbitMQ transport](/servicecontrol/servicecontrol-instances/configuration.md#usage-reporting-when-using-the-rabbitmq-transport) section of the ServiceControl config file for an explanation of the RabbitMQ-specific settings.
 
-Querying of metrics from RabbitMQ requires access to the management API and the broker version at least 3.10.0.
+Querying of metrics from RabbitMQ requires the [management plugin](https://www.rabbitmq.com/docs/management) to be enabled, access to the management API, and the broker version at least 3.10.0. Statistics collection must not be disabled on the broker (`management.disable_stats` and `management_agent.disable_metrics_collector` must not be set to `true`).
+
+Access to the management API is configured using [connection string options](/servicecontrol/transports.md#rabbitmq).
 
 #### Minimum permissions
 
-User with monitoring tag and read permission.
+ServiceControl only uses read-only management API calls to collect usage data. It reads the broker overview, the list of queues with their message statistics, and the bindings of each queue. It does not read the content of any message.
+
+The user that ServiceControl uses to access the management API needs:
+
+- The `monitoring` tag.
+- A permission entry on the virtual host of the endpoints. The configure, write, and read patterns can be empty (`""`).
+
+The `administrator` and `management` tags are not required.
+
+Granting the user an empty `read` pattern also prevents it from retrieving messages through the management API. RabbitMQ requires `read` permission on a queue for the "Get messages" operation (`POST /api/queues/{vhost}/{queue}/get`) and refuses the request with `ACCESS_REFUSED` otherwise.
+
+#### Using a separate user for usage reporting
+
+By default, ServiceControl uses the credentials from the transport connection string for the management API. To restrict what the usage reporting credentials can do, create a dedicated user and configure it using the `ManagementApiUserName` and `ManagementApiPassword` connection string options. ServiceControl continues to use the credentials in the connection string for sending and receiving messages.
+
+For example, to create a user that can query metrics but cannot read, write, or declare any queue:
+
+```shell
+rabbitmqctl add_user sc_usage '<PASSWORD>'
+rabbitmqctl set_user_tags sc_usage monitoring
+rabbitmqctl set_permissions -p <VHOST> sc_usage "" "" ""
+```
+
+Then reference the user in the ServiceControl connection string:
+
+```text
+host=<HOSTNAME>;virtualhost=<VHOST>;username=<TRANSPORT_USERNAME>;password=<TRANSPORT_PASSWORD>;ManagementApiUrl=<SCHEME://HOST:PORT>;ManagementApiUserName=sc_usage;ManagementApiPassword=<PASSWORD>
+```
+
+The same management API credentials are also used by the transport itself. With the quorum queue topologies, ServiceControl creates a [delivery limit](/transports/rabbitmq/connection-settings.md#delivery-limit-validation) policy for its queues when it starts. A user with only the `monitoring` tag cannot create policies, and ServiceControl fails to start with a `401 (Unauthorized)` error. To use such a user, set `ValidateDeliveryLimits=false` in the connection string.
+
+> [!WARNING]
+> With delivery limit validation disabled, the transport cannot ensure that messages are not lost after repeated retries. Review the [delivery limit validation](/transports/rabbitmq/connection-settings.md#delivery-limit-validation) documentation before disabling it.
+
+To verify the permissions, use the credentials of the usage reporting user to call the management API. The first two requests must succeed and the last one must be refused:
+
+```shell
+curl -u sc_usage:<PASSWORD> http://<HOST>:15672/api/overview
+curl -u sc_usage:<PASSWORD> "http://<HOST>:15672/api/queues/<VHOST>?page=1&page_size=10"
+curl -u sc_usage:<PASSWORD> -X POST -H "content-type: application/json" \
+  -d '{"count":1,"ackmode":"ack_requeue_true","encoding":"auto"}' \
+  http://<HOST>:15672/api/queues/<VHOST>/<QUEUE>/get
+```
+
+#### Limiting the permissions of the transport user
+
+When ServiceControl is installed only to collect usage data and [error message ingestion is disabled](/servicecontrol/servicecontrol-instances/configuration.md#recoverability-servicecontrolingesterrormessages), the user in the transport connection string only needs access to the queues and exchanges that ServiceControl itself creates:
+
+| Name | Purpose |
+|---|---|
+| `Particular.ServiceControl` | Main queue of the instance (named after the instance) |
+| `Particular.ServiceControl.staging` | Created by the instance |
+| `Particular.ServiceControl.Errors` | Created by the instance |
+| `ServiceControl.ThroughputData` | Receives usage data from the Monitoring instance (the name is configurable using the [`LicensingComponent/ServiceControlThroughputDataQueue`](/servicecontrol/servicecontrol-instances/configuration.md#usage-reporting-when-using-servicecontrol-licensingcomponentservicecontrolthroughputdataqueue) setting) |
+| `error` | Error queue (only created when error ingestion is enabled) |
+
+If the instance is not named `Particular.ServiceControl`, adjust the pattern to match the queue names of the instance.
+
+Grant `configure`, `write`, and `read` permissions on these names using a pattern, for example:
+
+```shell
+rabbitmqctl set_permissions -p <VHOST> sc_transport \
+  '^(Particular\.ServiceControl(\..*)?|ServiceControl\.ThroughputData|error)$' \
+  '^(Particular\.ServiceControl(\..*)?|ServiceControl\.ThroughputData|error)$' \
+  '^(Particular\.ServiceControl(\..*)?|ServiceControl\.ThroughputData|error)$'
+```
+
+A user restricted this way cannot read from, write to, or declare queues that belong to endpoints. ServiceControl does not use the NServiceBus delayed delivery infrastructure (the `nsb.v2.delay-*` queues and exchanges), so no permissions are required for them.
+
+> [!NOTE]
+> These permissions are sufficient when error ingestion is disabled. They do not cover the features that require ServiceControl to send messages to endpoints, such as retrying failed messages.
+
+#### Connection usage
+
+Every ServiceControl instance keeps open connections to the broker, and each connection counts toward any connection limit configured on the virtual host or for the user. When a limit is reached, ServiceControl fails to start and logs an error similar to `NOT_ALLOWED - access to vhost '/' refused for user '<USER>': connection limit (<N>) is reached`.
+
+The error instance uses the following connections:
+
+| Connection | Number of connections |
+|---|---|
+| `Particular.ServiceControl` (main queue: message pump and publish) | 2 |
+| `Particular.ServiceControl.staging` (publish) | 1 |
+| `ServiceControl.ThroughputData` (usage data from the Monitoring instance: message pump and publish) | 2 |
+| `error` (error ingestion: message pump and publish) | 2 |
+
+Disabling [error message ingestion](/servicecontrol/servicecontrol-instances/configuration.md#recoverability-servicecontrolingesterrormessages) removes the two `error` connections, reducing the total from 7 to 5. Usage data is collected using the management API over HTTP, which does not use any additional broker connections. Each additional ServiceControl instance opens its own connections.
 
 ### MSMQ
 
