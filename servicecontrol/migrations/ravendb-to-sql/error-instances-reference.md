@@ -64,14 +64,19 @@ Most data is copied unchanged. The following changes are expected. Each changed 
 | State | Meaning |
 | --- | --- |
 | Not started | The category has not started copying |
-| Waiting | The category waits for another category to finish, or for the background copy to reach it. This is not an error |
+| Waiting | The category waits for another category to finish, or for the background copy to reach it. If it also shows an error, the error stopped the copy; correct the cause and resume it |
 | Copying | The category is copying |
 | Paused | An administrator paused the category in ServicePulse |
 | Done | The category is copied |
-| Failed | The category stopped. It must be retried or abandoned |
+| Failed | One or more rows could not be copied, or an error stopped the category. It must be retried or abandoned |
 | Abandoned | The category was abandoned. The rows it copied stay in SQL, and the rest are not copied |
 
-A category becomes Failed when it skips too many rows, or when an error stops it. The [halt threshold settings](#settings) control how many skipped rows are too many.
+A category becomes Failed when:
+
+- **It skipped one or more rows.** The category normally copies every other row first. If it skips too many rows, it stops early; the [halt threshold settings](#settings) control how many. Harmless skips, such as the results of the custom checks that monitor the RavenDB database, don't count.
+- **An error stopped it, or it copied nothing for 30 minutes.** This applies only to required categories. The 30-minute limit cannot be changed.
+
+An optional category that an error stops is not Failed. It shows as Waiting with the error, and continues from where it stopped when it is resumed.
 
 Abandoning a category also abandons the categories that depend on its data. For example, abandoning known endpoints also abandons endpoint settings.
 
@@ -120,7 +125,7 @@ On Windows, each run of `--start-data-migration` logs to its own file, `migratio
 
 ## Settings
 
-A category stops as Failed when, in one run, it skips more rows than [`ServiceControl/Migration/HaltThresholdMinimum`](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontrolmigrationhaltthresholdminimum), `100` by default, and more than [`ServiceControl/Migration/HaltThresholdPercent`](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontrolmigrationhaltthresholdpercent) of the rows it has dealt with, `5` percent by default. Harmless skips, such as the results of the custom checks that monitor the RavenDB database, don't count. The settings are read when the instance or the command starts.
+These settings control when a category stops early instead of copying the rest of its rows. It stops when, in one run, it skips more rows than [`ServiceControl/Migration/HaltThresholdMinimum`](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontrolmigrationhaltthresholdminimum), `100` by default, and more than [`ServiceControl/Migration/HaltThresholdPercent`](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontrolmigrationhaltthresholdpercent) of the rows it has dealt with, `5` percent by default. Raising them does not prevent a Failed category: a category that skipped any row is still [Failed](#category-states) at the end. The settings are read when the instance or the command starts.
 
 ## Troubleshooting
 

@@ -4,7 +4,7 @@ _Added in version 7.1.0_
 
 _Applies only to an Error instance [migrating from RavenDB to SQL storage](/servicecontrol/migrations/ravendb-to-sql/error-instances.md)_
 
-The number of rows a migration data category can skip in one run before [`ServiceControl/Migration/HaltThresholdPercent`](#sql-server-and-postgresql-storage-servicecontrolmigrationhaltthresholdpercent) applies. This lets a small category skip a few rows without stopping.
+The number of rows a migration data category can skip in one run before [`ServiceControl/Migration/HaltThresholdPercent`](#sql-server-and-postgresql-storage-servicecontrolmigrationhaltthresholdpercent) applies. This lets a small category skip a few rows and still copy the rest. The category is Failed at the end if it skipped any row.
 
 | Context | Name |
 | --- | --- |
