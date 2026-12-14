@@ -65,6 +65,16 @@ A message that waits for a delayed retry counts toward the messages an endpoint 
 
 A delayed retry also needs enough [subscription retention](topology.md#subscription-retention). The time left before Pub/Sub discards the message must be longer than the delay plus 30 seconds. Otherwise, the transport logs a warning and moves the message to the error queue instead of delaying it. This prevents Pub/Sub from discarding the message while it waits.
 
+### Retrying without a fixed limit
+
+A [custom recoverability policy](/nservicebus/recoverability/custom-recoverability-policy.md) can keep retrying some failures without a fixed number of retries, for example until the message reaches a certain age. For such an endpoint:
+
+- Do not configure a [dead-letter topic](topology.md#dead-letter-topics) on its subscriptions. Pub/Sub counts every retry as a delivery attempt and allows at most 100 attempts, so a dead-letter topic limits the retries. Without one, the recoverability policy decides when a message moves to the error queue.
+- Keep each delay at or below 600 seconds, and retry more often for longer waits.
+- Choose a [subscription retention](topology.md#subscription-retention) longer than the time a message can keep retrying. Retention counts from the time the message was first published.
+- Base the limit on a header such as `NServiceBus.TimeSent`, not on the retry count. The count starts again when another instance receives the message or when the instance restarts.
+- Expect delivery from the subscription to stop while ten times the concurrency limit of messages wait for a delayed retry, as described above.
+
 ## Delayed delivery
 
 The transport does not support [delayed delivery](/nservicebus/messaging/delayed-delivery.md). The following operations throw a `NotSupportedException` when the message is sent:
