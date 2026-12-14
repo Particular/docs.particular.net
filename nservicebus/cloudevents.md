@@ -93,6 +93,8 @@ The `EnvelopeUnwrappers` property contains the list of enabled modes. By default
 
 To enable or disable unwrappers, modify the `EnvelopeUnwrappers` property by adding or removing unwrappers.
 
+The unwrappers are tried in list order, and the first one that unwraps a message wins. By default, the order is JSON Structured, HTTP Binary, and AMQP Binary. With Permissive mode, move the JSON Structured unwrapper after the Binary unwrappers, so that a Binary Content Mode message whose data has a top-level `type` property is not unwrapped as a structured CloudEvent.
+
 The following code snippet shows how to change the JSON Structured Content unwrapper from Strict to Permissive:
 
 snippet: cloudevents-json-permissive
