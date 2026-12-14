@@ -11,8 +11,7 @@ The Particular Service Platform collects usage information about running endpoin
 - **Broker**: For Azure Service Bus, Amazon SQS, SQL Server, PostgreSQL, or RabbitMQ transports the messaging infrastructure is queried directly
 - **Audit**: When the installation includes a ServiceControl Audit instance, and endpoints are configured to audit processed messages
 - **Monitoring**: When the installation includes a ServiceControl Monitoring instance, and endpoints are configured to report monitoring data
-
-Endpoints running NServiceBus version 10.3 and above can also be configured to track usage information and periodically report it directly to the Particular Service Platform. When information from this source is available, it is preferred over information from other sources.
+- **Endpoint**: Endpoints running NServiceBus version 10.3 and above can also be configured to track usage information and periodically report it directly to the Particular Service Platform. _When information from this source is available, it is preferred over information from other sources._
 
 To configure an NServiceBus endpoint to report usage information to the Particular Service Platform:
 
@@ -37,7 +36,7 @@ These messages contain:
 - The name of the endpoint
 - A count of **successfully processed** messages
 
-ServiceControl aggregates this information for all endpoints and includes it in the usage report that is downloaded from ServicePulse at renewal time.
+ServiceControl aggregates this information for all endpoints and includes it in the [usage report](/servicepulse/usage-reporting-with-servicepulse.md) that is downloaded from ServicePulse at renewal time.
 
 > [!IMPORTANT]
 > Usage information is never sent directly to Particular. Endpoints send usage information to ServiceControl, and that data is included in the usage report which can be downloaded and reviewed before sending it to Particular.
