@@ -22,7 +22,7 @@ endpointConfiguration.ReportUsageInformationToServiceControl();
 > [!IMPORTANT]
 >This requires a ServiceControl Error instance running version 6.22 or above to process usage information sent by endpoints.
 
-By default, NServiceBus uses the default ServiceControl queue name: `Particular.ServiceControl`. If ServiceControl uses a different [input queue](/servicecontrol/servicecontrol-instances/configuration#host-settings-servicecontrolinstancename) to the default then the endpoint can be configured using the following:
+By default, NServiceBus uses the default ServiceControl queue name: `Particular.ServiceControl`. If ServiceControl uses a different [input queue](/servicecontrol/servicecontrol-instances/configuration.md#host-settings-servicecontrolinstancename) to the default then the endpoint can be configured using the following:
 
 ```csharp
 endpointConfiguration.ServiceControlErrorInstanceQueue("My.ServiceControl");
