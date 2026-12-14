@@ -2,7 +2,7 @@
 
 ---
 
-NServiceBus makes it easy to add an endpoint to .NET applications utilizing [Microsoft Generic Host](https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host?tabs=appbuilder).
+NServiceBus makes it easy to add an endpoint to .NET applications utilizing [Microsoft Generic Host](https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host?tabs=appbuilder). Endpoints are registered on `IServiceCollection` using [`AddNServiceBusEndpoint`](/nservicebus/hosting/core-hosting.md)
 
 Example:
 
