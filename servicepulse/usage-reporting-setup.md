@@ -2,7 +2,7 @@
 title: Usage Reporting Setup
 summary: How to set up ServicePulse for usage reporting
 component: ServicePulse
-reviewed: 2026-10-09
+reviewed: 2026-12-14
 related:
   - servicepulse/usage-reporting-with-servicepulse
 redirects:
@@ -268,17 +268,16 @@ When ServiceControl is installed only to collect usage data and [error message i
 | `Particular.ServiceControl.staging` | Created by the instance |
 | `Particular.ServiceControl.Errors` | Created by the instance |
 | `ServiceControl.ThroughputData` | Receives usage data from the Monitoring instance (the name is configurable using the [`LicensingComponent/ServiceControlThroughputDataQueue`](/servicecontrol/servicecontrol-instances/configuration.md#usage-reporting-when-using-servicecontrol-licensingcomponentservicecontrolthroughputdataqueue) setting) |
-| `error` | Error queue (only created when error ingestion is enabled) |
 
-If the instance is not named `Particular.ServiceControl`, adjust the pattern to match the queue names of the instance.
+Adjust the pattern to match the configured instance name and throughput data queue name. When error ingestion is disabled, the transport user does not need access to the `error` queue.
 
 Grant `configure`, `write`, and `read` permissions on these names using a pattern, for example:
 
 ```shell
 rabbitmqctl set_permissions -p <VHOST> sc_transport \
-  '^(Particular\.ServiceControl(\..*)?|ServiceControl\.ThroughputData|error)$' \
-  '^(Particular\.ServiceControl(\..*)?|ServiceControl\.ThroughputData|error)$' \
-  '^(Particular\.ServiceControl(\..*)?|ServiceControl\.ThroughputData|error)$'
+  '^(Particular\.ServiceControl(\.(staging|Errors))?|ServiceControl\.ThroughputData)$' \
+  '^(Particular\.ServiceControl(\.(staging|Errors))?|ServiceControl\.ThroughputData)$' \
+  '^(Particular\.ServiceControl(\.(staging|Errors))?|ServiceControl\.ThroughputData)$'
 ```
 
 A user restricted this way cannot read from, write to, or declare queues that belong to endpoints. ServiceControl does not use the NServiceBus delayed delivery infrastructure (the `nsb.v2.delay-*` queues and exchanges), so no permissions are required for them.
