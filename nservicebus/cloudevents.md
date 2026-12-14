@@ -70,7 +70,6 @@ These transport details affect CloudEvents:
 
 - Azure Service Bus and RabbitMQ set `NServiceBus.ContentType` from the native content type of the message, so Strict mode works when the producer sets the content type. On other transports, Strict mode requires the producer to set a header or attribute named `NServiceBus.ContentType`.
 - On Amazon SQS, a message has at most 10 [attributes](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html), which limits how many CloudEvents attributes a Binary Content Mode message can carry. Use Structured Content Mode for events with more attributes.
-- On RabbitMQ, the producer must set the `message-id` property, or the endpoint must configure a [custom message ID strategy](/transports/rabbitmq/native-integration.md#custom-message-id-strategy).
 
 ## Configuration
 
