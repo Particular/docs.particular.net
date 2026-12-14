@@ -66,7 +66,7 @@ Keep the instance running on RavenDB until the outage. Its configuration changes
 
 1. Create a new, empty database. See [SQL Server storage](/servicecontrol/storage/sqlserver/#prepare-the-database) or [PostgreSQL storage](/servicecontrol/storage/postgresql/#prepare-the-database) for the requirements and permissions.
 1. Prepare the new settings: the [storage type](/servicecontrol/servicecontrol-instances/configuration.md#storage-servicecontrolstoragetype), set to SQL Server or PostgreSQL, the [database connection string](/servicecontrol/servicecontrol-instances/configuration.md#sql-server-and-postgresql-storage-servicecontroldatabaseconnectionstring), and the [message body store](/servicecontrol/storage/external-body/). Keep the RavenDB settings.
-1. Run setup with the new settings. Setup creates the SQL schema, including the table in which the migration records its progress.
+1. Run setup with the new settings. Setup creates the SQL schema, including the table in which the migration records its progress. On Windows, do this later, in step 3 or 4, while the instance is stopped. In containers, do it now.
 
 > [!WARNING]
 > Do not start the instance on the new database before [step 5](#step-5-start-the-instance-on-sql-storage). A normal start moves messages from the error queue into that database, and the migration then refuses to use it. To avoid an accidental start:
@@ -77,7 +77,10 @@ Keep the instance running on RavenDB until the outage. Its configuration changes
 
 ### Windows
 
-The ServiceControl Management Utility and PowerShell cannot change the storage type of an existing instance. The changes below go into the `ServiceControl.exe.config` file in the instance's installation folder. Prepare them, but do not make them yet. The instance reads the file every time it starts, so an unplanned restart would start it on the empty SQL database. Make the changes, and run setup, only while the instance is stopped: in step 4, and in step 3 if it is run.
+The ServiceControl Management Utility and PowerShell cannot change the storage type of an existing instance. Instead, the changes below go into the `ServiceControl.exe.config` file in the instance's installation folder.
+
+> [!WARNING]
+> Only prepare the changes now. Do not edit the file or run setup until the instance is stopped in step 3 or 4. The instance reads the file every time it starts, so a restart after an early edit would start it on the empty SQL database.
 
 Before, an instance that uses embedded RavenDB:
 
