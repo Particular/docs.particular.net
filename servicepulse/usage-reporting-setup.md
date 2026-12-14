@@ -252,7 +252,9 @@ If the policies cannot be configured, set `ValidateDeliveryLimits=false` in the 
 > [!WARNING]
 > With delivery limit validation disabled, the transport cannot ensure that messages are not lost after repeated retries. Review the [delivery limit validation](/transports/rabbitmq/connection-settings.md#delivery-limit-validation) documentation before disabling it.
 
-To verify the permissions, use the credentials of the usage reporting user to call the management API. The first two requests must succeed and the last one must be refused:
+To verify the permissions, use the credentials of the usage reporting user to call the management API. URL-encode the virtual host and queue names in the request paths. For example, replace `<VHOST>` with `%2F` for the default virtual host (`/`).
+
+The first two requests must succeed and the last one must be refused:
 
 ```shell
 curl -u sc_usage:<PASSWORD> http://<HOST>:15672/api/overview
