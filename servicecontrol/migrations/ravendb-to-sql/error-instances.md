@@ -463,7 +463,10 @@ To check the required data again, stop the instance and run `--start-data-migrat
 Once the migration is finished, the instance no longer opens RavenDB. Keep a backup of the RavenDB database for as long as your policies require, then decommission it:
 
 - **Embedded RavenDB:** delete the database directory set in `ServiceControl/DbPath`.
-- **RavenDB container or external server:** remove the ServiceControl databases, or the container and its volume.
+- **RavenDB container or external server:** delete only the Error instance's databases, named `primary` and `throughput` by default. Remove the server, or the container and its volume, only if nothing else uses it.
+
+> [!WARNING]
+> An Audit instance can use the same RavenDB server. Its data is not migrated, so deleting its database, named `audit` by default, or removing the server deletes all its audit data.
 
 ## Going back to RavenDB
 
