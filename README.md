@@ -610,6 +610,65 @@ On pages where the snippets span more than one [NuGet package alias](https://git
 A full NuGet-style version expression is required. `#if-version 6` is not allowed because ultimately it would not be clear if that meant version 6 and above `[6, )` or only version 6 `[6, 7)`.
 
 
+### Tabs
+
+Use tabs when a step has different instructions for different platforms, such as Windows and containers. Each version of the step goes in its own tab, so the step is not repeated under separate sub-headings.
+
+````markdown
+## Stop the instance
+
+#tab Windows
+
+Stop the Windows service from ServiceControl Management, or run:
+
+```powershell
+Stop-Service -Name Particular.ServiceControl
+```
+
+#tab Containers
+
+Stop the container:
+
+```shell
+docker stop servicecontrol
+```
+
+#end-tabs
+````
+
+`#tab Label` starts a tab and `#end-tabs` closes the group. Put each directive on its own line, with a blank line before and after it. A tab can contain any markdown, including code blocks and snippets.
+
+To put a group inside a list item, indent the directives and the tab content to the item's content. The list continues after the group:
+
+````markdown
+1. Stop the instance:
+
+   #tab Windows
+
+   Run `Stop-Service -Name Particular.ServiceControl`.
+
+   #tab Containers
+
+   Run `docker stop servicecontrol`.
+
+   #end-tabs
+
+1. Back up the database.
+````
+
+Groups with the same set of labels switch together. When a reader picks a tab, every group on the page with the same labels shows that tab, and later pages open on it too.
+
+Each tab gets an anchor made of the anchor of the heading above it and the tab label, for example `#stop-the-instance-windows`. A `### Windows` sub-heading under `## Stop the instance` has the same anchor, so existing links keep working when sub-headings are converted to tabs. A link to a tab, or to a titled code block inside it, opens that tab.
+
+The build fails when:
+
+* a group has only one tab
+* a tab has no label, or two tabs in a group have the same label
+* `#end-tabs` is missing, or appears without a `#tab`
+* two tabs on a page get the same anchor
+
+Like `#if-version`, the directives are processed before the rest of the markdown. A line that starts with `#tab ` or `#end-tabs` is treated as a directive even inside a code block.
+
 ### Markdown includes
 
 Markdown includes are pulled into the document prior to passing the content through the markdown conversion.
@@ -675,6 +734,44 @@ File extensions scanned for snippets include:
 **Always use fenced code blocks with a language.** If no language is defined then highlightjs will guess the language and it regularly gets it wrong.
 
 > **_NOTE:_** For `.razor` files, since the `#region` keyword that is used to identify snippets can only be used inside of a razor code block, the language of the snippet will be changed from `razor` to `cs`, due to the current limitations of highlightjs for `.razor` files.
+
+##### Code block titles
+
+Add `title` to a fenced code block to show a name above the code, such as the file the code belongs in:
+
+````markdown
+```xml title="ServiceControl.exe.config"
+<appSettings>
+  <add key="ServiceControl/PersistenceType" value="SqlServer" />
+</appSettings>
+```
+````
+
+The title becomes an anchor, so the text can link to the code block: `[the configuration file](#servicecontrol-exe-config)`. The anchor is made from the title with the same rules as a heading anchor, without the parent headings. Use `id` to set a different anchor, for example when two code blocks on a page have the same title:
+
+````markdown
+```xml title="ServiceControl.exe.config" id="windows-sql-settings"
+```
+````
+
+Put the value of `title` and `id` in double quotes. The build checks links to these anchors like links to headings, and fails when two code blocks or tabs on a page get the same anchor. Mermaid diagrams ignore `title`.
+
+##### Added and removed lines
+
+End a line with `[!code ++]` or `[!code --]` to show it as added or removed. Put the marker in a comment, so the code is still highlighted correctly:
+
+````markdown
+```xml
+<appSettings>
+  <add key="ServiceControl/PersistenceType" value="RavenDB" /> <!-- [!code --] -->
+  <add key="ServiceControl/PersistenceType" value="SqlServer" /> <!-- [!code ++] -->
+</appSettings>
+```
+````
+
+The marker can use `//`, `#`, `--`, `;`, `'`, `/* */` or `<!-- -->` comments, or no comment at all. It must be lowercase and the last thing on the line. The rendered page does not show the markers, and the copy button copies the code without the removed lines.
+
+The markers also work in [snippets](#code-snippets). Use the comment syntax of the snippet's file, for example `// [!code ++]` in a `.cs` file or `<!-- [!code ++] -->` in a `.config` file.
 
 ##### Using comments
 
@@ -983,6 +1080,8 @@ produces these anchors:
 | Heading 2 | `#heading-2` |
 
 This means **reparenting a heading under a new `##` changes its anchor slug**, which will break existing external links. If you need to keep a stable anchor for backward compatibility, keep the heading at its original level in the hierarchy.
+
+[Tabs](#tabs) and [titled code blocks](#code-block-titles) also get anchors.
 
 ### Images
 
