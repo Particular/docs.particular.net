@@ -15,7 +15,7 @@ reviewed: 2026-12-08
 
 Hosting endpoints in Docker containers provides self-contained artifacts that can be deployed to multiple environments or managed by orchestration technologies such as [Kubernetes](https://kubernetes.io/docs/home/). Cloud providers, such as [AWS](/architecture/aws/compute.md#platform-as-a-service-containers) and [Azure](/architecture/azure/compute.md#platform-as-a-service-containers), also offer container hosting solutions.
 
-To create and host an endpoint in a Docker container, use the `dotnet new` template from the [ParticularTemplates package](/nservicebus/dotnet-templates/). The generated project includes all required endpoint setup infrastructure, along with everything needed to build and deploy a container image that hosts one endpoint.
+To create and host an endpoint in a Docker container, use the `dotnet new` template from the [ParticularTemplates package](/nservicebus/dotnet-templates/). The generated project includes all required endpoint setup infrastructure, along with everything needed to build and deploy a container that hosts one endpoint.
 
 ## Template overview
 
