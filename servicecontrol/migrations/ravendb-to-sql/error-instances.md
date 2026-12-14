@@ -183,15 +183,15 @@ Leave the Error container app as it is. The migration commands in steps 2 and 4 
      --parallelism 1 \
      --replica-completion-count 1 \
      --image particular/servicecontrol:{TAG} \
-     --secrets ravendb-connection=<RavenDB connection string> \
-               database-connection=<SQL connection string> \
-               body-connection=<Azure Storage connection string> \
+     --secrets "ravendb-connection=<RavenDB connection string>" \
+               "database-connection=<SQL connection string>" \
+               "body-connection=<Azure Storage connection string>" \
      --env-vars STORAGETYPE=SQLServer \
                 RAVENDB_CONNECTIONSTRING=secretref:ravendb-connection \
                 DATABASE_CONNECTIONSTRING=secretref:database-connection \
                 MESSAGEBODY_STORAGETYPE=AzureBlob \
                 MESSAGEBODY_AZURE_CONNECTIONSTRING=secretref:body-connection \
-     --args "--setup"
+     --args=--setup
    ```
 
    Add the Error container app's other environment variables and secrets, such as the transport settings and the license, to `--env-vars` and `--secrets`.
@@ -368,12 +368,27 @@ To run the command again, delete the Job first, then apply it again. Keep the lo
    az containerapp revision deactivate --name servicecontrol-error --resource-group <resource-group> --revision <revision>
    ```
 
+   Run the first command again. The instance is stopped when the command lists no active revision.
+
 1. [Turn off RavenDB document expiration](#step-4-copy-the-required-data-turn-off-ravendb-document-expiration-recommended) on the external RavenDB server.
-1. Change the job's arguments, and start it:
+1. Save the job's template to a file:
 
    ```shell
-   az containerapp job update --name servicecontrol-error-migration --resource-group <resource-group> --args "--start-data-migration" "--non-interactive"
-   az containerapp job start --name servicecontrol-error-migration --resource-group <resource-group>
+   az containerapp job show --name servicecontrol-error-migration --resource-group <resource-group> --query "properties.template" --output yaml > migration.yaml
+   ```
+
+1. In `migration.yaml`, replace the container's `args` with the migration arguments, and leave the rest unchanged. Keep each argument on its own line. If both are on one line, ServiceControl does not recognize them, and starts normally on the SQL database:
+
+   ```yaml
+   args:
+   - --start-data-migration
+   - --non-interactive
+   ```
+
+1. Start the job with the file:
+
+   ```shell
+   az containerapp job start --name servicecontrol-error-migration --resource-group <resource-group> --yaml migration.yaml
    ```
 
 1. Wait until the execution's status is `Succeeded`, which means exit code `0`: the required data is copied and verified. Continue with step 5:
@@ -383,6 +398,8 @@ To run the command again, delete the Job first, then apply it again. Keep the lo
    ```
 
    If it is `Failed`, the end of the job's console output in Log Analytics shows the cause.
+
+To run the command again, start the job with `--yaml migration.yaml` again. Without the file, the job runs setup.
 
 ### What the command does
 
@@ -413,7 +430,8 @@ After `--start-data-migration` exits with `0`, start the instance on SQL storage
 
   ```shell
   az containerapp secret set --name servicecontrol-error --resource-group <resource-group> \
-    --secrets database-connection=<SQL connection string> body-connection=<Azure Storage connection string>
+    --secrets "database-connection=<SQL connection string>" \
+              "body-connection=<Azure Storage connection string>"
   az containerapp update --name servicecontrol-error --resource-group <resource-group> \
     --set-env-vars STORAGETYPE=SQLServer \
                    DATABASE_CONNECTIONSTRING=secretref:database-connection \
