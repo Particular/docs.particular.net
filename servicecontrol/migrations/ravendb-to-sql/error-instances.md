@@ -1,7 +1,7 @@
 ---
 title: Migrating an Error instance from RavenDB to SQL storage
 summary: How to move the data of a ServiceControl Error instance from RavenDB to SQL Server or PostgreSQL
-reviewed: 2026-12-10
+reviewed: 2026-12-14
 component: ServiceControl
 related:
   - servicecontrol/migrations/ravendb-to-sql/error-instances-reference
@@ -75,7 +75,7 @@ Keep the instance running on RavenDB until the outage. Its configuration changes
 >
 > If the instance has started on the new database, do not delete the database. It holds the only copy of those messages; see [the SQL database already holds data](error-instances-reference.md#troubleshooting-the-sql-database-already-holds-data).
 
-### Windows
+#tab Windows
 
 The ServiceControl Management Utility and PowerShell cannot change the storage type of an existing instance. Instead, the changes below go into the `ServiceControl.exe.config` file in the instance's installation folder.
 
@@ -99,7 +99,7 @@ After, for example with SQL Server and file system body storage. Use the storage
 <add key="ServiceControl/MessageBody/FileSystem/StoragePath" value="C:\ProgramData\Particular\ServiceControl\Particular.ServiceControl\MessageBodies" />
 ```
 
-### Containers
+#tab Containers
 
 Leave the Error container as it is. Create an [environment file](https://docs.docker.com/reference/cli/docker/container/run/#env), for example `servicecontrol-sql.env`, with the Error container's environment variables and the changes below. The migration commands in steps 3 and 4 run as one-off containers with this file, and the Error container uses it from step 5.
 
@@ -131,7 +131,7 @@ Replace `{OPTIONS}` with the Error container's network and volume options. Use t
 - **Network:** the container must be on a network where it can reach RavenDB and the SQL database, for example `--network servicecontrol`. Container names such as `servicecontrol-db` cannot be reached from Docker's default network.
 - **Volumes:** include the Error container's volumes, for example one that holds a certificate. With file system body storage, also [mount the body storage volume](/servicecontrol/servicecontrol-instances/deployment/containers.md#volumes). Without it, the message bodies are lost when the one-off container is removed.
 
-### Kubernetes
+#tab Kubernetes
 
 Leave the Error Deployment as it is. The migration commands in steps 2 and 4 run as [Kubernetes Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/) with the new settings, and the Error Deployment uses them from step 5.
 
@@ -179,7 +179,7 @@ Leave the Error Deployment as it is. The migration commands in steps 2 and 4 run
 
    The Job's status is `Complete` when setup succeeded.
 
-### Azure Container Apps
+#tab Azure Container Apps
 
 Leave the Error container app as it is. The migration commands in steps 2 and 4 run as a [Container Apps job](https://learn.microsoft.com/en-us/azure/container-apps/jobs) with the new settings, and the Error container app uses them from step 5. The job must be in the same Container Apps environment as the Error container app, so that it reaches the same services.
 
@@ -228,13 +228,15 @@ Leave the Error container app as it is. The migration commands in steps 2 and 4 
 
    If it is `Failed`, read the job's console output in the `ContainerAppConsoleLogs_CL` table of the environment's [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/container-apps/log-monitoring).
 
+#end-tabs
+
 ## Step 3: Estimate the outage (optional)
 
 Run the migration command once, and answer `n` at "Start the copy?". It shows the configuration, runs the checks, and counts the rows of each required category, but writes no data to SQL. The only write is a test message body, which it deletes again, so the database can still be used afterwards. The instance is stopped only while the command runs.
 
 Use the row counts to plan the outage, and correct any failed check before the outage. Without this step, step 4 runs the same checks and counts before it copies. If a check fails there, nothing has been copied, and the instance can [go back to RavenDB](#going-back-to-ravendb) until the cause is corrected.
 
-### Windows
+#tab Windows
 
 1. Stop the instance.
 1. In `ServiceControl.exe.config`, make the changes prepared in [step 2](#step-2-prepare-the-sql-database-windows).
@@ -252,7 +254,7 @@ Use the row counts to plan the outage, and correct any failed check before the o
 
 1. Set `ServiceControl/StorageType` back to `RavenDB`, and start the instance. Leave the other new settings in place; RavenDB storage does not use them.
 
-### Containers
+#tab Containers
 
 1. Stop the Error container.
 1. Run the migration command as a one-off container, and answer `n` at "Start the copy?":
@@ -263,13 +265,15 @@ Use the row counts to plan the outage, and correct any failed check before the o
 
 1. Start the Error container again. Its own environment variables still use RavenDB.
 
-### Kubernetes
+#tab Kubernetes
 
 Skip this step. The answer `n` at "Start the copy?" needs a console, so the command cannot run as a Job here. With `--non-interactive`, it answers yes and starts the copy.
 
-### Azure Container Apps
+#tab Azure Container Apps
 
 Skip this step. The answer `n` at "Start the copy?" needs a console, so the command cannot run as a job here. With `--non-interactive`, it answers yes and starts the copy.
+
+#end-tabs
 
 ## Step 4: Copy the required data
 
@@ -281,14 +285,14 @@ Before the outage, give the instance time to send the [integration events](/serv
 
 RavenDB keeps deleting expired failed messages and event log entries while the data is copied. This can skip a message, or stop a category until it is retried. Turning off document expiration on the primary database makes the copy steadier. Starting the instance on RavenDB turns expiration on again, so do this after the instance is stopped for the outage, as the steps for each deployment below show.
 
-#### Embedded RavenDB
+#tab Embedded RavenDB
 
 1. Start the instance in [maintenance mode](/servicecontrol/storage/ravendb/accessing-database.md#windows-deployment-maintenance-mode), with the storage type still set to RavenDB. Maintenance mode does not turn expiration on again.
 1. In RavenDB Studio, [turn off document expiration](https://docs.ravendb.net/6.2/studio/database/settings/document-expiration) for the primary database.
 1. [Back up the RavenDB database](/servicecontrol/storage/ravendb/backup-sc-database.md#back-up).
 1. Stop maintenance mode.
 
-#### External RavenDB server
+#tab External RavenDB server
 
 This applies to the RavenDB container, RavenDB Cloud, and any other RavenDB server. The instance does not start in maintenance mode with an external database, and does not need to.
 
@@ -296,7 +300,11 @@ This applies to the RavenDB container, RavenDB Cloud, and any other RavenDB serv
 1. [Turn off document expiration](https://docs.ravendb.net/6.2/studio/database/settings/document-expiration) for the primary database.
 1. [Back up the RavenDB database](/servicecontrol/storage/ravendb/backup-sc-database.md#back-up).
 
-### Windows
+#end-tabs
+
+### Run the migration command
+
+#tab Windows
 
 1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md).
 1. [Turn off RavenDB document expiration](#step-4-copy-the-required-data-turn-off-ravendb-document-expiration-recommended).
@@ -317,7 +325,7 @@ This applies to the RavenDB container, RavenDB Cloud, and any other RavenDB serv
 
 Each run logs to its own file, `migration-<yyyy-MM-dd-HHmmss>.txt`, in the instance's log folder.
 
-### Containers
+#tab Containers
 
 1. Stop the Error container and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md).
 1. [Turn off RavenDB document expiration](#step-4-copy-the-required-data-turn-off-ravendb-document-expiration-recommended) on the external RavenDB server.
@@ -331,7 +339,7 @@ Each run logs to its own file, `migration-<yyyy-MM-dd-HHmmss>.txt`, in the insta
 
 The log goes to the console, so keep the console output.
 
-### Kubernetes
+#tab Kubernetes
 
 1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md) by [scaling their Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#scaling-a-deployment) to zero:
 
@@ -374,7 +382,7 @@ The log goes to the console, so keep the console output.
 
 To run the command again, delete the Job first, then apply it again. Keep the log of each run.
 
-### Azure Container Apps
+#tab Azure Container Apps
 
 1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md) by [deactivating their active revisions](https://learn.microsoft.com/en-us/azure/container-apps/revisions-manage#revision-deactivate). For the Error container app, find its active revision, and deactivate it:
 
@@ -415,6 +423,8 @@ To run the command again, delete the Job first, then apply it again. Keep the lo
    If it is `Failed`, the end of the job's console output in [Log Analytics](https://learn.microsoft.com/en-us/azure/container-apps/log-monitoring) shows the cause.
 
 To run the command again, start the job with `--yaml migration.yaml` again. Without the file, the job runs setup.
+
+#end-tabs
 
 ### What the command does
 
