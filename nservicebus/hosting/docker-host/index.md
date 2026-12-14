@@ -10,7 +10,7 @@ related:
 component: Templates
 isLearningPath: true
 versions: '[2,]'
-reviewed: 2026-05-05
+reviewed: 2026-12-08
 ---
 
 Hosting endpoints in Docker containers provides self-contained artifacts that can be deployed to multiple environments or managed by orchestration technologies such as [Kubernetes](https://kubernetes.io/docs/home/). Cloud providers, such as [AWS](/architecture/aws/compute.md#platform-as-a-service-containers) and [Azure](/architecture/azure/compute.md#platform-as-a-service-containers), also offer container hosting solutions.
