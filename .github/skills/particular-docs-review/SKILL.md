@@ -63,7 +63,7 @@ Review from the reader's perspective for that version, not the transition that c
 - Present the recommended API/pattern as the way to use it for that version
 - Avoid framing the recommended path as one more choice unless there are supported alternatives for new work
 - Move migration details, obsolete APIs, and compatibility notes to upgrade guides when they help existing users move forward
-- Use versioned partials or callout boxes for older-supported-version notes in library docs; product docs (ServiceControl, ServicePulse) state version differences inline, see `AGENTS.md`
+- Use versioned partials or callout boxes for older-supported-version notes in library docs; product docs (ServiceControl, ServicePulse) state version differences inline and with a `chip:` line under setting headings, see `AGENTS.md` and [Chips](#chips)
 - Upgrade guides follow the pattern in `AGENTS.md`: what changed, who must act, and before/after examples
 - In library docs, each major has one view. Describe the latest minor of that major and name the version in the text for minor features ("In version 9.2 and later, ..."), including the earlier default when a minor changes one
 - Content useful only while old minor is supported should not dominate newer major version pages
@@ -137,7 +137,7 @@ Content that only applies to unsupported versions is obsolete, even if it is acc
 
 **Source:** `nservicebus/upgrades/supported-versions.json` lists the supported minors per NuGet package; `Mainstream` and `Extended` both count as supported. It is generated; never edit it. End dates are in `supported-versions-nservicebus.include.md` and `supported-versions-downstreams.include.md` in the same folder. `all-versions.include.md` also lists unsupported versions, so don't use it as the source.
 
-**Map the page to a package** via its frontmatter `component:` in `components/nugetAlias.txt` (for example `Rabbit: NServiceBus.RabbitMQ`); partial file names use the same alias. Pages without `component:` have no version dropdown; check their version mentions against the package they name.
+**Map the page to a package** via its frontmatter `component:` in `components/nugetAlias.txt` (for example `Rabbit: NServiceBus.RabbitMQ`); partial file names use the same alias. Pages without `component:` have no version dropdown; check their version mentions against the package they name. For ServiceControl pages, `servicecontrol/upgrades/supported-versions.md` lists the supported versions. Only the latest ServicePulse version is supported (`servicepulse/support-policy.md`); report obsolete ServicePulse version content instead of removing it.
 
 ```bash
 # Output can run into the next package; stop at this package's closing `]`
@@ -189,6 +189,54 @@ ATX headers (`## Header`). Blank line before/after headers. Use `-` for lists, n
 
 ---
 
+# Docs Engine Features
+
+The docs engine supports heading chips, tabs, code block titles, and added/removed line markers. `README.md` is the reference for their syntax: "Chips on a heading", "Tabs", "Code block titles", and "Added and removed lines". `servicecontrol/migrations/ravendb-to-sql/error-instances.md` uses tabs, titles, and markers together. A construct that fails the build is a critical issue; the other checks below are improvements.
+
+## Chips
+
+A `chip:` line directly under a heading shows a short label on that heading, on any page. Use it for a fact a reader scanning the headings needs, most often the version that added the feature, setting, or API under that heading: `chip: Added in version 7.0.0`. `chip[kind]:` colors the chip with the alert kinds; a chip without a kind is blue, like `note`.
+
+- Build failures: no blank line before or after the line, a `chip:` line that follows anything other than the heading or another `chip:` line, a missing colon, an empty label, or a kind other than `note`, `tip`, `important`, `warning`, or `caution`
+- Not checked by the build: keep the label a short fact, not a sentence. Write versions as `X.Y.Z`, and a range with the earlier version first: `chip: Added in versions 5.4.0 to 6.4.0`. A ranged chip marks something later versions no longer use; the page must say what replaced it
+- Pick the kind by meaning, the same way as an alert: `warning` and `caution` only for risk, not for emphasis
+- Replace an `_Added in version X_` or `**Added in version X**` line that sits directly under a heading with a chip. A version named inside a paragraph stays in the text
+- Library docs still use partials and `#if-version` for differences between majors. Inside a major's view, a chip on the heading of a minor feature names the minor that added it (`chip: Added in version 10.3.0`); when a minor changes a default, the text still states the earlier default. Product docs (ServiceControl, ServicePulse) have no version selector, so chips carry all their per-setting versions, as `AGENTS.md` describes
+- Check chip versions against the supported versions of the package or product the page documents, like any other version qualifier (see [Supported Versions](#supported-versions)). A chip that every supported version already meets is obsolete: remove it
+- A line that says a heading applies to one option only stays an italic line, as `AGENTS.md` describes (`_Applies only to RavenDB storage_`)
+- A chip does not change the heading's anchor, and the table of contents leaves it out
+- A chip line works in an include that starts with the heading. Review the chip as part of the page it renders on
+
+## Tabs
+
+`#tab Label` starts a tab and `#end-tabs` closes the group. Use tabs when one step has different instructions per platform or option (Windows and containers, for example), instead of repeating the step under separate sub-headings. Each tab follows the `AGENTS.md` rules for content that differs by option: it is complete on its own, with its own example, and does not describe its option as changes to another tab.
+
+- Build failures: a group with one tab, a tab without a label, duplicate labels in a group, a missing or unmatched `#end-tabs`, or two tabs on a page with the same anchor
+- Each directive sits on its own line with a blank line before and after. Inside a list item, the directives and tab content are indented to the item's content
+- Groups switch together only when they have the same set of labels. Flag groups on one page that name the same options differently, such as `Windows` in one group and `Windows service` in another
+- A line starting with `#tab ` or `#end-tabs` is a directive even inside a code block. Flag code examples that contain such a line
+- A tab's anchor is the anchor of the heading above it plus the label (`#stop-the-instance-windows`), the same as a `### Windows` sub-heading directly under `## Stop the instance`. Converting sub-headings that sit directly under that heading keeps their anchors; check inbound links when they sit deeper (see [Anchor Stability](#anchor-stability))
+- Suggest converting repeated per-platform sub-headings to tabs under Suggestions; do not restructure a page into tabs in a review unless asked
+
+## Code block titles
+
+`title="..."` on a code fence shows a name above the code, usually the file it belongs in: `` ```xml title="ServiceControl.exe.config" ``. The title becomes an anchor made from the title alone, without parent headings, and `id="..."` overrides it.
+
+- Use a title when the reader must know which file the code goes in, rather than naming the file only in the surrounding prose
+- Both values are in double quotes. Two code blocks with the same title on one page need an `id` on one of them, or the build fails
+- Links to `#title-anchor` are checked like heading links. Prefer linking to the titled block over describing where it is
+
+## Added and removed lines
+
+`[!code ++]` or `[!code --]` at the end of a line shows it as added or removed. Use them when the reader changes an existing file and the change sits among lines that stay the same.
+
+- The marker is lowercase, the last thing on the line, and inside the comment syntax of the fence language (`<!-- [!code ++] -->` in XML, `# [!code ++]` in shell, env, and YAML, `// [!code ++]` in C#), so highlighting stays correct
+- The copy button drops removed lines, so the code without the `--` lines must be the complete, valid result. Check this the same way as any other code sample
+- Markers also work in snippets; review them there with the snippet's file syntax
+- Upgrade guides keep the `Before (version 6):` and `After (version 7):` examples that `AGENTS.md` asks for
+
+---
+
 # Content Quality Checks
 
 Verify: API signatures correct, config syntax valid, versions current, deprecated APIs removed/marked, namespaces/packages correct.
@@ -225,6 +273,8 @@ curl -sIL -o /dev/null -w '%{http_code} %{url_effective}\n' "URL"
 # Anchor Stability
 
 Docs engine generates anchors from heading stack. New H2 resets the stack; sub-headings append. Reparenting a heading under a new H2 changes its slug and breaks external links. When restructuring, keep headings at original level or verify cross-page links.
+
+Tabs and titled code blocks also get anchors (see [Docs Engine Features](#docs-engine-features)). Renaming a tab label, code block title, or `id` changes its anchor the same way renaming a heading does.
 
 ---
 
@@ -276,4 +326,4 @@ If `dotnet` is missing, the restore fails, or the Particular feed (`f.feedz.io`)
 
 If stale generated files cause failures, ask before running `git clean -dxf`; it deletes all untracked files.
 
-`dotnet docstool test` passing is necessary but not sufficient — it does not validate external links or content quality. Link validation and content review must be done manually.
+`dotnet docstool test` passing is necessary but not sufficient — it does not validate external links or content quality. Link validation and content review must be done manually. It also does not check chip labels, tab content, or whether code without its removed lines is valid; see [Docs Engine Features](#docs-engine-features).
