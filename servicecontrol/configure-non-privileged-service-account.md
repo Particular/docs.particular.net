@@ -65,6 +65,8 @@ Instances using an embedded RavenDB database also require:
 
 ### SQL Server and PostgreSQL storage
 
+chip: Added in version 7.0
+
 From ServiceControl 7, instances using SQL Server or PostgreSQL storage do not use a local database path or volume. Access to the database is controlled by the database connection string and database permissions.
 
 Error and Audit instances using [file system message body storage](/servicecontrol/storage/external-body/file.md) also require the following rights on the [body storage path](/servicecontrol/storage/external-body/file.md#required-settings-servicecontrolmessagebodyfilesystemstoragepath):
