@@ -89,7 +89,7 @@ The CloudEvent [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevent
 > [!WARNING]
 > The CloudEvents specification requires only the combination of [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1) and `id` to be unique, so two producers can send different events with the same `id`, for example, when they use a counter or a business key as the `id`. NServiceBus expects message identities to be globally unique and uses the `id` field as the message identity. Therefore, **the CloudEvent `id` field must be globally unique**. If your system needs non-unique `id` values, let us know [here](https://github.com/Particular/NServiceBus.Envelope.CloudEvents/issues/189).
 
-If the receiving endpoint observes messages with duplicated identities, the following may be affected:
+Messages that share an identity have these effects:
 
 - When the Outbox is enabled and the endpoint receives an event whose CloudEvent `id` field matches an event from a different `source` that it has already processed, then the second event's message handlers do not run, the transport acknowledges the second message, and the second message is not audited. The only log entry is `Outbox duplicate detected` at the Info level.
 - When the Outbox is disabled, auditing is enabled, and the same endpoint processes two different events with the same CloudEvent `id` field, then ServicePulse shows only one of the two messages, and its details can show the body of the other message.
