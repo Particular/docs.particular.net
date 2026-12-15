@@ -91,9 +91,9 @@ The CloudEvent [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevent
 
 Messages that share an identity have these effects:
 
-- When the Outbox is enabled and the endpoint receives an event whose CloudEvent `id` matches an event from a different `source` that it has already processed, then the second event's message handlers do not run, the transport acknowledges the second message, and the second message is not audited. The only log entry is `Outbox duplicate detected` at the Info level.
-- When the Outbox is disabled, auditing is enabled, and the same endpoint processes two different events with the same CloudEvent `id`, then ServicePulse shows only one of the two messages, and its details can show the body of the other message.
-- When the endpoint receives two failing messages with the same native message identity, then ServiceControl will only show the second message. The first message will not be shown.
+- With the Outbox enabled, an endpoint can receive an event whose CloudEvent `id` matches an already processed event from a different `source`. The second event's message handlers do not run, the transport acknowledges the second message, and the second message is not audited. The only log entry is `Outbox duplicate detected` at the Info level.
+- With the Outbox disabled and auditing enabled, the same endpoint can process two different events with the same CloudEvent `id`. ServicePulse then shows only one of the two messages, and its details can show the body of the other message.
+- An endpoint can receive two failing messages with the same native message identity. ServiceControl then shows only the second message.
 
 ## Metrics and logging
 
