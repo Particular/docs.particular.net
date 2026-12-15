@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/QueryTimeoutInSeconds
 
-_Added in version 6.20.0_
+chip: Added in version 6.20.0
 
 Configures the maximum duration, in seconds, that an audit message query (for example, a message search or a conversation lookup issued by ServicePulse) is allowed to run before it is cancelled. This prevents long-running queries from consuming resources. With RavenDB, queries over very large data sets can consume large amounts of temporary disk space. Values larger than one hour fall back to the default.
 

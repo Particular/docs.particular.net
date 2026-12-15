@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/S3/Region
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The AWS region containing the S3 bucket. When this setting is not specified, the AWS SDK resolves the region from its default configuration chain.
 

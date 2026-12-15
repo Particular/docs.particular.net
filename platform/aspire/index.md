@@ -48,6 +48,7 @@ If you are using the Particular Service Platform with Aspire today and would lik
 | [Azure Queue Storage](/transports/azure-storage-queues/) | Not yet supported            |
 | [PostgreSQL](/transports/postgresql/)                     | Not yet supported            |
 | [IBM MQ](/transports/ibmmq/)                              | Not yet supported            |
+| [Google Pub/Sub](/transports/google-pub-sub/)             | Not yet supported            |
 
 ### ServiceControl database
 

@@ -1,6 +1,6 @@
 ### ServiceControl/Https.RedirectHttpToHttps
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Redirects HTTP requests to HTTPS. This is intended for use with a reverse proxy that handles both HTTP and HTTPS traffic.
 

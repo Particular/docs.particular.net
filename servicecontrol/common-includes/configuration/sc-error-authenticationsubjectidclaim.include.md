@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.SubjectIdClaim
 
-_Added in version 6.18.0_
+chip: Added in version 6.18.0
 
 The token claim used as the stable user identifier in the [authorization audit log](/servicecontrol/security/configuration/authorization.md#authorization-audit-log). Requests are rejected if this claim is missing from the token.
 

@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.RequireHttpsMetadata
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether HTTPS is required when retrieving metadata from the authority.
 

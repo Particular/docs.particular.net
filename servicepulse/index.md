@@ -20,7 +20,7 @@ ServicePulse uses information provided by ServiceControl. To use ServicePulse, f
   - For message flow visualization and viewing successful messages, one or more [audit instances](/servicecontrol/audit-instances/) are required.
   - For monitoring throughput and other metrics, a [monitoring instance](/servicecontrol/monitoring-instances/) is required.
 
-[ServiceControl version 6.13 and above include integrated ServicePulse](/servicecontrol/servicecontrol-instances/integrated-servicepulse.md).
+ServiceControl version 6.13 and above include [integrated ServicePulse](/servicecontrol/servicecontrol-instances/integrated-servicepulse.md), which is the recommended way to run ServicePulse. It is hosted by the ServiceControl Error instance and upgraded with it, so it needs no separate installation, upgrade, or configuration.
 
 ## Relationship between ServicePulse, ServiceControl, Monitoring, and Endpoints
 

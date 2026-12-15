@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/AuditIngestionBatchSize
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The maximum number of messages in each ingestion batch. If not set, the default is [`MaximumConcurrencyLevel`](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditmaximumconcurrencylevel) divided by the resolved [number of writers](/servicecontrol/audit-instances/configuration.md#performance-tuning-servicecontrol-auditauditingestionmaxparallelwriters).
 

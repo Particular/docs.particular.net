@@ -1,6 +1,6 @@
 ### LicensingComponent/AmazonSQS/AccessKey
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The AWS Access Key ID to use to discover queue names and gather per-queue metrics.
 

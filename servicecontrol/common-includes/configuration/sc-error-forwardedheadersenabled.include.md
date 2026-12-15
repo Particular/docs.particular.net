@@ -1,6 +1,6 @@
 ### ServiceControl/ForwardedHeaders.Enabled
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Enables processing of forwarded headers (X-Forwarded-For, X-Forwarded-Proto, etc.).
 

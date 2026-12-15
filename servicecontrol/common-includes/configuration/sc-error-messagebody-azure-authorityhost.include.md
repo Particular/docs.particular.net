@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/Azure/AuthorityHost
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The Microsoft Entra authority host URI used for managed identity authentication in sovereign clouds. When this setting is not specified, the Azure SDK uses the `AZURE_AUTHORITY_HOST` environment variable or its default authority host.
 

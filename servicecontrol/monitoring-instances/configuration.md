@@ -75,7 +75,7 @@ _Not applicable to container deployments. Containers always expose port `33633`.
 
 ### Monitoring/ShutdownTimeout
 
-_Added in version 6.5.0_
+chip: Added in version 6.5.0
 
 The maximum allowed time for the process to complete the shutdown.
 
@@ -97,7 +97,7 @@ These settings configure [authentication using OAuth 2.0 and OpenID Connect](/se
 
 ### Monitoring/Authentication.Enabled
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Enables or disables authentication. This is a **Global switch** and all other authentication settings are ignored unless this is `true`.
 
@@ -113,7 +113,7 @@ Enables or disables authentication. This is a **Global switch** and all other au
 
 ### Monitoring/Authentication.Authority
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The URL of the OpenID Connect authority (identity provider) used to authenticate tokens.
 
@@ -129,7 +129,7 @@ The URL of the OpenID Connect authority (identity provider) used to authenticate
 
 ### Monitoring/Authentication.Audience
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The expected audience value in the JWT token is typically the API's application ID or URI.
 
@@ -145,7 +145,7 @@ The expected audience value in the JWT token is typically the API's application 
 
 ### Monitoring/Authentication.ValidateIssuer
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether the token issuer is validated against the authority.
 
@@ -161,7 +161,7 @@ Controls whether the token issuer is validated against the authority.
 
 ### Monitoring/Authentication.ValidateAudience
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether the token audience is validated.
 
@@ -177,7 +177,7 @@ Controls whether the token audience is validated.
 
 ### Monitoring/Authentication.ValidateLifetime
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether the token expiration is validated.
 
@@ -193,7 +193,7 @@ Controls whether the token expiration is validated.
 
 ### Monitoring/Authentication.ValidateIssuerSigningKey
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether the token signing key is validated.
 
@@ -209,7 +209,7 @@ Controls whether the token signing key is validated.
 
 ### Monitoring/Authentication.RequireHttpsMetadata
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether HTTPS is required when retrieving metadata from the authority.
 
@@ -228,7 +228,7 @@ Controls whether HTTPS is required when retrieving metadata from the authority.
 
 ### Monitoring/Authentication.RoleBasedAuthorizationEnabled
 
-_Added in version 6.18.0_
+chip: Added in version 6.18.0
 
 Enables [role-based access control](/servicecontrol/security/configuration/authorization.md) on the Monitoring instance. When `false`, every authenticated user is granted every permission. Requires `Authentication.Enabled` to be `true`; the instance refuses to start if this is enabled while authentication is disabled.
 
@@ -244,7 +244,7 @@ Enables [role-based access control](/servicecontrol/security/configuration/autho
 
 ### Monitoring/Authentication.RolesClaim
 
-_Added in version 6.18.0_
+chip: Added in version 6.18.0
 
 The token claim from which user roles are read. Supports a flat claim name or a dotted path into a nested JSON object claim. See [reading roles from the token](/servicecontrol/security/configuration/authorization.md#reading-roles-from-the-token).
 
@@ -260,7 +260,7 @@ The token claim from which user roles are read. Supports a flat claim name or a 
 
 ### Monitoring/Authentication.SubjectIdClaim
 
-_Added in version 6.18.0_
+chip: Added in version 6.18.0
 
 The token claim used as the stable user identifier in the [authorization audit log](/servicecontrol/security/configuration/authorization.md#authorization-audit-log). Requests are rejected if this claim is missing from the token.
 
@@ -276,7 +276,7 @@ The token claim used as the stable user identifier in the [authorization audit l
 
 ### Monitoring/Authentication.SubjectNameClaim
 
-_Added in version 6.18.0_
+chip: Added in version 6.18.0
 
 The token claim used as the human-readable display name in the [authorization audit log](/servicecontrol/security/configuration/authorization.md#authorization-audit-log). Requests are rejected if this claim is missing from the token.
 
@@ -296,7 +296,7 @@ These settings configure HTTPS. Refer to the [hosting and security guide](/servi
 
 ### Monitoring/Https.Enabled
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Enables Kestrel HTTPS with a certificate.
 
@@ -312,7 +312,7 @@ Enables Kestrel HTTPS with a certificate.
 
 ### Monitoring/Https.CertificatePath
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The path to the PFX or PEM certificate file.
 
@@ -328,7 +328,7 @@ The path to the PFX or PEM certificate file.
 
 ### Monitoring/Https.CertificatePassword
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The password for the certificate file, if required.
 
@@ -344,7 +344,7 @@ The password for the certificate file, if required.
 
 ### Monitoring/Https.RedirectHttpToHttps
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Redirects HTTP requests to HTTPS. This is intended for use with a reverse proxy that handles both HTTP and HTTPS traffic.
 
@@ -363,7 +363,7 @@ Redirects HTTP requests to HTTPS. This is intended for use with a reverse proxy 
 
 ### Monitoring/Https.Port
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The HTTPS port to use in redirect URLs. Required when `RedirectHttpToHttps` is enabled in reverse proxy scenarios.
 
@@ -379,7 +379,7 @@ The HTTPS port to use in redirect URLs. Required when `RedirectHttpToHttps` is e
 
 ### Monitoring/Https.EnableHsts
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Enables HTTP Strict Transport Security (HSTS).
 
@@ -398,7 +398,7 @@ Enables HTTP Strict Transport Security (HSTS).
 
 ### Monitoring/Https.HstsMaxAgeSeconds
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The max-age value in seconds for the HSTS header.
 
@@ -414,7 +414,7 @@ The max-age value in seconds for the HSTS header.
 
 ### Monitoring/Https.HstsIncludeSubDomains
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Includes subdomains in the HSTS policy.
 
@@ -434,7 +434,7 @@ These settings configure forwarded headers for reverse proxy scenarios. Refer to
 
 ### Monitoring/ForwardedHeaders.Enabled
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Enables processing of forwarded headers (X-Forwarded-For, X-Forwarded-Proto, etc.).
 
@@ -450,7 +450,7 @@ Enables processing of forwarded headers (X-Forwarded-For, X-Forwarded-Proto, etc
 
 ### Monitoring/ForwardedHeaders.TrustAllProxies
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Trusts forwarded headers from any source. Set to `false` when using `KnownProxies` or `KnownNetworks`.
 
@@ -469,7 +469,7 @@ Trusts forwarded headers from any source. Set to `false` when using `KnownProxie
 
 ### Monitoring/ForwardedHeaders.KnownProxies
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 A comma-separated list of trusted proxy IP addresses, e.g. `127.0.0.1`
 
@@ -485,7 +485,7 @@ A comma-separated list of trusted proxy IP addresses, e.g. `127.0.0.1`
 
 ### Monitoring/ForwardedHeaders.KnownNetworks
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 A comma-separated list of trusted CIDR network ranges, e.g. `10.0.0.0/8,172.16.0.0/12`
 
@@ -505,7 +505,7 @@ These settings configure Cross-Origin Resource Sharing (CORS). Refer to the [hos
 
 ### Monitoring/Cors.AllowAnyOrigin
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Allows requests from any origin.
 
@@ -524,7 +524,7 @@ Allows requests from any origin.
 
 ### Monitoring/Cors.AllowedOrigins
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 A comma-separated list of allowed origins, e.g. `https://servicepulse.example.com,https://admin.example.com`
 

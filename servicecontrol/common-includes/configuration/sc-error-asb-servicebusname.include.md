@@ -1,6 +1,6 @@
 ### LicensingComponent/ASB/ServiceBusName
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The Azure ServiceBus name.
 
