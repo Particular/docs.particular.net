@@ -26,7 +26,7 @@ To run the sample, ensure you have:
   - Server: Windows Server 2016 or later
 
 > [!NOTE]
-> Particular Service Platform can be deployed using [Linux containers](/platform/containers). This specific sample uses Windows.
+> Particular Service Platform can be deployed using [Linux containers](/platform/containers.md). This specific sample uses Windows.
 
 ## How to run the sample
 
