@@ -616,14 +616,14 @@ A `chip:` line shows a short label as a chip on the heading above it. Use it for
 ```markdown
 ### ServiceControl/Database/Schema
 
-chip: Added in version 7.0
+chip: Added in version 7.0.0
 
 The schema that contains the Error instance tables.
 ```
 
 For a setting that later versions no longer use, give the range of versions that use it, such as `chip: Added in versions 5.4.0 to 6.4.0`. Explain on the page what replaced the setting.
 
-To color a chip, add a kind: `chip[caution]: Applies only to RavenDB storage`. The kinds are `note`, `tip`, `important`, `warning`, and `caution`, the same names as the alert kinds. A chip without a kind is blue, the same as `note`.
+To color a chip, add a kind: `chip[warning]: Applies only to RavenDB storage`. The kinds are `note`, `tip`, `important`, `warning`, and `caution`, the same names as the alert kinds. A chip without a kind is blue, the same as `note`.
 
 * Put each line directly under the heading, with a blank line before and after it. Without the blank lines, the line joins the paragraph next to it and the build fails.
 * A heading can have several chips. Put each `chip:` line directly under the heading or under the previous `chip:` line. The build fails if a `chip:` line follows anything else.

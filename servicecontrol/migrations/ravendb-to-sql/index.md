@@ -31,7 +31,7 @@ Until the old instance is decommissioned, the Error instance queries both Audit 
 
 ## Error instances
 
-chip: From ServiceControl 7.1
+chip: Added in version 7.1.0
 
 An Error instance can move its data from RavenDB to SQL storage. The instance is switched in place and keeps its name, queues, and configuration. The data the instance needs to start is copied during a short outage, and the rest is copied in the background after the instance has started on SQL storage.
 
