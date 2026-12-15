@@ -2,7 +2,7 @@
 
 chip: Added in version 4.17.0
 
-chip[warning]: Applies only to RavenDB storage
+chip[warning]: RavenDB only
 
 Use this setting to configure whether the bodies of processed messages should be full-text indexed for searching.
 

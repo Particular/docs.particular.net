@@ -1,6 +1,6 @@
 ### ServiceControl/EnableFullTextSearchOnBodies
 
-chip[warning]: Applies only to RavenDB storage
+chip[warning]: RavenDB only
 
 Use this setting to configure whether the bodies of processed error messages should be full-text indexed for searching.
 

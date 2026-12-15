@@ -1,6 +1,6 @@
 ### ServiceControl/DatabaseMaintenancePort
 
-chip[warning]: Applies only to RavenDB storage
+chip[warning]: RavenDB only
 
 The port to expose the RavenDB database.
 

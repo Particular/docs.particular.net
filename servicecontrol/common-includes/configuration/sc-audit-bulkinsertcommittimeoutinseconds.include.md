@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/BulkInsertCommitTimeoutInSeconds
 
-chip[warning]: Applies only to RavenDB storage
+chip[warning]: RavenDB only
 
 Configures the maximum duration, in seconds, for processing a batch of audited messages.
 

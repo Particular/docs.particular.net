@@ -1,6 +1,6 @@
 ### ServiceControl/MaintenanceMode
 
-chip[warning]: Applies only to RavenDB storage
+chip[warning]: RavenDB only
 
 Run a RavenDB-backed [ServiceControl Error instance in maintenance mode](/servicecontrol/storage/ravendb/accessing-database.md) to perform database maintenance.
 

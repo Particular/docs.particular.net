@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/RavenDBLogLevel
 
-chip[warning]: Applies only to RavenDB storage
+chip[warning]: RavenDB only
 
 Controls the LogLevel of the RavenDB logs.
 

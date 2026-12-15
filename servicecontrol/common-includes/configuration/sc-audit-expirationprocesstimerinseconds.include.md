@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/ExpirationProcessTimerInSeconds
 
-chip[warning]: Applies only to RavenDB storage
+chip[warning]: RavenDB only
 
 The number of seconds to wait between checking for expired messages.
 
