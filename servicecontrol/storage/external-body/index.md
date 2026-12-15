@@ -1,7 +1,7 @@
 ---
 title: External Message Body Storage
 summary: Choose and configure external message body storage for SQL-backed ServiceControl Error and Audit instances.
-reviewed: 2026-10-29
+reviewed: 2026-12-11
 component: ServiceControl
 ---
 
@@ -18,6 +18,8 @@ Choose one provider per instance and follow its configuration guide.
 | File system | `FileSystem` | A durable directory accessible to the instance | [Configure file system storage](/servicecontrol/storage/external-body/file.md) |
 | Azure Blob Storage | `AzureBlob` | An Azure Storage account and credentials | [Configure Azure Blob Storage](/servicecontrol/storage/external-body/azure-blob.md) |
 | Amazon S3 | `S3` | An S3 bucket and credentials | [Configure Amazon S3 storage](/servicecontrol/storage/external-body/amazon-s3.md) |
+
+There is no Google Cloud Storage provider. On Google Cloud, use the file system provider with a durable directory that the instance can reach, or use Azure Blob Storage or Amazon S3.
 
 Configure the body store alongside [SQL Server](/servicecontrol/storage/sqlserver/) or [PostgreSQL](/servicecontrol/storage/postgresql/) storage. Use the same settings during setup and normal operation. Error instance settings use the `ServiceControl/` prefix, and Audit instance settings use the `ServiceControl.Audit/` prefix. The ServiceControl Management Utility configures file system body storage for Error and Audit instances, in the **MESSAGE BODY PATH** of each instance. The PowerShell module configures any of these stores; see [deploying an Error instance](/servicecontrol/servicecontrol-instances/deployment/powershell.md) and [deploying an Audit instance](/servicecontrol/audit-instances/deployment/powershell.md) with PowerShell.
 

@@ -2,7 +2,7 @@
 title: Usage Reporting Setup
 summary: How to set up ServicePulse for usage reporting
 component: ServicePulse
-reviewed: 2026-10-09
+reviewed: 2026-12-08
 related:
   - servicepulse/usage-reporting-with-servicepulse
 redirects:
@@ -228,7 +228,7 @@ Azure Queue Storage does not support native querying of metrics. Use [audit and 
 
 ### Google Pub/Sub
 
-ServiceControl does not collect usage data directly from Google Pub/Sub. Use [audit and monitoring data](#audit-and-monitoring-data) instead.
+ServiceControl does not query Google Pub/Sub for usage. Use [audit and monitoring data](#audit-and-monitoring-data) instead.
 
 ## Audit and monitoring data
 

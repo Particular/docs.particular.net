@@ -1,7 +1,7 @@
 ---
 title: ServiceControl Queues
 summary: A breakdown of all of the queues required by each ServiceControl instance
-reviewed: 2026-10-07
+reviewed: 2026-12-08
 component: ServiceControl
 ---
 
@@ -23,6 +23,7 @@ These queues can also be manually created before deploying a ServiceControl inst
 - [MSMQ](/transports/msmq/operations-scripting.md#create-queues)
 - [RabbitMQ](/transports/rabbitmq/operations-scripting.md#endpoint-create)
 - [Amazon SQS](/transports/sqs/operations-scripting.md)
+- [Google Pub/Sub](/transports/google-pub-sub/operations-scripting.md#provisioning-without-installers): each queue is a topic and a subscription with the same ID
 
 If queues are manually created, queue creation can be skipped during setup.
 

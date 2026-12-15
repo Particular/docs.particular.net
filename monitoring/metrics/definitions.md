@@ -1,7 +1,7 @@
 ---
 title: Metric definitions
 summary: Detailed definitions of NServiceBus metrics for endpoint monitoring, including processing, failures, retries, and queue length
-reviewed: 2025-07-18
+reviewed: 2026-12-08
 redirects:
   - nservicebus/operations/metrics
 related:
@@ -96,6 +96,8 @@ As load on a system increases, this can be a good metric to monitor for [scaling
 
 > [!NOTE]
 > The queue length metric is measured centrally by the [ServiceControl Monitoring instance](/servicecontrol/monitoring-instances) for all transports except MSMQ, which uses a [custom plugin installed at the endpoint](/monitoring/metrics/msmq-queue-length.md). As a result, the NServiceBus.Metrics package does not contain a probe for this metric.
+>
+> The Monitoring instance does not report queue length for [Google Pub/Sub](/servicecontrol/transports.md#google-pubsub). The backlog of each subscription is available in Cloud Monitoring as `pubsub.googleapis.com/subscription/num_undelivered_messages`.
 
 ### Transactional Session metrics
 

@@ -1,7 +1,7 @@
 ---
 title: Platform Releases
 summary: Links to current and previous releases as well as release notes for the Particular Service Platform applications
-reviewed: 2025-11-26
+reviewed: 2026-12-08
 ---
 
 ## Applications and tools
@@ -27,6 +27,7 @@ The Particular Service Platform source code, current and previous releases, and 
 |**Azure Queue Storage** | [Releases](https://github.com/Particular/NServiceBus.AzureStorageQueues/tags)| [Release Notes](https://github.com/Particular/NServiceBus.AzureStorageQueues/releases)
 |**MSMQ**|[Releases](https://github.com/Particular/NServiceBus.Transport.Msmq/tags)| [Release Notes](https://github.com/Particular/NServiceBus.Transport.Msmq/releases)
 |**Amazon SQS**| [Releases](https://github.com/Particular/NServiceBus.AmazonSQS/tags)| [Release Notes](https://github.com/Particular/NServiceBus.AmazonSQS/releases)
+|**Google Pub/Sub**| [Releases](https://github.com/Particular/NServiceBus.Transport.GooglePubSub/tags)| [Release Notes](https://github.com/Particular/NServiceBus.Transport.GooglePubSub/releases)
 
 ## NServiceBus persisters
 
