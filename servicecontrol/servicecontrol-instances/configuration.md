@@ -174,6 +174,12 @@ include: sc-error-database-schema
 
 include: sc-error-database-commandtimeout
 
+
+include: sc-error-migration-haltthresholdpercent
+
+
+include: sc-error-migration-haltthresholdminimum
+
 ## Message body storage
 
 SQL Server and PostgreSQL storage keep message bodies that are binary, or larger than [`ServiceControl/MaxBodySizeToStore`](#message-body-storage-servicecontrolmaxbodysizetostore), in an [external message body store](/servicecontrol/storage/external-body/): the file system, Azure Blob Storage, or Amazon S3. RavenDB storage does not use these settings.
