@@ -72,7 +72,7 @@ Press `e` to send a message that will error.
 
 Before running the containers, ensure you're using the latest version of each image by executing the following command:
 
-```shell
+```bash
 docker compose pull
 ```
 
@@ -82,7 +82,7 @@ This command checks for any updates to the images specified in the `docker-compo
 
 After pulling the latest images, modify the `env/service-platform-error.env` and `env/service-platform-audit.env` environment files, if necessary, and then start up the containers using:
 
-```shell
+```bash
 docker compose up -d
 ```
 

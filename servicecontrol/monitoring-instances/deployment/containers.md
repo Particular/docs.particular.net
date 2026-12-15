@@ -6,7 +6,7 @@ component: ServiceControl
 
 ServiceControl Monitoring instances are deployed using the [`particular/servicecontrol-monitoring` image](https://hub.docker.com/r/particular/servicecontrol-monitoring), as shown in this minimal example using `docker run`, assuming a RabbitMQ container named `rabbitmq`:
 
-```shell
+```bash
 docker run -d --name monitoring -p 33633:33633 \
     -e TRANSPORTTYPE=RabbitMQ.QuorumConventionalRouting \
     -e CONNECTIONSTRING="host=rabbitmq" \
@@ -23,7 +23,7 @@ include: servicecontrol-container-setup-explanation
 
 include: servicecontrol-container-skip-queue-creation
 
-```shell
+```bash
 # Using docker run
 docker run --rm {OPTIONS} particular/servicecontrol-monitoring --setup --skip-queue-creation
 ```

@@ -86,7 +86,7 @@ For other body store settings and authentication methods, see [external message 
 
 Run setup once with the Error instance configuration, then start the Error instance and the workers. Replace `{version}` with the ServiceControl version to deploy, and use the same version for every process.
 
-```shell
+```bash
 docker run --rm --env-file error.env particular/servicecontrol:{version} --setup
 
 docker run -d --name servicecontrol --env-file error.env -p 33333:33333 \

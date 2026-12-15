@@ -652,7 +652,7 @@ Stop-Service -Name Particular.ServiceControl
 
 Stop the container:
 
-```shell
+```bash
 docker stop servicecontrol
 ```
 
@@ -745,16 +745,21 @@ File extensions scanned for snippets include:
 * [highlight.js demo](https://highlightjs.org/static/demo/)
 * [highlight.js languages](https://github.com/highlightjs/highlight.js/tree/main/src/languages)
 
-| language     | key            |
-|--------------|----------------|
-| c#           | `cs`           |
-| xml          | `xml`          |
-| command line | `shell`        |
-| powershell   | `ps`           |
-| json         | `json`         |
-| sql          | `sql`          |
+| language                | key            |
+|-------------------------|----------------|
+| c#                      | `cs`           |
+| xml                     | `xml`          |
+| command line            | `bash`         |
+| powershell              | `ps`           |
+| json                    | `json`         |
+| sql                     | `sql`          |
+| console or log output   | `text`         |
 
-**Always use fenced code blocks with a language.** If no language is defined then highlightjs will guess the language and it regularly gets it wrong.
+The site loads the highlight.js common languages plus PowerShell. A language outside that set, such as `cmd` or `dockerfile`, renders as plain text, and the build does not report it. Use `bash` for Windows command lines too.
+
+Use `shell` only for a session that shows commands together with their output. In a `shell` block, only lines that start with a prompt such as `> ` are highlighted, and a `#` comment line counts as a prompt. The copy button copies the prompts as well, so use `bash` for commands the reader copies and runs.
+
+**Always use fenced code blocks with a language.** A code block without a language is not highlighted.
 
 > **_NOTE:_** For `.razor` files, since the `#region` keyword that is used to identify snippets can only be used inside of a razor code block, the language of the snippet will be changed from `razor` to `cs`, due to the current limitations of highlightjs for `.razor` files.
 

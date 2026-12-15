@@ -6,6 +6,6 @@ The Particular Software license, which is most easily provided to a container [a
 
 A license file can also be volume-mounted to the container in the [machine-wide license location for Linux](/nservicebus/licensing/#license-management-machine-wide-license-location):
 
-```shell
+```bash
 -v license.xml:/usr/share/ParticularSoftware/license.xml
 ```

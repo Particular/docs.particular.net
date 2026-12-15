@@ -1,6 +1,6 @@
 An instance is upgraded by removing the container for the old version and replacing it with a container built using the new version. However, the container must be run in [setup mode](#initial-setup) each time it is upgraded before running it to ingest messages. For example:
 
-```shell
+```bash
 docker stop {CONTAINER_NAME}
 docker rm {CONTAINER_NAME}
 docker pull {IMAGE}:latest

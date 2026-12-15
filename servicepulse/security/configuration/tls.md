@@ -39,7 +39,7 @@ This document covers only two hosting options for ServicePulse: [Container](/ser
 
 Example:
 
-```cmd
+```bash
 "C:\Program Files (x86)\Particular Software\ServicePulse\ServicePulse.Host.exe" --httpsenabled=true --httpsredirecthttptohttps=false
 ```
 
@@ -111,7 +111,7 @@ servicepulse:
 
 The Windows service uses Windows HttpListener which requires SSL certificate binding at the OS level:
 
-```cmd
+```bash
 netsh http add sslcert ipport=0.0.0.0:443 certhash={certificate-thumbprint} appid={application-guid}
 ServicePulse.Host.exe --httpsenabled=true
 ```

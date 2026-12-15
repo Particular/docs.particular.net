@@ -70,7 +70,7 @@ Reboot to finalize the changes.
 
 To list which MSMQ features are enabled:
 
-```shell
+```bash
 DISM /Online /Get-Features /Format:Table | FINDSTR "^MSMQ-"
 ```
 
@@ -89,7 +89,7 @@ WCF-MSMQ-Activation45                                 | Disabled
 
 To disable a feature, execute the following:
 
-```shell
+```bash
 DISM /Online /Disable-Feature /FeatureName:<FeatureName>
 ```
 

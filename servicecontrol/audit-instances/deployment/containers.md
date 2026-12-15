@@ -8,7 +8,7 @@ ServiceControl Audit instances are deployed using the [`particular/servicecontro
 
 The following minimal example uses `docker run` to host an Audit instance on Azure, with [Azure Service Bus](/servicecontrol/transports.md#azure-service-bus) as the transport, Azure SQL Database for [SQL Server storage](/servicecontrol/storage/sqlserver/), and [Azure Blob Storage](/servicecontrol/storage/external-body/azure-blob.md) for message bodies:
 
-```shell
+```bash
 docker run -d --name audit -p 44444:44444 \
     -e TRANSPORTTYPE=NetStandardAzureServiceBus \
     -e CONNECTIONSTRING="Endpoint=sb://my-namespace.servicebus.windows.net/;SharedAccessKeyName=...;SharedAccessKey=..." \
@@ -33,7 +33,7 @@ include: servicecontrol-container-setup-explanation
 
 include: servicecontrol-container-skip-queue-creation
 
-```shell
+```bash
 # Using docker run
 docker run --rm {OPTIONS} particular/servicecontrol-audit --setup --skip-queue-creation
 ```

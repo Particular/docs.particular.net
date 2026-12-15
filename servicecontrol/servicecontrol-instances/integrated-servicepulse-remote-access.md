@@ -161,7 +161,7 @@ The default is `http://localhost:33633/`, and in a browser on someone else's mac
 - **Per user, in the ServicePulse UI.** Each user sets the monitoring address once under Configuration > Connections. See [configuring connections](/servicepulse/host-config.md#configuring-connections-via-the-servicepulse-ui). The ServiceControl connection cannot be edited here, because integrated ServicePulse is always connected to the instance hosting it.
 - **For everyone, on the server.** Set a `MONITORING_URL` environment variable for the ServiceControl Error instance and restart the service, so every user gets the correct address without configuring anything:
 
-    ```shell
+    ```bash
     setx MONITORING_URL "https://monitoring.example.com:33633/" /M
     ```
 

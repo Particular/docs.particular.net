@@ -88,7 +88,7 @@ snippet: Handler
 
 When executed, the sample generates output similar to the following:
 
-```console
+```text
 Press S to send a message, or Enter to exit
 DataService details same as NServiceBus: True
 Saving business data: 76a9419b-bde0-470e-b1fa-83cefb544f84

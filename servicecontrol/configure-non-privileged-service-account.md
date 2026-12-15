@@ -113,7 +113,7 @@ To run the service this way, the custom service account must have rights to log 
 
 For example
 
-```shell
+```bash
 runas /user:MyDomain\MyTestUser cmd.exe
 ```
 
@@ -131,7 +131,7 @@ Once login rights are granted:
  1. Shut down the console session.
  1. Start the service.
 
-```shell
+```bash
 ServiceControl.exe --serviceName=Particular.ServiceControl
 ```
 

@@ -21,7 +21,7 @@ downloadbutton
 3. If running Docker on Windows, [set Docker to use Linux containers](https://docs.docker.com/docker-for-windows/#switch-between-windows-and-linux-containers).
 4. In the sample directory, execute the following to set up the RabbitMQ and SQL Server instances:
 
-```shell
+```bash
 docker compose up --detach
 ```
 
@@ -168,6 +168,6 @@ The message handler:
 
 Once finished with the sample, the RabbitMQ and SQL Server instances can be cleaned up using:
 
-```shell
+```bash
 docker compose down
 ```

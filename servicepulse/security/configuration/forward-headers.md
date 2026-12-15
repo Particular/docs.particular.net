@@ -34,7 +34,7 @@ This document covers only two hosting options for ServicePulse: [Container](/ser
 
 Example:
 
-```cmd
+```bash
 "C:\Program Files (x86)\Particular Software\ServicePulse\ServicePulse.Host.exe" --forwardedheadersenabled=true --forwardedheaderstrustallproxies=true
 ```
 
@@ -147,7 +147,7 @@ docker run -e SERVICEPULSE_FORWARDEDHEADERS_ENABLED=true \
 
 #### Windows Service
 
-```cmd
+```bash
 ServicePulse.Host.exe --forwardedheadersenabled=true --forwardedheaderstrustallproxies=false --forwardedheadersknownproxies=10.0.0.5
 ```
 
@@ -167,7 +167,7 @@ docker run -e SERVICEPULSE_FORWARDEDHEADERS_ENABLED=true \
 
 #### Windows Service
 
-```cmd
+```bash
 ServicePulse.Host.exe --forwardedheadersenabled=true --forwardedheaderstrustallproxies=false --forwardedheadersknownproxies=10.0.0.5,10.0.0.6
 ```
 
@@ -198,7 +198,7 @@ docker run -e SERVICEPULSE_FORWARDEDHEADERS_ENABLED=true \
 
 #### Windows Service
 
-```cmd
+```bash
 ServicePulse.Host.exe --forwardedheadersenabled=true --forwardedheaderstrustallproxies=true
 ```
 

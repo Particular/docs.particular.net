@@ -33,7 +33,7 @@ The database container runs a single RavenDB server and doesn't provide database
 
 This minimal example creates a database container using `docker run`:
 
-```shell
+```bash
 docker run -d --name servicecontrol-db \
     -v db-config:/etc/ravendb \
     -v db-data:/var/lib/ravendb/data \
@@ -101,7 +101,7 @@ If the data volume was first used by a RavenDB server that did not have the Serv
 
 On versions 6.9 to 6.22, apply the bundled license to the existing data by running the following command, replacing `servicecontrol-db` with the name of the database container:
 
-```shell
+```bash
 docker exec servicecontrol-db sh -c 'curl -s -X POST http://localhost:8080/admin/license/activate -H "Content-Type: application/json" --data-binary @/usr/lib/ravendb/servicecontrol-license.json'
 ```
 
