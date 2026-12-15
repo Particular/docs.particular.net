@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/DbPath
 
-_Applies only to RavenDB storage_
+chip[warning]: Applies only to RavenDB storage
 
 The path where the internal RavenDB is located.
 

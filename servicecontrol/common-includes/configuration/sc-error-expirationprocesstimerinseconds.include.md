@@ -1,6 +1,6 @@
 ### ServiceControl/ExpirationProcessTimerInSeconds
 
-_Applies only to RavenDB storage_
+chip[warning]: Applies only to RavenDB storage
 
 The number of seconds RavenDB waits between runs of its document expiration process, which deletes documents whose retention period has passed.
 
