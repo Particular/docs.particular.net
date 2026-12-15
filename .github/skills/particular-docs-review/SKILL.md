@@ -185,13 +185,13 @@ Canonical casing:
 
 # Markdown Rules
 
-ATX headers (`## Header`). Blank line before/after headers. Use `-` for lists, numbered for sequences. Blank line before/after lists. Language identifiers in code fences. Use `code` for variables. Descriptive link text — never "click here".
+ATX headers (`## Header`). Blank line before/after headers. Use `-` for lists, numbered for sequences. Blank line before/after lists. Language identifiers in code fences, from the languages the site loads (see [Code fence languages](#code-fence-languages)). Use `code` for variables. Descriptive link text — never "click here".
 
 ---
 
 # Docs Engine Features
 
-The docs engine supports heading chips, tabs, code block titles, and added/removed line markers. `README.md` is the reference for their syntax: "Chips on a heading", "Tabs", "Code block titles", and "Added and removed lines". `servicecontrol/migrations/ravendb-to-sql/error-instances.md` uses tabs, titles, and markers together. A construct that fails the build is a critical issue; the other checks below are improvements.
+The docs engine supports heading chips, tabs, code block titles, and added/removed line markers, and highlights a fixed set of code fence languages. `README.md` is the reference for their syntax: "Chips on a heading", "Tabs", "Code block titles", and "Added and removed lines". `servicecontrol/migrations/ravendb-to-sql/error-instances.md` uses tabs, titles, and markers together. A construct that fails the build is a critical issue; the other checks below are improvements.
 
 ## Chips
 
@@ -234,6 +234,18 @@ A `chip:` line directly under a heading shows a short label on that heading, on 
 - The copy button drops removed lines, so the code without the `--` lines must be the complete, valid result. Check this the same way as any other code sample
 - Markers also work in snippets; review them there with the snippet's file syntax
 - Upgrade guides keep the `Before (version 6):` and `After (version 7):` examples that `AGENTS.md` asks for
+
+## Code fence languages
+
+The site highlights code in the browser with highlight.js 11.6.0. It loads the common language bundle plus PowerShell and turns language detection off (`JsVersions.cs` and `_Foot.handlebars` in the DocsEngine repository). A fence with no language, or with a language the site does not load, renders as plain text. The build reports neither.
+
+- Loaded: `bash` (`sh`), `shell` (`console`), `powershell` (`ps`, `ps1`, `pwsh`), `csharp` (`cs`, `c#`), `xml` (`html`), `json`, `yaml` (`yml`), `ini` (`toml`), `sql`, `javascript` (`js`), `typescript` (`ts`), `markdown` (`md`), `diff`, and `text` (`txt`, `plaintext`), plus the other languages in the common bundle. `mermaid` renders as a diagram
+- Not loaded, so plain text: `cmd`, `bat`, `dos`, `dockerfile`, `env`, `http`, `hcl`, `bicep`, and `log`. Use `bash` for a Windows command line and `text` for console or log output
+- `shell` is a shell session. Only a line that starts with a prompt is highlighted, and the text after the prompt is highlighted as bash. Lines without a prompt count as output and stay plain, so a `shell` block of bare commands gets no highlighting at all
+- A prompt is `>`, `$`, `%`, or `#` at the start of the line, optionally after letters, digits, or `/~@-()[]`. Use `> ` in this repository. `C:\>` and `user@host:~$` are not prompts
+- A `#` comment line in a `shell` block counts as a prompt: the comment is highlighted as a command and the command lines after it stay plain. Move the comment into the prose, or use `bash`
+- The copy button copies prompts along with the commands. Use `bash` or `powershell` without prompts for commands the reader copies and runs. Use `shell` with `> ` prompts only when the block shows commands together with their output
+- Flag a `shell` block of bare commands, or a `cmd` block, as a suggestion to change it to `bash`. Flag a block that holds only output as a suggestion to change it to `text`. None of these fail the build
 
 ---
 
