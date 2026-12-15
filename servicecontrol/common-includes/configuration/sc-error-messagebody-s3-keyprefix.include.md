@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/S3/KeyPrefix
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The prefix applied to message body object keys in Amazon S3.
 

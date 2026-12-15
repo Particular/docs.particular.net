@@ -1,6 +1,6 @@
 ### ServiceControl/IngestErrorMessages
 
-Version: 4.33.0+
+chip: Added in version 4.33.0
 
 Set to `false` to disable ingesting new error messages. Useful in some upgrade scenarios.
 

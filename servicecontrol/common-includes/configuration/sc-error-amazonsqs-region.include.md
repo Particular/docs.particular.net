@@ -1,6 +1,6 @@
 ### LicensingComponent/AmazonSQS/Region
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The AWS region to use when accessing AWS services.
 

@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/ForwardedHeaders.TrustAllProxies
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Trusts forwarded headers from any source. Set to `false` when using `KnownProxies` or `KnownNetworks`.
 

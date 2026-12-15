@@ -1,6 +1,6 @@
 ### ServiceControl/Https.Port
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The HTTPS port to use in redirect URLs. Required when `RedirectHttpToHttps` is enabled in reverse proxy scenarios.
 

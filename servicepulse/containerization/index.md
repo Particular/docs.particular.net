@@ -91,9 +91,9 @@ Set to `true` to show details of pending retries.
 
 ### Enable reverse proxy
 
-Controls whether the proxy that forwards requests to the ServiceControl and Monitoring instances is enabled or not. Set to `false` to disable.
+chip: Added in version 1.44.0
 
-_Added in version 1.44.0_
+Controls whether the proxy that forwards requests to the ServiceControl and Monitoring instances is enabled or not. Set to `false` to disable.
 
 | | |
 |-|-|
@@ -107,7 +107,7 @@ These settings configure forward headers for reverse proxy scenarios. Refer to t
 
 #### Forward headers enabled
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Enable forward headers processing.
 
@@ -119,7 +119,7 @@ Enable forward headers processing.
 
 #### Trust all proxies
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Trust all proxies. Auto-disabled if known proxies/networks are set.
 
@@ -134,7 +134,7 @@ Trust all proxies. Auto-disabled if known proxies/networks are set.
 
 #### Known proxies
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Comma-separated IP addresses of trusted proxies (e.g. `10.0.0.1,172.16.0.1`).
 
@@ -146,7 +146,7 @@ Comma-separated IP addresses of trusted proxies (e.g. `10.0.0.1,172.16.0.1`).
 
 #### Known networks
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Comma-separated CIDR networks (e.g. `10.0.0.0/8,172.16.0.0/12`).
 
@@ -162,7 +162,7 @@ These settings configure HTTPS. Refer to the [hosting and security guide](/servi
 
 #### HTTPS enabled
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Enable HTTPS with Kestrel.
 
@@ -174,7 +174,7 @@ Enable HTTPS with Kestrel.
 
 #### Certificate path
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Path to the certificate file (.pfx).
 
@@ -186,7 +186,7 @@ Path to the certificate file (.pfx).
 
 #### Certificate password
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Password for the certificate file.
 
@@ -198,7 +198,7 @@ Password for the certificate file.
 
 #### Redirect HTTP to HTTPS
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Redirect HTTP requests to HTTPS.
 
@@ -213,7 +213,7 @@ Redirect HTTP requests to HTTPS.
 
 #### HTTPS port
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 HTTPS port for redirect (required for reverse proxy scenarios).
 
@@ -225,7 +225,7 @@ HTTPS port for redirect (required for reverse proxy scenarios).
 
 #### Enable HSTS
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Enable HTTP Strict Transport Security.
 
@@ -240,7 +240,7 @@ Enable HTTP Strict Transport Security.
 
 #### HSTS max age
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 HSTS max-age in seconds.
 
@@ -252,7 +252,7 @@ HSTS max-age in seconds.
 
 #### HSTS include subdomains
 
-_Added in version 2.5.0_
+chip: Added in version 2.5.0
 
 Include subdomains in HSTS policy.
 

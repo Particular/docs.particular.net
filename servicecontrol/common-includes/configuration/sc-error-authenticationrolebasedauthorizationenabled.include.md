@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.RoleBasedAuthorizationEnabled
 
-_Added in version 6.18.0_
+chip: Added in version 6.18.0
 
 Enables [role-based access control](/servicecontrol/security/configuration/authorization.md). When `false`, every authenticated user is granted every permission. Requires `Authentication.Enabled` to be `true`; the instance refuses to start if this is enabled while authentication is disabled.
 

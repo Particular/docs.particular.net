@@ -1,6 +1,6 @@
 ### LicensingComponent/SqlServer/AdditionalCatalogs
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 Specifies any additional databases on the same server that also contain NServiceBus message queues.
 

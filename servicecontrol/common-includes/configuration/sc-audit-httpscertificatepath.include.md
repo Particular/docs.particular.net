@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/Https.CertificatePath
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 The path to the PFX or PEM certificate file.
 

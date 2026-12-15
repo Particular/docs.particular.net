@@ -1,6 +1,6 @@
 ### ServiceControl/EnableExternalIntegrationsPublishing
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 Controls whether ServiceControl publishes [integration events](/servicecontrol/contracts.md). Set to `true` to enable publishing. Publishing is disabled by default.
 

@@ -1,6 +1,6 @@
 ### ServiceControl/ErrorIngestionBatchTimeout
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The maximum time to wait for a batch to fill before it is written. Full batches are written immediately; a partial batch can wait up to this time. The default can add up to 100 milliseconds of latency at low message volumes.
 

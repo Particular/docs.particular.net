@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/Database/ConnectionString
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The connection string for the SQL Server or PostgreSQL database. The database must already exist.
 

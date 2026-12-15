@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/Authentication.ValidateLifetime
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether the token expiration is validated.
 

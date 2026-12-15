@@ -1,6 +1,6 @@
 ### ServiceControl/Authentication.ValidateIssuer
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Controls whether the token issuer is validated against the authority.
 

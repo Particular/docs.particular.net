@@ -1,6 +1,6 @@
 ### LicensingComponent/RabbitMQ/ApiUrl
 
-Version: 5.4.0 to 6.4.0
+chip: Added in versions 5.4.0 to 6.4.0
 
 The RabbitMQ management URL.
 

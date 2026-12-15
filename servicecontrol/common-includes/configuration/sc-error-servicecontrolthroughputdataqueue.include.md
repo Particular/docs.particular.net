@@ -1,6 +1,6 @@
 ### LicensingComponent/ServiceControlThroughputDataQueue
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The queue on which throughput data is received by the ServiceControl Error instance. This setting must match the equivalent [`Monitoring/ServiceControlThroughputDataQueue`](/servicecontrol/monitoring-instances/configuration.md#usage-reporting-monitoringservicecontrolthroughputdataqueue) setting for the Monitoring instance.
 

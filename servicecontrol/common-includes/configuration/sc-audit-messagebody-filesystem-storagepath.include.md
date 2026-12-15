@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/MessageBody/FileSystem/StoragePath
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The directory where message bodies are stored when `MessageBody/StorageType` is `FileSystem`. Use a separate directory for each instance. The exception is Audit instances that [share a database](/servicecontrol/audit-instances/scaling-out-ingestion.md#sql-storage-shared-database), which must all use the same directory.
 

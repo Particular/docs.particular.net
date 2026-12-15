@@ -1,6 +1,6 @@
 ### ServiceControl/MessageBody/Azure/ServiceUri
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 The Azure Blob Storage service URI used with managed identity when `MessageBody/StorageType` is `AzureBlob`. Configure either this setting or `ServiceControl/MessageBody/Azure/ConnectionString`, but not both.
 

@@ -1,6 +1,6 @@
 ### Storage selection
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 _Environment variable:_ `STORAGETYPE`
 
@@ -14,7 +14,7 @@ Selects the storage for the instance. This setting is required and has no defaul
 
 ### SQL Server storage
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 _Environment variables:_ `STORAGETYPE`, `DATABASE_CONNECTIONSTRING`
 
@@ -27,7 +27,7 @@ The database must exist before setup runs. See [SQL Server storage](/servicecont
 
 ### PostgreSQL storage
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 _Environment variables:_ `STORAGETYPE`, `DATABASE_CONNECTIONSTRING`
 
@@ -53,7 +53,7 @@ Versions before 7 support only RavenDB storage and do not have the `STORAGETYPE`
 
 ### Message body storage
 
-_Added in version 7.0.0_
+chip: Added in version 7.0
 
 _Environment variable:_ `MESSAGEBODY_STORAGETYPE`
 

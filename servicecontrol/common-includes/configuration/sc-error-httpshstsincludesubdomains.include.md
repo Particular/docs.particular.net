@@ -1,6 +1,6 @@
 ### ServiceControl/Https.HstsIncludeSubDomains
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 Includes subdomains in the HSTS policy.
 

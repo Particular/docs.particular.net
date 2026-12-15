@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/ShutdownTimeout
 
-_Added in version 6.5.0_
+chip: Added in version 6.5.0
 
 The maximum allowed time for the process to gracefully complete the shutdown after which the process will try to terminate.
 

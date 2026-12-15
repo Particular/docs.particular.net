@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/ForwardedHeaders.KnownNetworks
 
-_Added in version 6.11.0_
+chip: Added in version 6.11.0
 
 A comma-separated list of trusted CIDR network ranges, e.g. `10.0.0.0/8,172.16.0.0/12`
 

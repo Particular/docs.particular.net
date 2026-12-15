@@ -1,6 +1,6 @@
 ### LicensingComponent/ASB/ClientId
 
-Version: 5.4.0+
+chip: Added in version 5.4.0
 
 The Client ID (aka Application ID) for an [Azure service principal](https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals?tabs=browser#service-principal-object) that has access to read metrics data for the Azure Service Bus namespace.
 
