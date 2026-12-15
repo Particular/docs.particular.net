@@ -86,12 +86,14 @@ snippet: cloudevents-json-permissive
 
 The CloudEvent [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id) becomes the [message identity](/nservicebus/messaging/message-identity.md) of the unwrapped message, in every content mode. Features that use the message identity, such as the [Outbox](/nservicebus/outbox/) and [auditing](/nservicebus/operations/auditing.md), see the CloudEvent `id`.
 
-NServiceBus expects message identities to be globally unique. The CloudEvents specification requires only the combination of [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1) and `id` to be unique, so two producers can send different events with the same `id`, for example when they use a counter or a business key as the `id`.
-
-When the Outbox is enabled, an event whose `id` matches an event from a different `source` that the endpoint has already processed is treated as a duplicate. Its handlers do not run, it is not audited, and it is not moved to the error queue. The only log entry is `Outbox duplicate detected` at the Info level. This applies for as long as the Outbox keeps the record of the first event. An event that is delivered again with the same `source` and `id` is deduplicated as expected.
-
 > [!WARNING]
-> Before enabling the Outbox on an endpoint that receives CloudEvents, make sure that every producer sends globally unique `id` values, such as UUIDs. Do not enable the Outbox on an endpoint that receives events from producers that reuse `id` values across different sources.
+> The CloudEvents specification requires only the combination of [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1) and `id` to be unique, so two producers can send different events with the same `id`, for example, when they use a counter or a business key as the `id`. NServiceBus expects message identities to be globally unique and uses the `id` as the message identity. Therefore, **the CloudEvent `id` must be globally unique**. If your system needs non-unique `id` values, [describe the use case on issue #189](https://github.com/Particular/NServiceBus.Envelope.CloudEvents/issues/189).
+
+Messages that share an identity have these effects:
+
+- With the Outbox enabled, an endpoint can receive an event whose CloudEvent `id` matches an already processed event from a different `source`. The second event's message handlers do not run, the transport acknowledges the second message, and the second message is not audited. The only log entry is `Outbox duplicate detected` at the Info level.
+- With the Outbox disabled and auditing enabled, the same endpoint can process two different events with the same CloudEvent `id`. ServicePulse then shows only one of the two messages, and its details can show the body of the other message.
+- An endpoint can receive two failing messages with the same native message identity. ServiceControl then shows only the second message.
 
 ## Metrics and logging
 
