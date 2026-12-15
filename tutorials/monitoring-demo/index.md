@@ -26,7 +26,7 @@ To run the sample, ensure you have:
   - Server: Windows Server 2016 or later
 
 > [!NOTE]
-> While this specific sample requires Windows, the Particular Service Platform does not.
+> Particular Service Platform can be deployed using [Linux containers](/platform/containers.md). This specific sample uses Windows.
 
 ## How to run the sample
 
@@ -36,7 +36,7 @@ To run the sample, ensure you have:
 
 The `MonitoringDemo` executable runs the sample endpoints, platform components, and opens your default browser to the ServicePulse monitoring tab.
 
-The platform components include a ServiceControl, Monitoring, and ServicePulse instances. Each binds to a free port in the 49200 range.
+The platform components include ServiceControl, Monitoring, and ServicePulse instances. Each binds to a free port in the 49200 range.
 
 ## Demo overview
 
