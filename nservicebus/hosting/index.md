@@ -35,8 +35,8 @@ Once your .NET application hosts the endpoint, choose the runtime environment th
 | :--- | :--- | :--- |
 | **Background Worker / OS Service** ([Windows Service](/nservicebus/hosting/windows-service.md), Linux `systemd`, or [Azure WebJob](/samples/azure/webjob-host/)) | Continuous, non-HTTP background processing | Long-lived process execution and OS-level service lifecycle management |
 | **Container** ([Docker](/nservicebus/hosting/docker-host/), Kubernetes, container apps) | Portable, self-contained deployments | Packaged runtime and dependencies with orchestrator health and restart management |
-| **Web Application** (ASP.NET /[web apps](/nservicebus/hosting/web-application.md)) | Web apps sending messages or handling lightweight work | Co-hosting alongside HTTP requests (requires care around scaling and process lifetime) |
-| **Serverless** ([Azure Functions](/nservicebus/hosting/azure/functions/), [AWS Lambda](/nservicebus/hosting/aws-lambda-simple-queue-service/) | Event-driven or bursty workloads | Platform-managed execution and scaling to zero without a continuously running host process. |
+| **Web Application** (ASP.NET/[web apps](/nservicebus/hosting/web-application.md)) | Web apps sending messages or handling lightweight work | Co-hosting alongside HTTP requests (requires care around scaling and process lifetime) |
+| **Serverless** ([Azure Functions](/nservicebus/hosting/azure/functions/), [AWS Lambda](/nservicebus/hosting/aws-lambda-simple-queue-service/)) | Event-driven or bursty workloads | Platform-managed execution and scaling to zero without a continuously running host process. |
 
 For more detailed information, read [selecting a host](/nservicebus/hosting/selecting.md).
 
@@ -50,6 +50,3 @@ Before deploying a hosted NServiceBus endpoint, verify that the host process and
 * **Startup diagnostics write access:** The endpoint process needs write access to write the [startup diagnostics](/nservicebus/hosting/startup-diagnostics.md) file.
 * **No ILMerging of `NServiceBus*` assemblies:** Do not ILMerge `NServiceBus*` assemblies. NServiceBus makes assumptions about aspects such as assembly names.
 * **Elevated permissions only when needed:** If running installers to create or configure resources such as queues, tables, or directories, restrict elevated permissions to initial setup or deployment rather than routine production runtime.
-
-
----
