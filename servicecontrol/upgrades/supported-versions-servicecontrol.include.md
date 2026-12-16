@@ -2,7 +2,8 @@
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) |
 |:---------:|:--------------:|:------------:|:-------------------------------------:|
-| [7.0.x](https://www.nuget.org/packages/Particular.PlatformSample.ServiceControl/7.0.3)| **Current** | 2026-11-27     | Active            |
+| [7.1.x](https://www.nuget.org/packages/Particular.PlatformSample.ServiceControl/7.1.0)| **Current** | 2026-12-15     | Active            |
+| [~~7.0.x~~](https://www.nuget.org/packages/Particular.PlatformSample.ServiceControl/7.0.3)| ~~Unsupported~~ | ~~2026-11-27~~ | ~~2026-12-15~~    |
 | [6.22.x](https://www.nuget.org/packages/Particular.PlatformSample.ServiceControl/6.22.6)| Mainstream Support | 2026-10-28     | 2027-11-27        |
 | [~~6.21.x~~](https://www.nuget.org/packages/Particular.PlatformSample.ServiceControl/6.21.3)| ~~Unsupported~~ | ~~2026-09-11~~ | ~~2026-10-28~~    |
 | [~~6.20.x~~](https://www.nuget.org/packages/Particular.PlatformSample.ServiceControl/6.20.0)| ~~Unsupported~~ | ~~2026-09-11~~ | ~~2026-09-11~~    |
