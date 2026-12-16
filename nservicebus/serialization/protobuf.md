@@ -28,6 +28,8 @@ Field numbers identify members on the wire. Changing the field number of an exis
 
 The Protocol Buffers format does not contain the message type. The serializer deserializes the body into the type from the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes), and messages without a resolvable type fail to deserialize.
 
+A message whose fields all have default values is written as an empty body. In NServiceBus version 10.3 and above, the serializer [deserializes an empty body](/nservicebus/serialization/custom-serializer.md#messages-with-an-empty-body), and the handler runs. In earlier versions, NServiceBus skips a message with an empty body, and no handler runs.
+
 ### Custom runtime type model
 
 To describe message types without attributes, or to change protobuf-net settings, pass a custom `RuntimeTypeModel`:
