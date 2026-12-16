@@ -38,7 +38,7 @@ Once your .NET application hosts the endpoint, choose the runtime environment th
 | **Web Application** (ASP.NET /[web apps](/nservicebus/hosting/web-application.md)) | Web apps sending messages or handling lightweight work | Co-hosting alongside HTTP requests (requires care around scaling and process lifetime) |
 | **Serverless** ([Azure Functions](/nservicebus/hosting/azure/functions/), [AWS Lambda](/nservicebus/hosting/aws-lambda-simple-queue-service/) | Event-driven or bursty workloads | Platform-managed execution and scaling to zero without a continuously running host process. |
 
-For more detailed infomration read [selecting a host](/nservicebus/hosting/selecting.md)
+For more detailed information, read [selecting a host](/nservicebus/hosting/selecting.md).
 
 ---
 
