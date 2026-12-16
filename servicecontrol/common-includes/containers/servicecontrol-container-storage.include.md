@@ -18,7 +18,7 @@ chip: Added in version 7.0
 
 _Environment variables:_ `STORAGETYPE`, `DATABASE_CONNECTIONSTRING`
 
-```shell
+```bash
 -e STORAGETYPE=SQLServer \
 -e DATABASE_CONNECTIONSTRING="Server=my-server;Database=my-database;User ID=...;Password=...;Encrypt=True" \
 ```
@@ -31,7 +31,7 @@ chip: Added in version 7.0
 
 _Environment variables:_ `STORAGETYPE`, `DATABASE_CONNECTIONSTRING`
 
-```shell
+```bash
 -e STORAGETYPE=PostgreSQL \
 -e DATABASE_CONNECTIONSTRING="Host=my-server;Database=my-database;Username=...;Password=..." \
 ```
@@ -42,7 +42,7 @@ The database must exist before setup runs. See [PostgreSQL storage](/servicecont
 
 _Environment variables:_ `STORAGETYPE`, `RAVENDB_CONNECTIONSTRING`
 
-```shell
+```bash
 -e STORAGETYPE=RavenDB \
 -e RAVENDB_CONNECTIONSTRING="http://servicecontrol-db:8080" \
 ```

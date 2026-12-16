@@ -23,7 +23,7 @@ The [`nsbendpoint` template](/nservicebus/dotnet-templates/#nservicebus-endpoint
 
 The service is installed and configured with the Windows Service Control tool, `sc.exe`. For example, basic install and uninstall commands are:
 
-```shell
+```bash
 sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 sc.exe delete SalesEndpoint
 ```
@@ -37,7 +37,7 @@ For completeness, here are some other common usages of the Service Control tool:
 
 The Windows Service name can be configured at creation time, as follows:
 
-```shell
+```bash
 sc.exe create [ServiceName] binpath= [BinaryPathName]
 sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
@@ -46,7 +46,7 @@ sc.exe create SalesEndpoint binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 
 The display name can be configured, at creation time, using the `displayname` argument:
 
-```shell
+```bash
 sc.exe create [ServiceName] displayname= [DisplayName] binpath= [BinaryPathName]
 sc.exe create SalesEndpoint displayname= "Sales Endpoint" binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
@@ -55,7 +55,7 @@ sc.exe create SalesEndpoint displayname= "Sales Endpoint" binpath= "c:\SalesEndp
 
 The description can be changed, after the Windows Service has been created, using the [sc description](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc742069(v=ws.11)) command.
 
-```shell
+```bash
 sc.exe description [ServiceName] [Description]
 sc.exe description SalesEndpoint "Service for hosting the Sales Endpoint"
 ```
@@ -64,7 +64,7 @@ sc.exe description SalesEndpoint "Service for hosting the Sales Endpoint"
 
 The dependencies of a Windows Service can be configured after it has been created using the [sc config](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config) command. Dependencies are listed one after the other, separated by a `/` (forward slash).
 
-```shell
+```bash
 sc.exe config [ServiceName] depend= [Dependency1]/[Dependency2]
 sc.exe config SalesEndpoint depend= MSSQLSERVER/MSDTC
 ```
@@ -85,7 +85,7 @@ The default restart duration is 1 minute when enabling recovery via the Windows 
 
 The following example will restart the process after 5 seconds the first time, after 10 seconds the second time and then every 60 seconds. The Restart Service Count is reset after 1 hour (3600 seconds) of uninterrupted work since the last restart.
 
-```shell
+```bash
 sc.exe failure [ServiceName] reset= [seconds] actions= restart/[milliseconds]/restart/[milliseconds]/restart/[milliseconds]
 sc.exe failure SalesEndpoint reset= 3600 actions= restart/5000/restart/10000/restart/60000
 ```
@@ -103,7 +103,7 @@ Open the services window, select the endpoint Windows Service and open its prope
 
 Username and password can be configured at creation time using the `obj` and `password` parameters.
 
-```shell
+```bash
 sc.exe create [ServiceName] obj= [AccountName] password= [Password] binpath= [BinaryPathName]
 sc.exe create SalesEndpoint obj= MyDomain\SalesUser password= 9t6X7gkz binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
@@ -115,7 +115,7 @@ sc.exe create SalesEndpoint obj= MyDomain\SalesUser password= 9t6X7gkz binpath= 
 
 The Windows Service start mode can be configured at creation time using the `start` parameter.
 
-```shell
+```bash
 sc.exe create [ServiceName] start= {auto | demand | disabled} binpath= [BinaryPathName]
 sc.exe create SalesEndpoint start= demand binpath= "c:\SalesEndpoint\SalesEndpoint.exe"
 ```
@@ -124,7 +124,7 @@ sc.exe create SalesEndpoint start= demand binpath= "c:\SalesEndpoint\SalesEndpoi
 
 A Windows Service can be uninstalled using the [sc delete](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-delete) command.
 
-```shell
+```bash
 sc.exe delete [ServiceName]
 sc.exe delete SalesEndpoint
 ```

@@ -33,13 +33,13 @@ The tool can be installed as a .NET tool for Windows/Linux or as a self-containe
 1. Install [.NET 8.0](https://dotnet.microsoft.com/en-us/download).
 1. From a terminal window, use the following command to install the throughput counter:
 
-   ```shell
+   ```bash
    dotnet tool install -g Particular.EndpointThroughputCounter --add-source https://f.feedz.io/particular-software/packages/nuget/index.json
    ```
 
 1. Run the tool by executing `throughput-counter`:
 
-   ```shell
+   ```bash
    throughput-counter [command] [options]
    ```
 
@@ -52,7 +52,7 @@ In this mode, the target system does not need any version of .NET preinstalled.
 1. Open a terminal window and navigate to the folder to which it was downloaded.
 1. Execute the tool from the terminal by using its full name:
 
-   ```shell
+   ```bash
    Particular.EndpointThroughputCounter.exe [command] [options]
    ```
 
@@ -102,13 +102,13 @@ Execute the tool with the resource ID and region of the Azure Service Bus namesp
 
 If the tool was [installed as a .NET tool](/nservicebus/throughput-tool/#installation-net-tool-recommended):
 
-```shell
+```bash
 throughput-counter azureservicebus [options] --resourceId /subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/my-resource-group/providers/Microsoft.ServiceBus/namespaces/my-asb-namespace --region xxxxxxxxx
 ```
 
 Or, if using the [self-contained executable](/nservicebus/throughput-tool/#installation-self-contained-executable):
 
-```shell
+```bash
 Particular.EndpointThroughputCounter.exe azureservicebus [options] --resourceId /subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/my-resource-group/providers/Microsoft.ServiceBus/namespaces/my-asb-namespace --region xxxxxxxxx
 ```
 
@@ -150,7 +150,7 @@ A first, cold invocation of the Azure CLI can be slow, because the CLI must star
 
 To confirm that the host can authenticate, and to prime the Azure CLI token cache so that the tool's own call returns promptly, run the following command on the host before running the tool:
 
-```shell
+```bash
 az account get-access-token --resource https://servicebus.azure.net
 ```
 
@@ -173,13 +173,13 @@ The AWS region can be specified either by command-line parameter or by the `AWS_
 
 If the tool was [installed as a .NET tool](/nservicebus/throughput-tool/#installation-net-tool-recommended), execute the tool as shown:
 
-```shell
+```bash
 throughput-counter sqs [options]
 ```
 
 Or, if using the [self-contained executable](/nservicebus/throughput-tool/#installation-self-contained-executable):
 
-```shell
+```bash
 Particular.EndpointThroughputCounter.exe sqs [options]
 ```
 
@@ -208,13 +208,13 @@ Execute the tool, providing the RabbitMQ management URL, as in this example, whe
 
 If the tool was [installed as a .NET tool](/nservicebus/throughput-tool/#installation-net-tool-recommended):
 
-```shell
+```bash
 throughput-counter rabbitmq [options] --apiUrl http://localhost:15672
 ```
 
 Or, if using the [self-contained executable](/nservicebus/throughput-tool/#installation-self-contained-executable):
 
-```shell
+```bash
 Particular.EndpointThroughputCounter.exe rabbitmq [options] --apiUrl http://localhost:15672
 ```
 
@@ -243,13 +243,13 @@ Once installed, execute the tool with the database connection string used by SQL
 
 If the tool was [installed as a .NET tool](/nservicebus/throughput-tool/#installation-net-tool-recommended):
 
-```shell
+```bash
 throughput-counter sqlserver [options] --connectionString "Server=SERVER;Database=DATABASE;User=USERNAME;Password=PASSWORD;"
 ```
 
 Or, if using the [self-contained executable](/nservicebus/throughput-tool/#installation-self-contained-executable):
 
-```shell
+```bash
 Particular.EndpointThroughputCounter.exe sqlserver [options] --connectionString "Server=SERVER;Database=DATABASE;User=USERNAME;Password=PASSWORD;"
 ```
 
@@ -313,13 +313,13 @@ Once installed, execute the tool with the database connection string used by Pos
 
 If the tool was [installed as a .NET tool](/nservicebus/throughput-tool/#installation-net-tool-recommended):
 
-```shell
+```bash
 throughput-counter postgresql [options] --connectionString "Server=SERVER;Database=DATABASE;Port=5432;User Id=USERID;Password=PASSWORD;"
 ```
 
 Or, if using the [self-contained executable](/nservicebus/throughput-tool/#installation-self-contained-executable):
 
-```shell
+```bash
 Particular.EndpointThroughputCounter.exe postgresql [options] --connectionString "Server=SERVER;Database=DATABASE;Port=5432;User Id=USERID;Password=PASSWORD;"
 ```
 
@@ -384,13 +384,13 @@ Once installed, execute the tool with the URLs for the ServiceControl and monito
 
 If the tool was [installed as a .NET tool](/nservicebus/throughput-tool/#installation-net-tool-recommended):
 
-```shell
+```bash
 throughput-counter servicecontrol [options] --serviceControlApiUrl http://localhost:33333/api/ --monitoringApiUrl http://localhost:33633/
 ```
 
 Or, if using the [self-contained executable](/nservicebus/throughput-tool/#installation-self-contained-executable):
 
-```shell
+```bash
 Particular.EndpointThroughputCounter.exe servicecontrol [options] --serviceControlApiUrl http://localhost:33333/api/ --monitoringApiUrl http://localhost:33633/
 ```
 
@@ -439,7 +439,7 @@ The generated report may contain terms which are considered confidential or prop
 
 The tool can be configured to mask selected terms. Masking is not case sensitive.
 
-```shell
+```bash
 throughput-counter [command] [options] --queueNameMasks Samples Simple
 ```
 
@@ -456,7 +456,7 @@ This will result in a report file with masked data, such as:
 
 To update the tool to the latest version, execute the following command in a terminal window:
 
-```shell
+```bash
 dotnet tool update -g Particular.EndpointThroughputCounter --add-source https://f.feedz.io/particular-software/packages/nuget/index.json
 ```
 
@@ -464,7 +464,7 @@ dotnet tool update -g Particular.EndpointThroughputCounter --add-source https://
 
 To uninstall the tool, execute the following command in a terminal window:
 
-```shell
+```bash
 dotnet tool uninstall -g Particular.EndpointThroughputCounter
 ```
 
@@ -665,7 +665,7 @@ Unless `--customerName` is specified, the tool prompts for a customer name befor
 
 To rule this out, run the tool with the customer name supplied so that it never prompts:
 
-```shell
+```bash
 throughput-counter [command] [options] --customerName "My Company" --unattended
 ```
 
@@ -680,6 +680,6 @@ The tool writes its error details to the standard error stream. PowerShell refor
 
 To capture the complete output on Windows, run the tool through `cmd` so that PowerShell does not reformat the streams, then attach the resulting file to the support case:
 
-```shell
+```bash
 cmd /c "throughput-counter [command] [options] > throughput-run.log 2>&1"
 ```

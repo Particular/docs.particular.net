@@ -32,7 +32,7 @@ Next, modify the Error instance container by changing the [`REMOTEINSTANCES` env
 
 This example of a `REMOTEINSTANCES` value (as it would be used in a `docker run` command) shows two remote instances on the Docker internal network:
 
-```shell
+```bash
 -e REMOTEINSTANCES='[{"api_uri":"http://audit-1:44444/api"},{"api_uri":"http://audit-2:44444/api"}]'
 ```
 

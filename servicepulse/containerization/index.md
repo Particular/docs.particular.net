@@ -11,7 +11,7 @@ ServicePulse can be deployed on containers using the [`particular/servicepulse` 
 
 The container can be created as shown in this minimal example using `docker run`:
 
-```shell
+```bash
 docker run -d --name servicepulse -p 9090:9090 \
     -e SERVICECONTROL_URL="http://servicecontrol:33333" \
     -e MONITORING_URL="http://servicecontrol-monitoring:33633" \

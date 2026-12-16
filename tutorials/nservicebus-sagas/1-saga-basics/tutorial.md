@@ -225,7 +225,7 @@ You can now press <kbd>F5</kbd> and test the `ShippingPolicy` saga. By sending a
 
 The **Shipping** endpoint console should show the following output:
 
-```code
+```text
  info: Shipping.ShippingPolicy[0]
        OrderPlaced message received for 95728c31-b926-46bc-9a9e-8dbe57dee5e0.
  info: Shipping.ShippingPolicy[0]

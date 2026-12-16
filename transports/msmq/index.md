@@ -65,7 +65,7 @@ From the Windows "Server Manager Add Roles and Features" wizard, enable `Message
 
 The DISM command line equivalent is:
 
-```shell
+```bash
 DISM.exe /Online /NoRestart /English /Enable-Feature /all /FeatureName:MSMQ-Server
 ```
 
@@ -75,7 +75,7 @@ From the Control Panel, choose Programs. Then run the Windows Features Wizard by
 
 The DISM command line equivalent is:
 
-```shell
+```bash
 DISM.exe /Online /NoRestart /English /Enable-Feature /all /FeatureName:MSMQ-Server
 ```
 

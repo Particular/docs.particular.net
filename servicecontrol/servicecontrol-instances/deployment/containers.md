@@ -12,7 +12,7 @@ ServiceControl Error instances are deployed using the [`particular/servicecontro
 
 The following minimal example uses `docker run` to host an Error instance on AWS, with [Amazon SQS](/servicecontrol/transports.md#amazon-sqs) as the transport, Amazon Aurora PostgreSQL for [PostgreSQL storage](/servicecontrol/storage/postgresql/), and [Amazon S3](/servicecontrol/storage/external-body/amazon-s3.md) for message bodies:
 
-```shell
+```bash
 docker run -d --name error -p 33333:33333 \
     -e AWS_REGION=us-east-1 \
     -e TRANSPORTTYPE=AmazonSQS \
@@ -42,7 +42,7 @@ Do not use `--setup` or `--setup-and-run` with an [ingestion-only worker](/servi
 
 include: servicecontrol-container-skip-queue-creation
 
-```shell
+```bash
 # Using docker run
 docker run --rm {OPTIONS} particular/servicecontrol --setup --skip-queue-creation
 ```

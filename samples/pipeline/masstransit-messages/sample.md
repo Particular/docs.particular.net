@@ -18,7 +18,7 @@ This sample requires a local instance of RabbitMQ.
 
 The easiest way to do this is to run RabbitMQ in Docker by running the following command
 
-```shell
+```bash
 docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 ```
 
@@ -154,7 +154,7 @@ When running the sample, both endpoints receive and process each event published
 
 **MassTransit Endpoint**
 
-```shell
+```text
  info: MassTransit[0]
        Configured endpoint Message, Consumer: MTEndpoint.MessageConsumer
  info: Microsoft.Hosting.Lifetime[0]
@@ -175,7 +175,7 @@ When running the sample, both endpoints receive and process each event published
 
 **NServiceBus Subscriber**
 
-```log
+```text
  info: Microsoft.Hosting.Lifetime[0]
        Application started. Press Ctrl+C to shut down.
  info: Microsoft.Hosting.Lifetime[0]

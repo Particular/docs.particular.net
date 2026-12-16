@@ -53,7 +53,7 @@ When adding a ServiceControl instance the configured port number is checked to e
 
 If the service fails to start, check if the configured port (typically port 33333) is available. To do this, open an elevated command prompt and issue the following command:
 
-```shell
+```bash
 netstat -a -b
 ```
 or install and use the provided [ServiceControl Management PowerShell module](https://www.powershellgallery.com/packages/Particular.ServiceControl.Management) cmdlet to check a specific port:

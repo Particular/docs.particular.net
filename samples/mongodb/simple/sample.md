@@ -16,11 +16,11 @@ Ensure an instance of [MongoDB](https://www.mongodb.com/) is running on `localho
 
 The easiest way to do this is to run MongoDB in Docker:
 
-```shell
+```bash
 docker run -d -p 27017:27017 --name TestMongoDB mongo:latest --replSet tr0
 ```
 
-```shell
+```bash
 docker exec -it TestMongoDB mongosh --eval '
 rs.initiate({
   _id: "tr0",

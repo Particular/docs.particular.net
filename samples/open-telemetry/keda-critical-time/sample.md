@@ -47,7 +47,7 @@ Run all commands from the directory that contains the solution file.
 
 ### Create the cluster and install KEDA
 
-```shell
+```bash
 kind create cluster --name nservicebus-keda --image kindest/node:v1.36.4
 kubectl apply --server-side -f https://github.com/kedacore/keda/releases/download/v2.21.1/keda-2.21.1.yaml
 kubectl wait --for=condition=available deployment --all --namespace keda --timeout=180s
@@ -60,7 +60,7 @@ kubectl wait --for=condition=available deployment --all --namespace keda --timeo
 
 Publish the projects one at a time. Publishing the solution builds both images in parallel, which can fail while the base image is downloaded for the first time.
 
-```shell
+```bash
 dotnet publish Receiver -f net10.0 --os linux -t:PublishContainer
 dotnet publish Sender -f net10.0 --os linux -t:PublishContainer
 kind load docker-image keda-critical-time-receiver:latest keda-critical-time-sender:latest --name nservicebus-keda
@@ -70,14 +70,14 @@ kind load docker-image keda-critical-time-receiver:latest keda-critical-time-sen
 
 Deploy RabbitMQ and Prometheus first, and wait until they are available:
 
-```shell
+```bash
 kubectl apply -f k8s/infrastructure.yaml
 kubectl wait --for=condition=available deployment --all --namespace nservicebus-keda --timeout=180s
 ```
 
 Then deploy the endpoints and the KEDA configuration:
 
-```shell
+```bash
 kubectl apply -f k8s/endpoints.yaml
 kubectl apply -f k8s/scaled-object.yaml
 ```
@@ -88,19 +88,19 @@ The receiver starts with one instance, which creates its queue. The sender has n
 
 Watch the autoscaler in one terminal. KEDA creates a [HorizontalPodAutoscaler (HPA)](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) named `keda-hpa-receiver`:
 
-```shell
+```bash
 kubectl get hpa --namespace nservicebus-keda --watch
 ```
 
 To see the instances, including when there are none, watch the deployment in another terminal:
 
-```shell
+```bash
 kubectl get deployment/receiver --namespace nservicebus-keda --watch
 ```
 
 Start the sender in another terminal:
 
-```shell
+```bash
 kubectl scale deployment/sender --replicas=1 --namespace nservicebus-keda
 ```
 
@@ -110,13 +110,13 @@ If the load continues, the autoscaler then slowly removes instances until the re
 
 To see the metric, forward the Prometheus port, open `http://localhost:9090`, and run the query from the [scaling configuration](#code-walk-through-scaling-on-critical-time):
 
-```shell
+```bash
 kubectl port-forward service/prometheus 9090 --namespace nservicebus-keda
 ```
 
 ### Stop the load
 
-```shell
+```bash
 kubectl scale deployment/sender --replicas=0 --namespace nservicebus-keda
 ```
 
@@ -129,7 +129,7 @@ To start the receiver again, start the sender. KEDA notices the first message wi
 
 ### Clean up
 
-```shell
+```bash
 kind delete cluster --name nservicebus-keda
 ```
 

@@ -25,7 +25,7 @@ Press <kbd>Enter</kbd> in the Sender console window to send one.
 
 The receiver reads messages off a queue and processes them. By default, it runs in a fault simulation mode, which causes message processing to fail, including the one that has just been sent.
 
-```cmd
+```text
 fail: NServiceBus.MoveToError[0]
       Moving message '6e387659-ea6b-47ee-8223-b31b00aa3d9f' to the error queue 'error' because processing failed due to an exception:
       System.Exception: Simulated error.
@@ -35,7 +35,7 @@ fail: NServiceBus.MoveToError[0]
 
 Press <kbd>t</kbd> to disable the fault simulation mode so that the message is processed correctly once retried.
 
-```cmd
+```text
 t
 Fault mode disabled
 ```
@@ -62,7 +62,7 @@ Once the process is completed, go back to the Receiver console window.
 
 The receiver now processes the message successfully.
 
-```cmd
+```text
 t
 Fault mode disabled
 info: SimpleMessageHandler[0]

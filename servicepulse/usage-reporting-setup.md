@@ -231,7 +231,7 @@ By default, ServiceControl uses the credentials from the transport connection st
 
 For example, to create a user that can query metrics but cannot read, write, or declare any queue:
 
-```shell
+```bash
 rabbitmqctl add_user sc_usage '<PASSWORD>'
 rabbitmqctl set_user_tags sc_usage monitoring
 rabbitmqctl set_permissions -p <VHOST> sc_usage "" "" ""
@@ -256,7 +256,7 @@ To verify the permissions, use the credentials of the usage reporting user to ca
 
 The first two requests must succeed and the last one must be refused:
 
-```shell
+```bash
 curl -u sc_usage:<PASSWORD> http://<HOST>:15672/api/overview
 curl -u sc_usage:<PASSWORD> "http://<HOST>:15672/api/queues/<VHOST>?page=1&page_size=10"
 curl -u sc_usage:<PASSWORD> -X POST -H "content-type: application/json" \
@@ -279,7 +279,7 @@ Adjust the pattern to match the configured instance name and throughput data que
 
 Grant `configure`, `write`, and `read` permissions on these names using a pattern, for example:
 
-```shell
+```bash
 rabbitmqctl set_permissions -p <VHOST> sc_transport \
   '^(Particular\.ServiceControl(\.(staging|Errors))?|ServiceControl\.ThroughputData)$' \
   '^(Particular\.ServiceControl(\.(staging|Errors))?|ServiceControl\.ThroughputData)$' \

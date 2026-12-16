@@ -46,7 +46,7 @@ docker run --rm {OPTIONS} particular/servicecontrol:{TAG} --import-failed-errors
 
 1. First stop the instance using the ServiceControl Management Utility or by stopping the Windows service directly.
 2. Run the following command line:
-```cmd
+```bash
 ServiceControl.exe --import-failed-errors
 ```
 3. After the import has completed, start the instance using the ServiceControl Management Utility or by starting the Windows service directly.
@@ -64,7 +64,7 @@ docker run --rm {OPTIONS} particular/servicecontrol-audit:{TAG} --import-failed-
 
 1. First stop the instance using the ServiceControl Management Utility or by stopping the Windows service directly.
 2. Run the following command line:
-```cmd
+```bash
 ServiceControl.Audit.exe --import-failed-audits
 ```
 3. After the import has completed, start the instance using the ServiceControl Management Utility or by starting the Windows service directly.

@@ -2,7 +2,7 @@ Before running the container image normally, it must run in setup mode to create
 
 The container image will run in setup mode by adding the `--setup` argument. For example:
 
-```shell
+```bash
 # Using docker run
 docker run --rm {OPTIONS} {IMAGE} --setup
 ```
@@ -17,7 +17,7 @@ The setup process should be repeated any time the container is [updated to a new
 
 Instead of running `--setup` as a separate container, the setup and run operations can be combined using the `--setup-and-run` argument:
 
-```shell
+```bash
 # Using docker run
 docker run {OPTIONS} {IMAGE} --setup-and-run
 ```
