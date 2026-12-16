@@ -735,31 +735,30 @@ File extensions scanned for snippets include:
 * `.yaml`
 * `Dockerfile`
 
-#### Snippets are highlighted using highlightjs
+#### Code fence languages
 
-* [Documentation](https://highlightjs.readthedocs.io/)
-* [Language List](https://highlightjs.readthedocs.io/en/latest/css-classes-reference.html#language-names-and-aliases)
+Specify a language on each code fence. The site loads the [highlight.js](https://highlightjs.org/) common bundle plus PowerShell and disables automatic language detection. Missing or unsupported languages render as plain text without a build error.
 
-#### Inline Code
+| Content | Language | Aliases |
+|---|---|---|
+| Commands to copy and run | `bash` | `sh` |
+| PowerShell commands | `powershell` | `ps`, `ps1`, `pwsh` |
+| Commands with prompts and output | `shell` | `console`, `shellsession` |
+| Console output or logs | `text` | `txt`, `plaintext` |
+| C# | `csharp` | `cs`, `c#` |
+| XML or HTML | `xml` | `html` |
+| JSON | `json` | |
+| YAML | `yaml` | `yml` |
+| INI or TOML | `ini` | `toml` |
+| SQL | `sql` | |
+| JavaScript | `javascript` | `js` |
+| TypeScript | `typescript` | `ts` |
+| Markdown | `markdown` | `md` |
+| Diff | `diff` | `patch` |
 
-* [highlight.js demo](https://highlightjs.org/static/demo/)
-* [highlight.js languages](https://github.com/highlightjs/highlight.js/tree/main/src/languages)
+The table lists common choices, not every language in the bundle. The site doesn't load `cmd`, `bat`, `dos`, `dockerfile`, `env`, `http`, `hcl`, `bicep`, or `log`. Use `bash` for commands such as `dotnet build` even on Windows. Use `text` for unsupported syntax. The site renders `mermaid` as a diagram.
 
-| language                | key            |
-|-------------------------|----------------|
-| c#                      | `cs`           |
-| xml                     | `xml`          |
-| command line            | `bash`         |
-| powershell              | `ps`           |
-| json                    | `json`         |
-| sql                     | `sql`          |
-| console or log output   | `text`         |
-
-The site loads the highlight.js common languages plus PowerShell. A language outside that set, such as `cmd` or `dockerfile`, renders as plain text, and the build does not report it. Use `bash` for Windows command lines too.
-
-Use `shell` only for a session that shows commands together with their output. In a `shell` block, only lines that start with a prompt such as `> ` are highlighted, and a `#` comment line counts as a prompt. The copy button copies the prompts as well, so use `bash` for commands the reader copies and runs.
-
-**Always use fenced code blocks with a language.** A code block without a language is not highlighted.
+The copy button includes prompts, so omit them from commands readers should run. Use `shell` only to show a session with output. Prefix each command with `> ` and leave output lines unprefixed. The highlighter treats lines without a prompt as output, so bare commands stay plain. It also treats a leading `#` as a prompt, so put explanatory comments in the surrounding prose.
 
 > **_NOTE:_** For `.razor` files, since the `#region` keyword that is used to identify snippets can only be used inside of a razor code block, the language of the snippet will be changed from `razor` to `cs`, due to the current limitations of highlightjs for `.razor` files.
 
