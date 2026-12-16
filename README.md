@@ -798,6 +798,8 @@ End a line with `[!code ++]` or `[!code --]` to show it as added or removed. Put
 
 The marker can use `//`, `#`, `--`, `;`, `'`, `/* */` or `<!-- -->` comments, or no comment at all. It must be lowercase and the last thing on the line. The rendered page does not show the markers, and the copy button copies the code without the removed lines.
 
+In upgrade guides, keep the before and after examples. Use `[!code ++]` in the after example when a new line would be hard to spot among unchanged lines. For example, when an upgrade adds `STORAGETYPE=RavenDB` to a list of environment variables, mark only that line. Avoid `[!code --]` in the before example because copying it would omit part of the original configuration.
+
 The markers also work in [snippets](#code-snippets). Use the comment syntax of the snippet's file, for example `// [!code ++]` in a `.cs` file or `<!-- [!code ++] -->` in a `.config` file.
 
 ##### Using comments

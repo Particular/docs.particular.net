@@ -196,7 +196,7 @@ When a page, include, or snippet uses one of these features, read the linked sec
 - [Chips on a heading](../../../README.md#chips-on-a-heading): Check the version or range against [Supported Versions](#supported-versions). Remove obsolete version chips except in ServicePulse docs, where they should only be reported. For a retired setting, check that the page explains what replaced it. Replace standalone "Added in version" lines under headings with chips. Keep option-specific applicability lines in italics as described in `AGENTS.md`.
 - [Tabs](../../../README.md#tabs): Check that each tab stands on its own and that groups for the same options use matching labels. Suggest tabs for repeated platform instructions rather than restructuring the page unless asked.
 - [Code block titles](../../../README.md#code-block-titles): Suggest a title when readers need to know which file to edit. Check links to the block when its anchor changes.
-- [Added and removed lines](../../../README.md#added-and-removed-lines): Verify that the code readers copy is complete and valid after removing the deleted lines. Keep the before and after examples in upgrade guides.
+- [Added and removed lines](../../../README.md#added-and-removed-lines): Verify that the code readers copy is complete and valid after removing the deleted lines. In upgrade guides, keep both the before and after examples. Suggest highlighting additions that are hard to spot in the after example.
 - [Code fence languages](../../../README.md#code-fence-languages): Suggest `bash` or `powershell` for copyable commands, `shell` for sessions with prompts and output, and `text` for output alone. Flag unsupported languages such as `cmd` as suggestions, not build failures.
 
 ---
