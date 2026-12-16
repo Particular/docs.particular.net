@@ -63,7 +63,7 @@ Review from the reader's perspective for that version, not the transition that c
 - Present the recommended API/pattern as the way to use it for that version
 - Avoid framing the recommended path as one more choice unless there are supported alternatives for new work
 - Move migration details, obsolete APIs, and compatibility notes to upgrade guides when they help existing users move forward
-- Use versioned partials or callout boxes for older-supported-version notes in library docs; product docs (ServiceControl, ServicePulse) state version differences inline, see `AGENTS.md`
+- Use versioned partials or callout boxes for older-supported-version notes in library docs; product docs (ServiceControl, ServicePulse) state version differences inline and with a `chip:` line under setting headings, see `AGENTS.md` and [Chips on a heading](../../../README.md#chips-on-a-heading)
 - Upgrade guides follow the pattern in `AGENTS.md`: what changed, who must act, and before/after examples
 - In library docs, each major has one view. Describe the latest minor of that major and name the version in the text for minor features ("In version 9.2 and later, ..."), including the earlier default when a minor changes one
 - Content useful only while old minor is supported should not dominate newer major version pages
@@ -137,7 +137,7 @@ Content that only applies to unsupported versions is obsolete, even if it is acc
 
 **Source:** `nservicebus/upgrades/supported-versions.json` lists the supported minors per NuGet package; `Mainstream` and `Extended` both count as supported. It is generated; never edit it. End dates are in `supported-versions-nservicebus.include.md` and `supported-versions-downstreams.include.md` in the same folder. `all-versions.include.md` also lists unsupported versions, so don't use it as the source.
 
-**Map the page to a package** via its frontmatter `component:` in `components/nugetAlias.txt` (for example `Rabbit: NServiceBus.RabbitMQ`); partial file names use the same alias. Pages without `component:` have no version dropdown; check their version mentions against the package they name.
+**Map the page to a package** via its frontmatter `component:` in `components/nugetAlias.txt` (for example `Rabbit: NServiceBus.RabbitMQ`); partial file names use the same alias. Pages without `component:` have no version dropdown; check their version mentions against the package they name. For ServiceControl pages, `servicecontrol/upgrades/supported-versions.md` lists the supported versions. Only the latest ServicePulse version is supported (`servicepulse/support-policy.md`); report obsolete ServicePulse version content instead of removing it.
 
 ```bash
 # Output can run into the next package; stop at this package's closing `]`
@@ -185,7 +185,19 @@ Canonical casing:
 
 # Markdown Rules
 
-ATX headers (`## Header`). Blank line before/after headers. Use `-` for lists, numbered for sequences. Blank line before/after lists. Language identifiers in code fences. Use `code` for variables. Descriptive link text — never "click here".
+ATX headers (`## Header`). Blank line before/after headers. Use `-` for lists, numbered for sequences. Blank line before/after lists. Language identifiers in code fences, from the languages the site loads (see [Code fence languages](../../../README.md#code-fence-languages)). Use `code` for variables. Descriptive link text — never "click here".
+
+---
+
+# Docs Engine Features
+
+When a page, include, or snippet uses one of these features, read the linked section of the repository README for syntax and build checks. Report build failures as critical issues.
+
+- [Chips on a heading](../../../README.md#chips-on-a-heading): Check the version or range against [Supported Versions](#supported-versions). Remove obsolete version chips except in ServicePulse docs, where they should only be reported. For a retired setting, check that the page explains what replaced it. Replace standalone "Added in version" lines under headings with chips. Keep option-specific applicability lines in italics as described in `AGENTS.md`.
+- [Tabs](../../../README.md#tabs): Check that each tab stands on its own and that groups for the same options use matching labels. Suggest tabs for repeated platform instructions rather than restructuring the page unless asked.
+- [Code block titles](../../../README.md#code-block-titles): Suggest a title when readers need to know which file to edit. Check links to the block when its anchor changes.
+- [Added and removed lines](../../../README.md#added-and-removed-lines): Verify that the code readers copy is complete and valid after removing the deleted lines. In upgrade guides, keep both the before and after examples. Suggest highlighting additions that are hard to spot in the after example.
+- [Code fence languages](../../../README.md#code-fence-languages): Suggest `bash` or `powershell` for copyable commands, `shell` for sessions with prompts and output, and `text` for output alone. Flag unsupported languages such as `cmd` as suggestions, not build failures.
 
 ---
 
@@ -225,6 +237,8 @@ curl -sIL -o /dev/null -w '%{http_code} %{url_effective}\n' "URL"
 # Anchor Stability
 
 Docs engine generates anchors from heading stack. New H2 resets the stack; sub-headings append. Reparenting a heading under a new H2 changes its slug and breaks external links. When restructuring, keep headings at original level or verify cross-page links.
+
+Tabs and titled code blocks also get anchors (see [Docs Engine Features](#docs-engine-features)). Check inbound links when renaming a tab label or changing a code block's `id`. Renaming a code block title changes its anchor only when the block has no explicit `id`.
 
 ---
 
@@ -276,4 +290,4 @@ If `dotnet` is missing, the restore fails, or the Particular feed (`f.feedz.io`)
 
 If stale generated files cause failures, ask before running `git clean -dxf`; it deletes all untracked files.
 
-`dotnet docstool test` passing is necessary but not sufficient — it does not validate external links or content quality. Link validation and content review must be done manually.
+`dotnet docstool test` passing is necessary but not sufficient — it does not validate external links or content quality. Link validation and content review must be done manually. It also does not check chip labels, tab content, or whether code without its removed lines is valid; see [Docs Engine Features](#docs-engine-features).
