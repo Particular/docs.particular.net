@@ -49,7 +49,7 @@ When content differs by an option the reader chooses, such as the storage type, 
 
 - Give each option its own heading, table row, or list item. Do not describe more than one option in a paragraph.
 - Make each option complete where it stands, with its own example. Do not describe one option as changes to the example of another option.
-- When a setting applies to one option only, say so in a line directly under the setting heading, for example `_Applies only to RavenDB storage_`.
+- When a setting applies to one option only, say so in a chip directly under the setting heading, for example `chip[warning]: RavenDB only`. See "Chips on a heading" in `README.md`.
 - State a rule or a version difference once per page, and explain it on one page. Other pages link to that page and do not repeat the explanation. Check the rendered page for repeats, because an include can restate what the page already says.
 
 ## Upgrade guides
