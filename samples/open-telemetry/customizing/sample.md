@@ -37,7 +37,7 @@ The handler for `CreateOrder` includes a custom activity that wraps around the b
 
 snippet: custom-activity-in-handler
 
-This will automatically be created as a child activity of the invoke handler activity created by NServiceBus. The NServiceBus send message activity will treat this custom activity as its parent.
+This will automatically be created as a child activity of the invoke handler activity created by NServiceBus. The custom activity stays active until the handler method returns, so both NServiceBus send message activities treat it as their parent.
 
 ```
 Send CreateOrder
@@ -45,7 +45,7 @@ Send CreateOrder
     Invoke CreateOrderHandler
       Billing Order <-- Custom activity
         Send BillOrder
-      Send ShipOrder
+        Send ShipOrder
 ```
 
 ### Adding tags
