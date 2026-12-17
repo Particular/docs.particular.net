@@ -12,7 +12,7 @@ The NServiceBus Messaging Bridge supports several key scenarios, including:
 
 ## Migrate to a different transport
 
-Migrating from one transport (messaging infrastucture) to another can be a complex task. In-flight messages (i.e. ones that have been sent but not yet processed) must be accounted for at all times. Some common examples of in-flight messages:
+Migrating from one transport (messaging infrastructure) to another can be a complex task. In-flight messages (i.e. ones that have been sent but not yet processed) must be accounted for at all times. Some common examples of in-flight messages:
 
 - Messages in a queue, waiting to be processed by an instance of the logical endpoint
 - Messages in the error queue, waiting to be retried (or picked up by ServiceControl)
@@ -24,7 +24,7 @@ For example, consider a system migrating from the MSMQ transport to SQL Server. 
 
 ### Initial situation
 
-Consider a sample migration scenario system with four endpoints that communicate with each other via messaging.  Initially, all four endpoints use the MSMQ transport. Each endpoint can communicate with the others, but for simplicity the number of arrows between them are reduced.
+Consider a sample migration scenario with four endpoints that communicate with each other via messaging. Initially, all four endpoints use the MSMQ transport. Each endpoint can communicate with the others, but for simplicity the number of arrows between them are reduced.
 
 ```mermaid
 flowchart LR
