@@ -13,6 +13,8 @@ It is possible to change the enclosed message type header for all emitted messag
 
 To invoke the correct message handlers for incoming messages, NServiceBus must be able to map the incoming transport message to a [message type](/nservicebus/messaging/messages-events-commands.md).
 
+Disabling [assembly scanning](/nservicebus/hosting/assembly-scanning.md) does not by itself disable dynamic type loading. Scanning discovers message types at startup. Dynamic type loading lets NServiceBus resolve an unfamiliar type when a message arrives.
+
 The mapping rules are as follows:
 
 1. If the header is present, NServiceBus resolves each entry separately:
@@ -25,16 +27,6 @@ The mapping rules are as follows:
 
 > [!NOTE]
 > Message type inference based on the message body content if the `NServiceBus.EnclosedMessageTypes` header is missing is only supported from NServiceBus version 7.4 or higher
-
-## Message types without assembly scanning
-
-When [assembly scanning](/nservicebus/hosting/assembly-scanning.md) is disabled, registering a handler for `IOrderShipped` registers that interface. It does not register every class that implements it. This applies to both manual and source-generated handler registration.
-
-Suppose a publisher sends `OrderShipped` from version 1.1 of a contracts assembly. The subscriber has version 1.0, which contains the same class. If .NET cannot load the requested version and only `IOrderShipped` is registered, the full name fallback cannot find `OrderShipped`. The serializer may receive only the interface or several unrelated interfaces instead of the concrete class.
-
-An earlier message from version 1.0 can mask the problem. If NServiceBus loads and registers `OrderShipped` from that message, the fallback can find it when a message from version 1.1 arrives. Restarting the subscriber clears this registration.
-
-For best compatibility, [keep the assembly version stable](/nservicebus/messaging/sharing-contracts.md#versioning) even when the NuGet package version changes.
 
 ## Custom type inference
 

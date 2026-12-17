@@ -94,7 +94,7 @@ Automatic runtime discovery of handlers, sagas, features, and installers is perf
 
 ### Disable assembly scanning
 
-Disabling assembly scanning also disables automatic discovery of message types. Registering a handler for an interface does not register its concrete implementations. See [message type detection](/nservicebus/messaging/message-type-detection.md#message-types-without-assembly-scanning) for an example involving different versions of a contracts assembly.
+Assembly scanning can be completely disabled. When disabled, no assemblies are scanned, and all components must be explicitly registered.
 
 snippet: DisableAssemblyScanning
 
