@@ -1,0 +1,2 @@
+- The service instance ID must be unique for each instance. If instances share an ID, their metrics are written to the same time series, and the query returns incorrect results. The sample uses the pod name, which also makes it possible to compare instances in Prometheus.
+- The view sets the histogram buckets for critical time. NServiceBus records critical time in seconds, but the default OpenTelemetry buckets (0, 5, 10, 25, and so on) have no detail below five seconds. Choose boundaries around the target critical time, and make one of them equal to the target.

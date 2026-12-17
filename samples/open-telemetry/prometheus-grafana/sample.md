@@ -47,21 +47,7 @@ The listener is available via the `OpenTelemetry.Exporter.Prometheus.HttpListene
 
 snippet: enable-prometheus-http-listener
 
-The raw metrics retrieved through the scraping endpoint look as follows:
-
-```text
-# HELP nservicebus_messaging_successes Total number of messages processed successfully by the endpoint.
-# TYPE nservicebus_messaging_successes counter
-nservicebus_messaging_successes{execution_result="success",nservicebus_discriminator="main",nservicebus_message_handler_types="SomeMessageHandler",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 850 1657693075515
-
-# HELP nservicebus_messaging_fetches Total number of messages fetched from the queue by the endpoint.
-# TYPE nservicebus_messaging_fetches counter
-nservicebus_messaging_fetches{nservicebus_discriminator="main",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 1060 1657693075515
-
-# HELP nservicebus_messaging_failures Total number of messages processed unsuccessfully by the endpoint.
-# TYPE nservicebus_messaging_failures counter
-nservicebus_messaging_failures{error_type="System.Exception",execution_result="failure",nservicebus_discriminator="main",nservicebus_message_handler_types="SomeMessageHandler",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 210 1657693075515
-```
+partial: raw-metrics
 
 The diagram below shows the overall component interactions:
 
@@ -84,13 +70,7 @@ In a production environment, the Prometheus service must be configured to retrie
 
 Open Prometheus on `http://localhost:9000/graph`.
 
-NServiceBus pushes events for *success, failure, and fetched*. These events must be converted to rates by a query. For example, the `nservicebus_messaging_successes_total` metric can be queried as:
-
-```
-avg(rate(nservicebus_messaging_successes_total[5m]))
-```
-
-![Prometheus graphs based on query](example-prometheus-graph.png)
+partial: graph-query
 
 ## Grafana
 
@@ -100,7 +80,7 @@ For a production environment, Grafana must be installed and configured to displa
 
 ### Dashboard
 
-This sample includes an [export of the Grafana dashboard](grafana-endpoints-dashboard.json) which can be [imported](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/) as a reference.
+partial: dashboard-export
 
 To create a custom dashboard using Prometheus data, the following steps must be performed:
 
