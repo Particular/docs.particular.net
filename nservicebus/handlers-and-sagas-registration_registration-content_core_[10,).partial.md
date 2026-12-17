@@ -97,13 +97,13 @@ Automatic runtime discovery of handlers, sagas, features, and installers is perf
 
 ### Disable assembly scanning
 
-Disabling assembly scanning also disables automatic discovery of message types. Registering a handler for an interface does not register its concrete implementations. See [message type detection](/nservicebus/messaging/message-type-detection.md#message-types-without-assembly-scanning) for an example involving different versions of a contracts assembly.
+Assembly scanning can be completely disabled. When disabled, no assemblies are scanned, and all components must be explicitly registered.
 
 snippet: DisableAssemblyScanning
 
 When assembly scanning is disabled, message handlers, sagas, features, and installers must be explicitly registered. Messages received without a registered handler or saga [will fail and be moved to the error queue](/nservicebus/handlers/?version=core_10#no-handler-for-a-message).
 
-In NServiceBus 10.3 and later, use `AddMessageType<T>()` to register a message type without adding a handler or saga for it.
+In NServiceBus 10.3 and later, use `AddMessageType<T>()` to register a message type without adding a handler or saga for it. For example, if a subscriber handles `IOrderShipped`, call `endpointConfiguration.AddMessageType<OrderShipped>()` to register the concrete event. The subscriber can then match `OrderShipped` by its full name even when the publisher uses a newer version of the contracts assembly.
 
 Trimmed and Native AOT applications must disable assembly scanning. Starting in NServiceBus 10.3, these endpoints fail at startup if scanning is enabled. See [reflection-based features](/nservicebus/messaging/trimming-safe-messaging-overloads.md#reflection-based-features) and [registering message types](/nservicebus/messaging/trimming-safe-messaging-overloads.md#registering-message-types).
 
