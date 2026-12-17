@@ -1,7 +1,7 @@
 ---
 title: Usage scenarios
 summary: Scenarios in which the NServiceBus Messaging Bridge can be used in a system
-reviewed: 2025-06-13
+reviewed: 2026-12-17
 component: Bridge
 ---
 The NServiceBus Messaging Bridge supports several key scenarios, including:
@@ -18,13 +18,13 @@ Migrating from one transport (messaging infrastructure) to another can be a comp
 - Messages in the error queue, waiting to be retried (or picked up by ServiceControl)
 - Messages in ServiceControl, waiting to be retried
 
-When planning to move an endpoint, NServiceBus automatically handles new messages sent after the endpoint is redeployed on the new transport. However in-flight messages must be carefully considered to ensure these messages arrive at the correct destination, which is not always the place where these messages were originally sent.
+When an endpoint is moved, NServiceBus automatically handles new messages sent after the endpoint is redeployed on the new transport. However, in-flight messages must be carefully considered to ensure these messages arrive at the correct destination, which is not always the place where these messages were originally sent.
 
 For example, consider a system migrating from the MSMQ transport to SQL Server. Migrating all endpoints at once is risky, as in-flight messages would remain stuck in MSMQ. Instead, the NServiceBus Messaging Bridge allows endpoints to be migrated incrementally, enabling safe and controlled transitions between transports.
 
 ### Initial situation
 
-Consider a sample migration scenario with four endpoints that communicate with each other via messaging. Initially, all four endpoints use the MSMQ transport. Each endpoint can communicate with the others, but for simplicity the number of arrows between them are reduced.
+Consider a sample migration scenario with four endpoints that communicate with each other via messaging. Initially, all four endpoints use the MSMQ transport. Each endpoint can communicate with the others, but for simplicity the number of arrows between them is reduced.
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,9 @@ In this scenario, a new endpoint is introduced which will act as the bridge. The
 
 ### Finishing the migration
 
-Once all endpoints are migrated, the bridge can be updated to include only SQL Server transports. This setup ensures that any in-flight messages retried by ServiceControl are routed through the bridge and delivered to their intended destination on the new SQL Server transport.
+Once all endpoints are migrated, update the bridge so that all four endpoints are registered on the SQL Server `BridgeTransport`. Keep the MSMQ `BridgeTransport` configured, even though none of the four endpoints are registered on it anymore. The bridge requires at least two transports. It must also remain connected to MSMQ to receive in-flight messages sent there, such as failed messages retried by ServiceControl. The bridge then delivers those messages to their intended destination on the SQL Server transport.
+
+The bridge can be decommissioned when no in-flight messages remain on the MSMQ transport and ServiceControl no longer uses MSMQ.
 
 ## Multiple transports
 
@@ -70,12 +72,12 @@ In a distributed or microservices-based system, each endpoint should be free to 
 
 In a multiple transport scenario, error and audit messages often need to be collected by a single ServiceControl instance, rather than separate instances per transport. The NServiceBus Messaging Bridge can be used to route these messages to a central ServiceControl instance across different transports.
 
-The [configuration documentation](/nservicebus/bridge/configuration.md) describes how this can be achieved.
+The [configuration documentation](/nservicebus/bridge/configuration.md#bridging-platform-queues) describes how this can be achieved.
 
 ## Multiple instances of a transport
 
 Another possible scenario is where there are multiple instances of the same transport. As with [multiple transports](#multiple-transports), this is a scenario which could remain in place for the life of the system.
 
-An example of this scenario is using different namespaces in Azure Service Bus, or different SQL Server database instances, or even different SQL Server instances. Finally, a multi-transport deployment is used in a [polycloud distributed system](/architecture/polycloud.md).
+An example of this scenario is using different namespaces in Azure Service Bus, or different SQL Server database instances, or even different SQL Server instances. Both this scenario and [multiple transports](#multiple-transports) can occur in a [polycloud distributed system](/architecture/polycloud.md).
 
-The [bridge sample](/samples/bridge/simple) shows how this is achieved by using the LearningTransport on each side of the bridge. The second instance of the LearningTransport is stored in a different location than the first instance. This simulates endpoints that cannot communicate with each other directly and need the NServiceBus Messaging Bridge to bridge the two instances of the LearningTransport.
+The [bridge sample](/samples/bridge/simple) shows how this is achieved by using the LearningTransport on each side of the bridge. The second instance of the LearningTransport is stored in a different location than the first instance. This simulates endpoints that cannot communicate with each other directly and need the NServiceBus Messaging Bridge to bridge the two instances of the LearningTransport. For an example that uses separate SQL Server databases, see the [SQL Server multi-instance sample](/samples/bridge/sql-multi-instance/).
