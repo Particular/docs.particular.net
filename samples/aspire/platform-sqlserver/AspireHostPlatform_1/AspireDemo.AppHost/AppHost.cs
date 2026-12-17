@@ -1,4 +1,4 @@
-using Particular.Aspire.Hosting.ServicePlatform.ThroughputReporting;
+using Particular.Aspire.Hosting.ServicePlatform.MessageBodyStorage;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
@@ -13,10 +13,10 @@ var platform = builder
 #endregion
 
 #region persistence
-var persistence = platform.AddStorageRavenDB("particular-persistence");
-#endregion
+var serviceControlDb = builder.AddConnectionString("servicecontrol");
 
-var servicecontrol = platform.AddServiceControlErrorInstance("particular-error", persistence);
+platform.WithStorageSqlServer(serviceControlDb, new MessageBodyStorageFileSystem());
+#endregion
 
 #region default-components
 platform.AddDefaultComponents();
