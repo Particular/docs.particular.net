@@ -46,13 +46,7 @@ Navigate to _Monitoring_ → _Metrics_ on the Azure portal dashboard for the con
 
 #### Message processing counters
 
-To monitor the rate of messages being fetched from the queuing system, processed successfully, retried, and failed for the endpoint, use the following metrics:
-
-- `nservicebus.messaging.fetches`
-- `nservicebus.messaging.successes`
-- `nservicebus.messaging.failures`
-
-![Graph showing fetched, success, and failed counters in Application Insights](metrics-counters.png)
+partial: counters
 
 #### Recoverability
 
@@ -80,13 +74,13 @@ partial: enableotel
 
 ### Tracing
 
-The endpoint configures an OpenTelemetry trace provider that includes the `NServiceBus.Core` source and exports collected traces to Azure Monitor.
+The endpoint configures an OpenTelemetry trace provider that includes all sources with a name that starts with `NServiceBus.Core` and exports collected traces to Azure Monitor.
 
 snippet: enable-tracing
 
 ### Meters
 
-The endpoint configures an OpenTelemetry meter provider that includes the `NServiceBus.Core` meter and exports metric data to Azure Monitor.
+The endpoint configures an OpenTelemetry meter provider that includes all meters with a name that starts with `NServiceBus.Core` and exports metric data to Azure Monitor.
 
 snippet: enable-meters
 
