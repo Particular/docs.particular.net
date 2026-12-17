@@ -514,6 +514,36 @@ In version 11, the counters declare a unit: `{message}`, `{retry}` for the retry
 
 In version 11, every counter records 0 once when the endpoint starts, with only the `nservicebus.queue` and `nservicebus.discriminator` tags. Thus a counter is visible in a metrics backend before its first real measurement, and a counter that rarely changes, such as `nservicebus.recoverability.error`, reports 0 instead of no data. Histograms are not seeded. Send-only endpoints do not seed counters. Queries that count series, instead of summing values, see one more series per counter.
 
+#### Metrics shim from the samples
+
+The [metrics shim sample](/samples/open-telemetry/metrics-shim/) contains the `EmitNServiceBusMetrics` feature, which converts NServiceBus.Metrics data to OpenTelemetry instruments. NServiceBus version 9.1 and later emit these metrics natively, so the shim is no longer needed.
+
+No action is required for endpoints that do not use the shim. An endpoint uses the shim when it enables the `EmitNServiceBusMetrics` feature, or when its code creates a `Meter` named `NServiceBus.Core`.
+
+The shim creates its instruments on a meter named `NServiceBus.Core`. In version 11, NServiceBus uses [the same meter name](#opentelemetry-metrics-meter-name-and-version), with instruments that have the same names as the shim instruments. A `MeterProvider` that subscribes to `NServiceBus.Core` collected only the shim instruments in version 10. In version 11, it collects each of these metrics twice, once from the shim and once from NServiceBus, with different units.
+
+Remove the shim from the endpoint. This can be done on version 9.1 or later, before the upgrade to version 11:
+
+1. Remove the `EnableFeature<EmitNServiceBusMetrics>()` call and the `EmitNServiceBusMetrics` class.
+1. Subscribe the `MeterProvider` to the meter that NServiceBus emits, as described in [Meter name and version](#opentelemetry-metrics-meter-name-and-version).
+1. Update dashboards, alerts, and queries for the differences below.
+
+> [!WARNING]
+> The shim reports durations in milliseconds. NServiceBus reports durations in seconds, as the [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/general/metrics/#instrument-units) recommend. A processing time of 250 milliseconds is reported as `250` by the shim and as `0.25` by NServiceBus. Divide thresholds in alerts and dashboards by 1,000.
+
+| Shim instrument | NServiceBus instrument | Difference |
+|---|---|---|
+| `nservicebus.messaging.processing_time` | `nservicebus.messaging.processing_time` | Milliseconds become seconds |
+| `nservicebus.messaging.critical_time` | `nservicebus.messaging.critical_time` | Milliseconds become seconds |
+| `nservicebus.recoverability.immediate` | `nservicebus.recoverability.immediate` | Same values |
+| `nservicebus.recoverability.delayed` | `nservicebus.recoverability.delayed` | Same values |
+| `nservicebus.recoverability.error` | `nservicebus.recoverability.error` | Same values |
+| `nservicebus.recoverability.retries` | None | Add `nservicebus.recoverability.immediate` and `nservicebus.recoverability.delayed` |
+
+The `nservicebus.message_type` tag also differs. The shim sets it to the assembly-qualified type name, for example `MyNamespace.MyMessage, MyAssembly, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null`. NServiceBus sets it to the full type name without the assembly, for example `MyNamespace.MyMessage`.
+
+The duration histograms of the shim use the default bucket boundaries of the OpenTelemetry SDK, which fit milliseconds. See [Histogram bucket boundaries](#opentelemetry-metrics-histogram-bucket-boundaries) for the boundaries in seconds.
+
 ### Exception recording
 
 In version 10, NServiceBus by default writes exception details to the log and also adds them as an `exception` event to the span where the exception was thrown. In version 11, NServiceBus writes exception details to the log only, as the [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/exceptions/exceptions-logs/) recommend. Failed spans no longer carry an `exception` event. Failed spans still have the `Error` status and the `error.type` tag. There is no option to keep the span events in version 11.
