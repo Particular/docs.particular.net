@@ -21,11 +21,11 @@ The database created by this sample is `NsbSamplesSqlNHibernate`.
 ## Procedure
 
 1. Start the Sender and Receiver projects.
-1. In the Sender's console, press <kbd>enter</kbd>> to send a message when the app is ready.
+1. In the Sender's console, press <kbd>enter</kbd> to send a message when the app is ready.
 1. On the Receiver console, notice that the order was submitted.
 1. On the Sender console, notice that the order was accepted.
 1. After a few seconds, on the Receiver console, notice that the timeout message has been received.
-1. Open SQL Server Management Studio and go to the `Samples.SqlNHibernate` database. Verify that there is a row in the saga state table (`receiver.OrderLifecycleSagaData`) and in the orders table (`receiver.Orders`)
+1. Open SQL Server Management Studio and go to the `NsbSamplesSqlNHibernate` database. Verify that there is a row in the saga state table (`receiver.OrderLifecycleSagaData`) and in the orders table (`receiver.Orders`)
 
 ## Code walk-through
 

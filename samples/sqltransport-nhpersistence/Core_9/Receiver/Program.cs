@@ -60,9 +60,6 @@ persistence.UseConfiguration(hibernateConfig);
 
 #endregion
 
-
-Console.WriteLine("Press any key to exit");
-Console.ReadKey();
 builder.UseNServiceBus(endpointConfiguration);
 
 await builder.Build().RunAsync();
