@@ -97,13 +97,15 @@ Automatic runtime discovery of handlers, sagas, features, and installers is perf
 
 ### Disable assembly scanning
 
-Assembly scanning can be completely disabled. When disabled, no assemblies are scanned, and all components must be explicitly registered.
+Disabling assembly scanning also disables automatic discovery of message types. Registering a handler for an interface does not register its concrete implementations. See [message type detection](/nservicebus/messaging/message-type-detection.md#message-types-without-assembly-scanning) for an example involving different versions of a contracts assembly.
 
 snippet: DisableAssemblyScanning
 
 When assembly scanning is disabled, message handlers, sagas, features, and installers must be explicitly registered. Messages received without a registered handler or saga [will fail and be moved to the error queue](/nservicebus/handlers/?version=core_10#no-handler-for-a-message).
 
-In trimmed or Native AOT deployments, assembly scanning must be disabled; starting in NServiceBus version 10.3, an endpoint with assembly scanning enabled fails at startup. See [reflection-based features](/nservicebus/messaging/trimming-safe-messaging-overloads.md#reflection-based-features). Message types that are only sent, published, or replied to, and that have no registered handler or saga handles, must also be registered explicitly with `AddMessageType<T>()`, available starting in NServiceBus version 10.3. See [registering message types](/nservicebus/messaging/trimming-safe-messaging-overloads.md#registering-message-types).
+In NServiceBus 10.3 and later, use `AddMessageType<T>()` to register a message type without adding a handler or saga for it.
+
+Trimmed and Native AOT applications must disable assembly scanning. Starting in NServiceBus 10.3, these endpoints fail at startup if scanning is enabled. See [reflection-based features](/nservicebus/messaging/trimming-safe-messaging-overloads.md#reflection-based-features) and [registering message types](/nservicebus/messaging/trimming-safe-messaging-overloads.md#registering-message-types).
 
 ### Fine-grained scanning configuration
 

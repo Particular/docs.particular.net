@@ -225,7 +225,9 @@ snippet: RegisterMessageTypeManually
 
 `AddMessageType<T>()` registers the message type together with its hierarchy of base types and implemented interfaces. The type must already be identified as a message by the endpoint's conventions; the method does not classify arbitrary types as messages. In ordinary applications the hierarchy is inferred at runtime, while under trimming or Native AOT the call is replaced by a source-generated, reflection-free registration. The call must name a concrete message type: the source generator cannot replace a call that forwards a type parameter through a generic helper method.
 
-When a required message type is not registered, message processing fails with an exception that names the missing type and the registration to add. Message types that are known when the endpoint starts fail at startup; message types that appear only later fail on first use.
+For incoming messages, register the concrete type the serializer needs. For example, if a handler accepts `IOrderShipped` and the publisher sends `OrderShipped`, register `OrderShipped` as well. With reflection disabled, NServiceBus cannot load an unregistered concrete type from the header. It passes the remaining resolved types to the serializer, which may fail if only an interface remains. See [message type detection](/nservicebus/messaging/message-type-detection.md#message-types-without-assembly-scanning).
+
+A registration that lacks required hierarchy metadata fails at startup or when the type is registered later. Sending an unregistered message fails on first use.
 
 With the [outbox](/nservicebus/outbox/) enabled, keep every published event type registered while stored outbox records refer to it. Dispatching stored operations for an event type that is no longer registered fails.
 
