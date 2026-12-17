@@ -28,6 +28,10 @@ In the above code snippet, the `SampleBehavior` class derives from the Behavior 
 > [!WARNING]
 > Each behavior is responsible for calling the next step in the pipeline chain by invoking `next().`
 
+## Infrastructure messages
+
+In version 10.3 and later, behaviors also run for [infrastructure messages](/nservicebus/pipeline/infrastructure-messages.md), which Particular Platform components such as ServiceControl send to an endpoint. A behavior that assumes a business message can skip them by calling `IsInfrastructureMessage()`.
+
 ## Add a new step
 
 To add a custom behavior to the pipeline, register it from the endpoint configuration:
