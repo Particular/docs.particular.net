@@ -1,6 +1,6 @@
 ## Disable assembly scanning
 
-Assembly scanning can be completely disabled. When disabled, no assemblies are scanned, and the endpoint will not automatically discover handlers, features, or installers.
+Disabling assembly scanning stops the endpoint from discovering message types in the assemblies it would otherwise scan. If a handler accepts a base class or interface, registering the handler does not register the derived classes or implementations. See [message type detection](/nservicebus/messaging/message-type-detection.md#message-types-without-assembly-scanning).
 
 snippet: DisableAssemblyScanning
 
