@@ -1,7 +1,7 @@
 ---
 title: Assembly scanning
 summary: To enable the automatic detection of various features, NServiceBus scans assemblies for well-known types
-reviewed: 2026-04-27
+reviewed: 2026-12-17
 component: core
 redirects:
  - nservicebus/assembly-scanning
