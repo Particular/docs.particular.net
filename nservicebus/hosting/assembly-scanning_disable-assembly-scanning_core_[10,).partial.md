@@ -10,6 +10,9 @@ snippet: DisableAssemblyScanning
 > See [Registering Handlers and Sagas](/nservicebus/handlers-and-sagas-registration.md) for details on explicit registration approaches.
 
 > [!NOTE]
+> Trimmed and Native AOT applications must disable assembly scanning. Starting in NServiceBus version 10.3, an endpoint in such an application fails at startup when assembly scanning is enabled. See [reflection-based features](/nservicebus/messaging/trimming-safe-messaging-overloads.md#reflection-based-features).
+
+> [!NOTE]
 > Manual registration APIs work alongside assembly scanning, enabling a hybrid approach. Use [assembly exclusion options](#assemblies-to-scan) to limit what gets scanned, then manually register specific components as needed.
 
 When assembly scanning is disabled, register components with the following manual registration APIs.

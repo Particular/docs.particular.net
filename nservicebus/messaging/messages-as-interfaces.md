@@ -12,6 +12,9 @@ redirects:
 
 Events can be created on the fly from interfaces without first defining an explicit class implementing the interfaces. This technique can be used to support multiple inheritance for [polymorphic routing scenarios](./dynamic-dispatch-and-routing.md). In general, it is recommended to use [dedicated, simple types](/nservicebus/messaging/messages-events-commands.md) as messages instead.
 
+> [!NOTE]
+> Starting in NServiceBus version 10.3, trimmed and Native AOT applications do not support interfaces as messages, because creating them requires generating code at runtime. See [reflection-based features](/nservicebus/messaging/trimming-safe-messaging-overloads.md#reflection-based-features).
+
 ## Sending interface messages
 
 Interface messages can be sent using the following syntax:
