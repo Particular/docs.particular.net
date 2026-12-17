@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="NServiceBus.Core.OpenTelemetry.UseV11Behavior" Value="true" />
+  </ItemGroup>
+</Project>
