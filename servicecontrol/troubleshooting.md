@@ -124,18 +124,22 @@ When building ServiceControl, all build artifacts are virus scanned to ensure no
 
 ## Stale indexes
 
-Each ServiceControl instance stores its data in a RavenDB database. Indexes are used by RavenDB as way to query the documents. This indexing is done asynchronously in the background and is triggered whenever data is added or changed. The benefit of asynchronous indexing is that it allows the server to respond quickly even when large amounts of data has changed and avoids costly table scan operations.
+Instances that use RavenDB storage keep their data in a RavenDB database. Indexes are used by RavenDB as way to query the documents. This indexing is done asynchronously in the background and is triggered whenever data is added or changed. The benefit of asynchronous indexing is that it allows the server to respond quickly even when large amounts of data has changed and avoids costly table scan operations.
 
 A downside of this is that indexes are not updated immediately and can become stale. A healthy system has indexes updated in milliseconds, while a system under load can take up to several seconds to update the indexes. When indexes get very stale, the process of updating them can last for a long duration and can affect data presented and started tasks.
 
-Systems are affected by severe index lag when the following custom check message is presented:
+The `Error Database Index Lag` and `Audit Database Index Lag` custom checks look for index lag every 5 minutes. An index lags when it is stale and its last indexing run was more than 1 minute ago. When at least one index lags, the custom check fails with the following message:
 
-> At least one index significantly stale. Please run maintenance mode if this custom check persists to ensure index(es) can recover. See log file in `{LogPath}` for more details.
+> At least one index is significantly stale. If this custom check persists, pause ingestion so the index(es) can recover: start the instance in maintenance mode for an embedded database, or stop the instance for an external RavenDB server. See log file for more details. Visit `https://docs.particular.net/search?q=servicecontrol+troubleshooting` for more information.
 
-A warning message is seen in the logs when the indexing lag exceeds the default threshold value of 10,000
+ServiceControl 6 uses a different message for the same failure:
+
+> At least one index significantly stale. Please run maintenance mode if this custom check persists to ensure index(es) can recover. See log file for more details. Visit `https://docs.particular.net/search?q=servicecontrol+troubleshooting` for more information.
+
+ServiceControl logs an entry for each lagging index with the time since its last indexing run. The entry is a warning when that time is over 1 minute and an error when it is over 10 minutes:
 
 ```txt
-2023-07-03 09:41:08.4189|6|Warn|ServiceControl.CheckRavenDBIndexLag|Index [ExpiryKnownEndpointsIndex] IndexingLag 22,242 is above warning threshold (10,000). Launch in maintenance mode to let indexes catch up.
+Index [ExpiryKnownEndpointsIndex] IndexingLag 00:12:34.5678901 is above error threshold (00:10:00). Pause ingestion to let indexes catch up: use maintenance mode for an embedded database, or stop the instance for an external RavenDB server
 ```
 
 This can be resolved by temporarily stopping message ingestion to let the indexes catch up:
@@ -352,7 +356,7 @@ The migration requires a full index rebuild and should be planned separately for
 
 ## RavenDB dirty memory
 
-Each ServiceControl instance stores its data in a RavenDB database. RavenDB immediately writes data to the journal files and synchronizes writes to the data files in the background. The amount of data that needs to be flushed to disk is called "dirty memory."
+Instances that use RavenDB storage keep their data in a RavenDB database. RavenDB immediately writes data to the journal files and synchronizes writes to the data files in the background. The amount of data that needs to be flushed to disk is called "dirty memory."
 
 Continuous dirty memory increase indicates too much pressure on the ServiceControl instance database. When that happens, the following custom check message is presented:
 
