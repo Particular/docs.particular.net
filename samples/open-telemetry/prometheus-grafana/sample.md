@@ -23,7 +23,7 @@ To start the Docker stack, run `docker-compose up -d` in the directory that cont
 
 ## Code overview
 
-The `LoadSimulator` class simulates message load with a random 10% failure rate:
+The `LoadSimulator` class simulates message load. About 5% of the messages fail, and about 10% of the messages need one immediate retry:
 
 snippet: prometheus-load-simulator
 
