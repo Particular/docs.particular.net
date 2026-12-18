@@ -85,5 +85,3 @@ Endpoints can receive Protocol Buffers payloads from other systems as [CloudEven
 snippet: ProtoBufCloudEvents
 
 NServiceBus selects an [additional deserializer](/nservicebus/serialization/#specifying-additional-deserializers) only when the `NServiceBus.ContentType` header matches its content type. CloudEvents in binary content mode do not set that header, and transports such as Amazon SQS do not copy the native content type into it. Messages without a matching `NServiceBus.ContentType` header are deserialized by the main serializer.
-
-On Amazon SQS, the message body must be text. Senders encode the Protocol Buffers payload as base64, and the transport decodes it before deserialization.
