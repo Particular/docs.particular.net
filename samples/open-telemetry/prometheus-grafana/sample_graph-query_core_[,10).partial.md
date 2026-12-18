@@ -4,4 +4,4 @@ NServiceBus reports counters for *success, failure, and fetched*. A query must c
 avg(rate(nservicebus_messaging_successes_total[5m]))
 ```
 
-![Prometheus graphs based on query](example-prometheus-graph.png)
+![Prometheus graph of the rate of successfully processed messages](example-prometheus-graph.png)

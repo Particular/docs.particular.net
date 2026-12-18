@@ -4,6 +4,8 @@ NServiceBus counts each attempt to process a message in the `nservicebus_messagi
 sum(rate(nservicebus_messaging_processing_attempts_total{error_type=""}[5m]))
 ```
 
+![Prometheus graph of the rate of successfully processed messages](example-prometheus-graph-version-11-behavior.png)
+
 This query gives the rate of failed processing attempts:
 
 ```text
