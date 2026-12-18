@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using OpenTelemetry;
+using OpenTelemetry.Exporter;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 
@@ -27,8 +28,13 @@ public class Program
             .AddMeter("NServiceBus.Core*");
         #endregion
 
-        #region enable-prometheus-http-listener
-        meterProviderBuilder.AddPrometheusHttpListener();
+        #region export-metrics-to-prometheus
+        meterProviderBuilder.AddOtlpExporter((exporterOptions, readerOptions) =>
+        {
+            exporterOptions.Endpoint = new Uri("http://localhost:9000/api/v1/otlp/v1/metrics");
+            exporterOptions.Protocol = OtlpExportProtocol.HttpProtobuf;
+            readerOptions.PeriodicExportingMetricReaderOptions.ExportIntervalMilliseconds = 5000;
+        });
         #endregion
 
         var meterProvider = meterProviderBuilder.Build();

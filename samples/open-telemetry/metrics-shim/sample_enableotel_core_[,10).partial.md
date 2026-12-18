@@ -1,3 +1,3 @@
-In NServiceBus versions earlier than 10.0, OpenTelemetry must be enabled manually:
+NServiceBus version 9 and below does not enable OpenTelemetry by default. Enable it in the endpoint configuration:
 
 snippet: enable-open-telemetry

@@ -3,7 +3,7 @@ title: Monitoring NServiceBus endpoints with Prometheus and Grafana
 summary: How to configure NServiceBus to export OpenTelemetry metrics to Prometheus and Grafana
 component: Core
 isLearningPath: true
-reviewed: 2026-10-26
+reviewed: 2026-12-18
 previewImage: grafana.png
 related:
 - nservicebus/operations/opentelemetry
@@ -11,27 +11,67 @@ redirects:
 - samples/logging/prometheus-grafana
 ---
 
+[Prometheus](https://prometheus.io) is a monitoring system that stores time series data, such as metrics. [Grafana](https://grafana.com) shows the data from Prometheus and from other sources in graphs.
 
-[Prometheus](https://prometheus.io) is a monitoring solution for storing time series data like metrics. [Grafana](https://grafana.com) visualizes the data stored in Prometheus (and other sources). This sample demonstrates how to capture NServiceBus OpenTelemetry metrics, store them in Prometheus, and visualize these metrics using a Grafana dashboard.
+This sample shows how to:
 
-![Grafana NServiceBus fetched, processed, and errored messages](grafana.png)
+- Collect the metrics of an NServiceBus endpoint with OpenTelemetry
+- Push the metrics to Prometheus with the OpenTelemetry Protocol (OTLP)
+- Show the metrics in a Grafana dashboard
+
+![Grafana graphs of the immediate retries and the delayed retries of an NServiceBus endpoint](grafana.png)
 
 ## Prerequisites
 
-To run this sample, Prometheus and Grafana are required. This sample uses Docker and a `docker-compose.yml` file to run the stack.
-To run the Docker stack, run `docker-compose up -d` in the directory where the `docker-compose.yml` file is located.
+This sample requires Docker to run Prometheus and Grafana.
 
-## Code overview
+## Running the sample
 
-The sample simulates message load with a random 10% failure rate using the `LoadSimulator` class:
+1. Run `docker compose up -d` in the directory that contains the `docker-compose.yml` file. This command starts Prometheus and Grafana.
+2. Start the sample endpoint. The endpoint simulates message load. About 5% of the messages fail, and about 10% of the messages need one immediate retry.
+3. Open Prometheus at `http://localhost:9000` and [show a graph](#running-the-sample-prometheus).
+4. Open Grafana at `http://localhost:3000` and [import the dashboard](#running-the-sample-grafana).
+
+### Prometheus
+
+partial: graph-query
+
+### Grafana
+
+Log in with the user name `admin` and the password `admin`.
+
+partial: dashboard-export
+
+To create a custom dashboard with Prometheus data, do these steps:
+
+1. Create a new dashboard.
+2. Add a panel.
+3. Select Prometheus as the data source of the panel.
+4. In the query, select one of the NServiceBus metrics. It is also possible to apply built-in functions, for example `rate`.
+
+For more information, see the [dashboard instructions for new users](https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/) in the Grafana documentation.
+
+## Code walk-through
+
+This diagram shows how the components interact:
+
+```mermaid
+graph LR
+    A[NServiceBus endpoint] -->|Push metrics with OTLP| P[(Prometheus)]
+    G[Grafana] -->|Query data| P
+```
+
+### Load simulation
+
+The `LoadSimulator` class simulates message load:
 
 snippet: prometheus-load-simulator
 
-## Reporting metric values
+### Collecting metrics
 
 partial: enableotel
 
-Opt into a specific metric, either by name or by wildcard:
+Select the meters to collect, by name or with a wildcard:
 
 snippet: enable-opentelemetry-metrics
 
@@ -39,75 +79,21 @@ For the full list of available metrics, tags, and configuration options, see the
 
 partial: identify-endpoint
 
-## Exporting metrics
+### Exporting metrics
 
-The metrics are gathered using OpenTelemetry standards on the endpoint and must be reported and collected by an external service. A Prometheus HTTP listener exposes this data so the Prometheus service, hosted as a docker service, can retrieve and store this information.
+The endpoint pushes the metrics to Prometheus with the [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/). The `OpenTelemetry.Exporter.OpenTelemetryProtocol` NuGet package contains the exporter. In this sample, the exporter sends the metrics to the Prometheus service of the Docker stack every five seconds:
 
-The listener is available via the `OpenTelemetry.Exporter.Prometheus.HttpListener` NuGet package. In this sample, the service that exposes the data to scrape is hosted on `http://*:9464/metrics`, allowing the Prometheus service running in Docker to reach it via `host.docker.internal:9464`:
+snippet: export-metrics-to-prometheus
 
-snippet: enable-prometheus-http-listener
+Prometheus accepts OTLP metrics when its [OTLP receiver](https://prometheus.io/docs/guides/opentelemetry/) is enabled. The `docker-compose.yml` file enables the receiver:
 
-The raw metrics retrieved through the scraping endpoint look as follows:
+snippet: prometheus-otlp-receiver
 
-```text
-# HELP nservicebus_messaging_successes Total number of messages processed successfully by the endpoint.
-# TYPE nservicebus_messaging_successes counter
-nservicebus_messaging_successes{execution_result="success",nservicebus_discriminator="main",nservicebus_message_handler_types="SomeMessageHandler",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 850 1657693075515
+partial: raw-metrics
 
-# HELP nservicebus_messaging_fetches Total number of messages fetched from the queue by the endpoint.
-# TYPE nservicebus_messaging_fetches counter
-nservicebus_messaging_fetches{nservicebus_discriminator="main",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 1060 1657693075515
+### Production environments
 
-# HELP nservicebus_messaging_failures Total number of messages processed unsuccessfully by the endpoint.
-# TYPE nservicebus_messaging_failures counter
-nservicebus_messaging_failures{error_type="System.Exception",execution_result="failure",nservicebus_discriminator="main",nservicebus_message_handler_types="SomeMessageHandler",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 210 1657693075515
-```
+The Docker stack of this sample is for development. In a production environment:
 
-The diagram below shows the overall component interactions:
-
-```mermaid
-graph TD
-    A[NServiceBus Endpoint] -->|Report Metrics| B(Prometheus Exporter)
-    B -->|Expose| C{Metric Endpoint}
-    C -->|No Metrics| D[Status 200]
-    C -->|Has Metrics| E[Return Metrics]
-    F[Prometheus Service] --> |Poll Metrics| E
-    F --> |Store Metrics| F
-    G[Grafana] --> |Query Data| F
-```
-
-## Docker stack
-
-In a production environment, the Prometheus service must be configured to retrieve the metrics data from the endpoint. Grafana must also be configured to get the data from Prometheus and visualize it as graphs. For this sample both services are setup as part of the [Docker stack](#prerequisites)
-
-### Show a graph
-
-Open Prometheus on `http://localhost:9000/graph`.
-
-NServiceBus pushes events for *success, failure, and fetched*. These events must be converted to rates by a query. For example, the `nservicebus_messaging_successes_total` metric can be queried as:
-
-```
-avg(rate(nservicebus_messaging_successes_total[5m]))
-```
-
-![Prometheus graphs based on query](example-prometheus-graph.png)
-
-## Grafana
-
-Open Grafana on `http://localhost:3000`, which is made available as part of the [Docker stack](#prerequisites)
-
-For a production environment, Grafana must be installed and configured to display the data scraped and stored in Prometheus. For more information on how to install Grafana, refer to the [Grafana installation guide](https://grafana.com/docs/grafana/latest/setup-grafana/installation/).
-
-### Dashboard
-
-This sample includes an [export of the Grafana dashboard](grafana-endpoints-dashboard.json) which can be [imported](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/) as a reference.
-
-To create a custom dashboard using Prometheus data, the following steps must be performed:
-
-- Add a new dashboard
-- Add a graph
-- Click its title to edit
-- From the Data source dropdown, select Prometheus
-- For the query, open the Metrics dropdown and select one of the metrics. Built-in functions (e.g. rate) can also be applied.
-
-![Grafana dashboard with NServiceBus OpenTelemetry metrics](example-grafana-dashboard.png)
+- Enable the OTLP receiver of Prometheus, or send the metrics to an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) that forwards them to Prometheus.
+- Install Grafana and configure it to show the data that Prometheus stores. See the [Grafana installation guide](https://grafana.com/docs/grafana/latest/setup-grafana/installation/).
