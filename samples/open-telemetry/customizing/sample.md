@@ -1,21 +1,21 @@
 ---
 title: Customizing OpenTelemetry tracing
-summary: Demonstrates how to add data to existing OpenTelemetry traces
-reviewed: 2026-04-30
+summary: Shows how to add data to existing OpenTelemetry traces
+reviewed: 2026-12-18
 component: Core
 related:
 - nservicebus/operations/opentelemetry
 ---
 
-This sample shows how to extend the OpenTelemetry activities in different ways.
+This sample shows different ways to extend the OpenTelemetry activities of NServiceBus.
 
 ## Running the project
 
-The code consists of a single endpoint project that sends messages to itself.
+The code has one endpoint project. The endpoint sends messages to itself.
 
-Press <kbd>O</kbd> to send a `CreateOrder` message with a randomized `OrderId`. When the message is handled, two more messages are created: `BillOrder` and `ShipOrder`.
+Press <kbd>O</kbd> to send a `CreateOrder` message with a random `OrderId`. The handler of this message sends two more messages: `BillOrder` and `ShipOrder`.
 
-As the messages are sent and processed, trace data is exported to the console. Some of the trace data originates from NServiceBus and some from custom code in the sample.
+The sample exports trace data to the console when it sends and processes the messages. Some of the trace data comes from NServiceBus, and some comes from custom code in the sample.
 
 ## Code walkthrough
 
@@ -23,7 +23,7 @@ As the messages are sent and processed, trace data is exported to the console. S
 
 partial: enableotel
 
-OpenTelemetry is configured to export all traces to the command line. It includes the `NServiceBus.*` sources built into NServiceBus and a custom activity source defined in the sample (see below).
+The sample configures OpenTelemetry to export all traces to the console. The configuration includes the `NServiceBus.*` sources of NServiceBus and the custom activity source of the sample.
 
 snippet: open-telemetry-config
 
@@ -33,13 +33,13 @@ The sample includes a custom activity source.
 
 snippet: custom-activity-source
 
-The handler for `CreateOrder` includes a custom activity that wraps around the billing section.
+The handler for `CreateOrder` starts a custom activity around the billing section.
 
 snippet: custom-activity-in-handler
 
-This will automatically be created as a child activity of the invoke handler activity created by NServiceBus. The custom activity stays active until the handler method returns, so both NServiceBus send message activities treat it as their parent.
+The custom activity automatically becomes a child of the invoke handler activity that NServiceBus creates. The custom activity stays active until the handler method returns. As a result, it is the parent of both NServiceBus send message activities.
 
-```
+```text
 Send CreateOrder
   Process CreateOrder
     Invoke CreateOrderHandler
@@ -51,21 +51,21 @@ Send CreateOrder
 ### Adding tags
 
 > [!NOTE]
-> `Activity.Current` may be `null` if there are no configured trace listeners. Always check if the value is null before calling methods on an `Activity` instance, or use the null-conditional operator (`?.`).
+> `Activity.Current` can be `null` if no trace listeners are configured. Always make sure that the value is not `null` before a call to a method of an `Activity` instance, or use the null-conditional operator (`?.`).
 
-The handler for `ShipOrder` adds tags to the ambient behavior.
+The handler for `ShipOrder` adds tags to the ambient activity.
 
 snippet: add-tags-from-handler
 
-In the sample, these tags will be added to the NServiceBus invoke handler activity.
+In the sample, the NServiceBus invoke handler activity gets these tags.
 
-```
+```text
 Send ShipOrder
   Process ShipOrder
     Invoke ShipOrderHandler <-- Custom tag gets added here
 ```
 
-A behavior in the outgoing pipeline adds the size of the message as a tag for all outgoing message activities.
+A behavior in the outgoing pipeline adds the message size as a tag to all outgoing message activities.
 
 snippet: add-tags-from-outgoing-behavior
 

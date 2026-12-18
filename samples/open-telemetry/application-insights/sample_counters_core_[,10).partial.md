@@ -1,4 +1,4 @@
-To monitor the rate of messages being fetched from the queuing system, processed successfully, retried, and failed for the endpoint, use the following metrics:
+To monitor the rate of messages that the endpoint fetches from the queuing system, processes successfully, retries, and fails to process, use these metrics:
 
 - `nservicebus.messaging.fetches`
 - `nservicebus.messaging.successes`

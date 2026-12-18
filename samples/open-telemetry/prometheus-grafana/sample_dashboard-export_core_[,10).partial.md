@@ -1,1 +1,1 @@
-This sample includes an [export of the Grafana dashboard](grafana-endpoints-dashboard.json) which can be [imported](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/) as a reference.
+This sample includes an [export of the Grafana dashboard](grafana-endpoints-dashboard.json). [Import](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/) the export to use the dashboard as a reference.

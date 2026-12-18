@@ -1,4 +1,4 @@
-The raw metrics retrieved through the scraping endpoint look as follows:
+The scrape endpoint returns the raw metrics in this format:
 
 ```text
 # TYPE nservicebus_messaging_processing_attempts_total counter
@@ -10,6 +10,6 @@ nservicebus_messaging_processing_attempts_total{error_type="System.Exception",ns
 
 The `nservicebus_messaging_processing_attempts_total` counter has one series for each combination of labels:
 
-- The series with only the queue label has the value 0. NServiceBus records it when the endpoint starts, so that the counter exists before the first message is processed.
+- The series with only the queue label has the value 0. NServiceBus records this value when the endpoint starts. As a result, the counter exists before the endpoint processes the first message.
 - The series without the `error_type` label counts the successfully processed messages.
 - The series with the `error_type` label counts the failed processing attempts.

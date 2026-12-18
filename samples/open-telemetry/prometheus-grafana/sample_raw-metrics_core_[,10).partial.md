@@ -1,4 +1,4 @@
-The raw metrics retrieved through the scraping endpoint look as follows:
+The scrape endpoint returns the raw metrics in this format:
 
 ```text
 # HELP nservicebus_messaging_successes Total number of messages processed successfully by the endpoint.
