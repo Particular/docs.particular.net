@@ -32,10 +32,10 @@ This sample requires an App Insights connection string.
 ### Reviewing traces
 
 1. In the Azure portal, go to the new Application Insights resource and open the _Investigate_ → _Performance_ panel.
-2. Open the samples.
+2. Under _Drill into_, click the _Samples_ button and select a sample.
 3. Examine the custom properties.
 
-![Timeline view of a trace in Application Insights](trace-timeline.png)
+partial: traces
 
 ### Reviewing metrics
 
