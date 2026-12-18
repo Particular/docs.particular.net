@@ -64,6 +64,9 @@ The source generator automatically matches the visibility of the generated exten
 
 When source generation is not available or when only a few components need to be registered, individual types can be added explicitly.
 
+> [!NOTE]
+> `AddHandler<THandler>()`, `AddSaga<TSaga>()`, and `AddMessageType<T>()` use reflection unless the NServiceBus source generator replaces the call at build time. The source generator can only replace calls that name a concrete type, so pass handler, saga, and message types directly instead of forwarding a type parameter through generic helper code. Without a replacement, the call falls back to reflection and can report the trimming warning IL2026; `AddHandler<THandler>()` and `AddSaga<TSaga>()` can also report the AOT warning IL3050.
+
 ### Register a message handler
 
 Use `AddHandler<THandler>()` to register a message handler:
@@ -94,11 +97,15 @@ Automatic runtime discovery of handlers, sagas, features, and installers is perf
 
 ### Disable assembly scanning
 
-Assembly scanning can be completely disabled. When disabled, no assemblies are scanned, and all components must be explicitly registered.
+Disabling assembly scanning also disables automatic discovery of message types. Registering a handler for an interface does not register its concrete implementations. See [message type detection](/nservicebus/messaging/message-type-detection.md#message-types-without-assembly-scanning) for an example involving different versions of a contracts assembly.
 
 snippet: DisableAssemblyScanning
 
 When assembly scanning is disabled, message handlers, sagas, features, and installers must be explicitly registered. Messages received without a registered handler or saga [will fail and be moved to the error queue](/nservicebus/handlers/?version=core_10#no-handler-for-a-message).
+
+In NServiceBus 10.3 and later, use `AddMessageType<T>()` to register a message type without adding a handler or saga for it.
+
+Trimmed and Native AOT applications must disable assembly scanning. Starting in NServiceBus 10.3, these endpoints fail at startup if scanning is enabled. See [reflection-based features](/nservicebus/messaging/trimming-safe-messaging-overloads.md#reflection-based-features) and [registering message types](/nservicebus/messaging/trimming-safe-messaging-overloads.md#registering-message-types).
 
 ### Fine-grained scanning configuration
 
