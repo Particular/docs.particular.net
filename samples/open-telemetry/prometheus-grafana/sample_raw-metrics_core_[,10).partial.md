@@ -1,15 +1,9 @@
-The scrape endpoint returns the raw metrics in this format:
+Prometheus stores the `service.name` resource attribute as the `job` label, and the `service.instance.id` resource attribute as the `instance` label. A query for the message counters in Prometheus returns these series:
 
 ```text
-# HELP nservicebus_messaging_successes Total number of messages processed successfully by the endpoint.
-# TYPE nservicebus_messaging_successes counter
-nservicebus_messaging_successes{execution_result="success",nservicebus_discriminator="main",nservicebus_message_handler_types="SomeMessageHandler",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 850 1657693075515
-
-# HELP nservicebus_messaging_fetches Total number of messages fetched from the queue by the endpoint.
-# TYPE nservicebus_messaging_fetches counter
-nservicebus_messaging_fetches{nservicebus_discriminator="main",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 1060 1657693075515
-
-# HELP nservicebus_messaging_failures Total number of messages processed unsuccessfully by the endpoint.
-# TYPE nservicebus_messaging_failures counter
-nservicebus_messaging_failures{error_type="System.Exception",execution_result="failure",nservicebus_discriminator="main",nservicebus_message_handler_types="SomeMessageHandler",nservicebus_message_type="SomeMessage, Endpoint, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",nservicebus_queue="Samples.OpenTelemetry.Metrics"} 210 1657693075515
+nservicebus_messaging_successes_total{execution_result="success", instance="2eb63058-7515-4935-bd3c-525eb85308da", job="Samples.OpenTelemetry.Metrics", nservicebus_message_handler_types="SomeMessageHandler", nservicebus_message_type="SomeMessage", nservicebus_queue="Samples.OpenTelemetry.Metrics"} 85
+nservicebus_messaging_fetches_total{instance="2eb63058-7515-4935-bd3c-525eb85308da", job="Samples.OpenTelemetry.Metrics", nservicebus_message_type="SomeMessage", nservicebus_queue="Samples.OpenTelemetry.Metrics"} 523
+nservicebus_messaging_failures_total{error_type="System.Exception", execution_result="failure", instance="2eb63058-7515-4935-bd3c-525eb85308da", job="Samples.OpenTelemetry.Metrics", nservicebus_message_handler_types="SomeMessageHandler", nservicebus_message_type="SomeMessage", nservicebus_queue="Samples.OpenTelemetry.Metrics"} 438
 ```
+
+The `nservicebus_messaging_fetches_total` counter and the `nservicebus_messaging_failures_total` counter include each attempt to process a message. One message that fails gives many failed attempts, because NServiceBus retries the message.
