@@ -20,6 +20,7 @@ Other serializers are supported in order to enable specific performance or integ
 
 * [System.Text.Json](system-json.md)
 * [Newtonsoft](newtonsoft.md)
+* [Protocol Buffers](protobuf.md)
 * [XML](xml.md)
 
 partial: configuring
