@@ -1,4 +1,4 @@
-## Identifying the endpoint
+### Identifying the endpoint
 
 An OpenTelemetry [resource](https://opentelemetry.io/docs/concepts/resources/) describes the process that produces telemetry. The resource applies to all metrics, traces, and logs from that process. The sample sets the endpoint name as the `service.name` resource attribute. It also sets a unique `service.instance.id` for each run:
 

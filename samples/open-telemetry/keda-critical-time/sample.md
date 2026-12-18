@@ -10,11 +10,14 @@ related:
 - samples/hosting/docker
 ---
 
-[KEDA](https://keda.sh/) is an event-driven autoscaler for Kubernetes. This sample shows how to use KEDA to add and remove instances of an endpoint based on its [critical time](/monitoring/metrics/definitions.md#metrics-captured-critical-time). Critical time is the time between the moment a message is sent and the moment it is fully processed. The sample also shows how to use the queue length to remove the last instance when the endpoint is idle, and to start it again when messages arrive.
+[KEDA](https://keda.sh/) is an event-driven autoscaler for Kubernetes. [Critical time](/monitoring/metrics/definitions.md#metrics-captured-critical-time) is the time between the moment a message is sent and the moment it is fully processed.
 
-Critical time is a useful scaling signal because it measures what the business sees: the time before a message is handled. CPU usage frequently does not show this. The handler in this sample waits for a simulated downstream service. As a result, messages arrive faster than the endpoint processes them, while its CPU is almost idle.
+This sample shows how to:
 
-The sample has these components:
+- Export the critical time of an endpoint to Prometheus with OpenTelemetry
+- Use KEDA to add and remove instances of the endpoint based on its critical time
+- Use the queue length to remove the last instance when the endpoint is idle, and to start it again when messages arrive
+- Limit the speed at which the autoscaler adds and removes instances
 
 ```mermaid
 graph LR
@@ -175,6 +178,8 @@ snippet: prometheus-otlp-receiver
 To send metrics to more than one system, or to a different Prometheus-compatible backend, configure the endpoint to send them to an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/).
 
 ### Scaling on critical time
+
+Critical time is a useful scaling signal because it measures what the business sees: the time before a message is handled. CPU usage frequently does not show this. The handler in this sample waits for a simulated downstream service. As a result, messages arrive faster than the endpoint processes them, while its CPU is almost idle.
 
 The `ScaledObject` connects the receiver deployment to a [Prometheus trigger](https://keda.sh/docs/2.21/scalers/prometheus/):
 

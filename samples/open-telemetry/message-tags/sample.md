@@ -7,20 +7,34 @@ related:
 - nservicebus/operations/opentelemetry
 ---
 
-This sample shows how to use pipeline behaviors to capture specific values from message body properties and message headers as tags on OpenTelemetry spans.
+This sample shows how to use pipeline behaviors to:
 
-## Running the project
+- Add values from the message body as tags on the process span
+- Add the value of a message header as a tag on the process span
 
-The code has one endpoint that sends messages to itself. Press <kbd>S</kbd> to place an order. When the endpoint processes the message, the `OrderId`, `CustomerId`, and `Priority` values show as tags on the process span in the console output.
+```mermaid
+graph LR
+    M[Incoming message] --> P["Physical message stage<br/>(headers)"]
+    P --> L["Logical message stage<br/>(deserialized message)"]
+    L --> H[Message handler]
+    P -.->|sample.order.priority| S([Process span])
+    L -.->|sample.order.id<br/>sample.order.customer-id| S
+```
 
-## Why use behaviors
+## Running the sample
+
+1. Start the endpoint. The endpoint sends messages to itself.
+2. Press <kbd>S</kbd> to place an order.
+3. Find the process span in the console output. Its tags include the `OrderId`, `CustomerId`, and `Priority` values of the order.
+
+## Code walk-through
+
+### Why use behaviors
 
 By default, NServiceBus does not capture message body content as span tags. Message payloads can contain sensitive or encrypted data, and full payloads as tags have a high cost. With pipeline behaviors, the endpoint author selects the values to expose, at the applicable pipeline stage.
 
 > [!NOTE]
 > Always make sure that `Activity.Current` is not `null` before the code adds tags, or use the null-conditional operator (`?.`). When no trace listeners are registered, `Activity.Current` is `null`.
-
-## Code walkthrough
 
 ### Global configuration
 

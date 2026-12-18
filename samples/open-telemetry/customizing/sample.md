@@ -7,19 +7,31 @@ related:
 - nservicebus/operations/opentelemetry
 ---
 
-This sample shows different ways to extend the OpenTelemetry activities of NServiceBus.
+This sample shows how to:
 
-## Running the project
+- Start a custom activity (span) in a message handler
+- Add tags to the spans of NServiceBus from a message handler
+- Add tags to the spans of NServiceBus from pipeline behaviors
 
-The code has one endpoint project. The endpoint sends messages to itself.
+```mermaid
+graph LR
+    A["Send<br/>CreateOrder<br/>(custom tag)"] --> B["Process<br/>CreateOrder"]
+    B --> C["Invoke<br/>CreateOrderHandler"]
+    C --> D["Billing Order<br/>(custom activity)"]
+    D --> E["Send<br/>BillOrder<br/>(custom tag)"]
+    D --> F["Send<br/>ShipOrder<br/>(custom tag)"]
+    F --> G["Process<br/>ShipOrder"]
+    G --> H["Invoke<br/>ShipOrderHandler<br/>(custom tag)"]
+```
 
-Press <kbd>O</kbd> to send a `CreateOrder` message with a random `OrderId`. The handler of this message sends two more messages: `BillOrder` and `ShipOrder`.
+## Running the sample
 
-Press <kbd>F</kbd> to send a `CreateOrder` message that fails. The handler throws a custom business exception, and NServiceBus retries the message.
+1. Start the endpoint. The endpoint sends messages to itself.
+2. Press <kbd>O</kbd> to send a `CreateOrder` message with a random `OrderId`. The handler of this message sends two more messages: `BillOrder` and `ShipOrder`.
+3. Press <kbd>F</kbd> to send a `CreateOrder` message that fails. The handler throws a custom business exception, and NServiceBus retries the message.
+4. Examine the trace data in the console. Some of the trace data comes from NServiceBus, and some comes from the custom code in the sample.
 
-The sample exports trace data to the console when it sends and processes the messages. Some of the trace data comes from NServiceBus, and some comes from custom code in the sample.
-
-## Code walkthrough
+## Code walk-through
 
 ### Global configuration
 
@@ -39,33 +51,16 @@ The handler for `CreateOrder` starts a custom activity around the billing sectio
 
 snippet: custom-activity-in-handler
 
-The custom activity automatically becomes a child of the invoke handler activity that NServiceBus creates. The custom activity stays active until the handler method returns. As a result, it is the parent of both NServiceBus send message activities.
-
-```text
-Send CreateOrder
-  Process CreateOrder
-    Invoke CreateOrderHandler
-      Billing Order <-- Custom activity
-        Send BillOrder
-        Send ShipOrder
-```
+The custom activity automatically becomes a child of the invoke handler activity that NServiceBus creates. The custom activity stays active until the handler method returns. As a result, it is the parent of both NServiceBus send message activities, as the diagram at the top of this page shows.
 
 ### Adding tags
 
 > [!NOTE]
 > `Activity.Current` can be `null` if no trace listeners are configured. Always make sure that the value is not `null` before a call to a method of an `Activity` instance, or use the null-conditional operator (`?.`).
 
-The handler for `ShipOrder` adds tags to the ambient activity.
+The handler for `ShipOrder` adds a tag to the ambient activity. In the sample, the ambient activity is the invoke handler activity of NServiceBus.
 
 snippet: add-tags-from-handler
-
-In the sample, the NServiceBus invoke handler activity gets these tags.
-
-```text
-Send ShipOrder
-  Process ShipOrder
-    Invoke ShipOrderHandler <-- Custom tag gets added here
-```
 
 A behavior in the outgoing pipeline adds the message size as a tag to all outgoing message activities.
 

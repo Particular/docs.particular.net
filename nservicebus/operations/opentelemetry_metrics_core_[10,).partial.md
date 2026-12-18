@@ -77,7 +77,7 @@ An OpenTelemetry view on the `MeterProvider` overrides these boundaries.
 
 ### Emitted meters
 
-NServiceBus metrics do not include an endpoint name tag. The endpoint is identified by the `service.name` attribute of the OpenTelemetry resource, which the application sets when it configures the OpenTelemetry SDK. The resource applies to the whole process, so this identifies the endpoint only when the process hosts a single endpoint. The `nservicebus.queue` tag correlates measurements with the queue that the endpoint receives from. See the [Prometheus and Grafana sample](/samples/open-telemetry/prometheus-grafana/#identifying-the-endpoint) for an example.
+NServiceBus metrics do not include an endpoint name tag. The endpoint is identified by the `service.name` attribute of the OpenTelemetry resource, which the application sets when it configures the OpenTelemetry SDK. The resource applies to the whole process, so this identifies the endpoint only when the process hosts a single endpoint. The `nservicebus.queue` tag correlates measurements with the queue that the endpoint receives from. See the [Prometheus and Grafana sample](/samples/open-telemetry/prometheus-grafana/#code-walk-through-identifying-the-endpoint) for an example.
 
 #if-version [10,11)
 The `nservicebus.messaging.active_messages`, `nservicebus.messaging.deserialize_time`, `nservicebus.messaging.serialize_time`, `nservicebus.sagas.fetch_time`, `nservicebus.outbox.duplicates`, `nservicebus.outbox.fetch_time`, `nservicebus.outbox.store_time`, and `nservicebus.persistence.commit_time` instruments are available in version 10.3 and later.

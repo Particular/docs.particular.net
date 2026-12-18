@@ -7,7 +7,14 @@ related:
  - nservicebus/operations/opentelemetry
 ---
 
-Jaeger is a distributed tracing system. Use it to monitor and troubleshoot distributed systems. This sample shows how to export OpenTelemetry traces from NServiceBus-based systems to Jaeger.
+[Jaeger](https://www.jaegertracing.io/) is a distributed tracing system. Use it to monitor and troubleshoot distributed systems.
+
+This sample shows how to:
+
+- Export the OpenTelemetry traces of NServiceBus endpoints to Jaeger
+- Follow a published event and its reply between two endpoints in the Jaeger UI
+
+partial: hero
 
 ## Prerequisites
 
@@ -23,7 +30,16 @@ docker run --rm --name jaeger \
 
 With this configuration, the Jaeger UI is available at `http://localhost:16686`. Jaeger receives [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/) data on the default ports: 4317 (gRPC) and 4318 (HTTP).
 
-## Code overview
+## Running the sample
+
+1. Start the `Publisher` endpoint and the `Subscriber` endpoint.
+2. In the `Publisher` endpoint, press <kbd>1</kbd> one or more times to publish events.
+3. Open the Jaeger UI at `http://localhost:16686`.
+4. Select the `Samples.OpenTelemetry.Publisher` service and click _Find Traces_.
+
+partial: traces
+
+## Code walk-through
 
 The sample contains two endpoints. The `Publisher` endpoint publishes events. The `Subscriber` endpoint subscribes to the events and sends replies. To enable tracing and export the traces to Jaeger, each endpoint configures its `TracerProvider` as follows:
 
@@ -31,11 +47,4 @@ snippet: jaeger-exporter-configuration
 
 partial: enableotel
 
-## Running the sample
-
-1. Run the sample.
-2. In the `Publisher` endpoint, press <kbd>1</kbd> one or more times to publish events.
-3. Open the Jaeger UI at `http://localhost:16686`.
-4. Select the `Samples.OpenTelemetry.Publisher` service and click _Find Traces_.
-
-partial: traces
+partial: publish-trace-mode
