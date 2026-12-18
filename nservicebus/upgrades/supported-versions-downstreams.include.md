@@ -97,16 +97,16 @@
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
 |:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
-| [11.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate/11.1.0)| **Current** | 2026-05-28     | Active            | Active |
-| [10.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate/10.1.2)| Mainstream Support | 2025-06-03     | 2028-01-29        | 2030-01-29 |
+| [11.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate/11.1.1)| **Current** | 2026-05-28     | Active            | Active |
+| [10.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate/10.1.3)| Mainstream Support | 2025-06-03     | 2028-01-29        | 2030-01-29 |
 | [9.0.x](https://www.nuget.org/packages/NServiceBus.NHibernate/9.0.6)| Extended Support | 2022-11-17     | 2026-04-16        | 2028-04-16 |
 
 #### [NServiceBus.NHibernate.TransactionalSession](/nuget/NServiceBus.NHibernate.TransactionalSession)
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
 |:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
-| [11.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate.TransactionalSession/11.1.0)| **Current** | 2026-05-28     | Active            | Active |
-| [10.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate.TransactionalSession/10.1.2)| Mainstream Support | 2025-06-03     | 2028-01-29        | 2030-01-29 |
+| [11.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate.TransactionalSession/11.1.1)| **Current** | 2026-05-28     | Active            | Active |
+| [10.1.x](https://www.nuget.org/packages/NServiceBus.NHibernate.TransactionalSession/10.1.3)| Mainstream Support | 2025-06-03     | 2028-01-29        | 2030-01-29 |
 | [9.0.x](https://www.nuget.org/packages/NServiceBus.NHibernate.TransactionalSession/9.0.6)| Extended Support | 2022-11-17     | 2026-04-16        | 2028-04-16 |
 
 #### [NServiceBus.Persistence.AzureTable](/nuget/NServiceBus.Persistence.AzureTable)
