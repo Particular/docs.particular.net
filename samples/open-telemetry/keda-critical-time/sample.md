@@ -50,7 +50,7 @@ Run all commands from the directory that contains the solution file.
 
 ```shell
 kind create cluster --name nservicebus-keda --image kindest/node:v1.36.4
-kubectl apply --server-side -f https://github.com/kedacore/keda/releases/download/v2.21.1/keda-2.21.1.yaml
+kubectl apply --server-side -f https://github.com/kedacore/keda/releases/download/v2.21.2/keda-2.21.2.yaml
 kubectl wait --for=condition=available deployment --all --namespace keda --timeout=180s
 ```
 
