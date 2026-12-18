@@ -7,21 +7,22 @@ related:
   - nservicebus/operations/opentelemetry
 ---
 
-The Particular Service Platform has built-in support for [metrics](/monitoring/metrics). The NServiceBus.Metrics package captures these metrics. OpenTelemetry can expose them to an observability backend.
+The [NServiceBus.Metrics](/monitoring/metrics) package captures [metrics](/monitoring/metrics/definitions.md) such as critical time, processing time, handler time, and retries. NServiceBus version 9.0.x and below does not expose these metrics through OpenTelemetry.
 
-NServiceBus version 9.0.x and below has no native OpenTelemetry support for the following [metrics](/monitoring/metrics/definitions.md):
+This sample shows how to:
 
-- Critical time
-- Processing time
-- Handler time
-- Retries
+- Convert the NServiceBus.Metrics data to OpenTelemetry metrics with a shim
+- Export the metrics to Azure Application Insights
+
+```mermaid
+graph LR
+    M[NServiceBus.Metrics] -->|Critical time, processing time,<br/>handler time, retries| S[Shim]
+    S --> O[OpenTelemetry meter]
+    O -->|Azure Monitor exporter| A[(Application Insights)]
+```
 
 > [!NOTE]
 > NServiceBus version 9.1 and above exposes these metrics natively through OpenTelemetry.
-
-A shim can expose these metrics through OpenTelemetry.
-
-This sample shows how to set up a shim that exposes the NServiceBus.Metrics data in an OpenTelemetry format. The sample exports the data to Azure Application Insights.
 
 ## Prerequisites
 

@@ -13,7 +13,13 @@ redirects:
 
 [Azure Application Insights](https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview) (App Insights) monitors applications and sends alerts. Use it to monitor the health of NServiceBus endpoints.
 
-This sample shows how to capture NServiceBus OpenTelemetry traces and export them to App Insights. The sample simulates message load. About 5% of the messages fail, and about 10% of the messages need one immediate retry.
+This sample shows how to:
+
+- Export the OpenTelemetry traces and metrics of an NServiceBus endpoint to App Insights
+- Examine a message and its retries in the transaction view of App Insights
+- Show the NServiceBus metrics in graphs
+
+partial: hero
 
 ## Prerequisites
 
@@ -26,8 +32,8 @@ This sample requires an App Insights connection string.
 
 1. Create an Application Insights resource in Azure.
 2. Copy the connection string from the Azure portal dashboard into the sample.
-3. Start the sample endpoint.
-4. Press any key to send a message, or press <kbd>ESC</kbd> to stop the sample.
+3. Start the sample endpoint. The endpoint simulates message load. About 5% of the messages fail, and about 10% of the messages need one immediate retry.
+4. Press any key to send one more message, or press <kbd>ESC</kbd> to stop the sample.
 
 ### Reviewing traces
 

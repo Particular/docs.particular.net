@@ -5,6 +5,4 @@ NServiceBus starts a new trace when an endpoint receives a published event. The 
 
 ![Jaeger search view with two traces for each published event](jaeger-search-view.png)
 
-Select a trace that starts at the `Subscriber` endpoint to see the conversation flow between the `Subscriber` endpoint and the `Publisher` endpoint:
-
-![Jaeger trace view of the trace that starts at the Subscriber endpoint](jaeger-trace-view.png)
+Select a trace that starts at the `Subscriber` endpoint to see the conversation flow between the `Subscriber` endpoint and the `Publisher` endpoint. The image at the top of this page shows such a trace.
