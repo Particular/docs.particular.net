@@ -65,6 +65,27 @@ public class PlaceOrder :
 
 #endregion
 
+#region ProtoBufInheritance
+
+[ProtoContract]
+[ProtoInclude(10, typeof(OrderShipped))]
+public class OrderEvent :
+    IEvent
+{
+    [ProtoMember(1)]
+    public string OrderId { get; set; }
+}
+
+[ProtoContract]
+public class OrderShipped :
+    OrderEvent
+{
+    [ProtoMember(1)]
+    public string TrackingNumber { get; set; }
+}
+
+#endregion
+
 #region ProtoBufCompatibilityLevel
 
 [ProtoContract]

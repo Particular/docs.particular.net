@@ -24,9 +24,15 @@ snippet: ProtoBufMessageContract
 
 Field numbers identify members on the wire. Changing the field number of an existing member breaks compatibility with messages that are already in flight.
 
+To use inheritance between message types, mark the base type with `[ProtoContract]` and declare each derived type with `[ProtoInclude]`, using a field number that the base type's members do not use:
+
+snippet: ProtoBufInheritance
+
+Without `[ProtoInclude]`, members of the base type are not serialized, and receivers get default values without an error. protobuf-net reports a missing `[ProtoInclude]` with the [PBN0013](https://docs.protobuf-net.dev/rules/PBN0013) analyzer warning.
+
 [Messages defined as interfaces](/nservicebus/messaging/messages-as-interfaces.md) are not supported. Use a class that implements the interface instead.
 
-The Protocol Buffers format does not contain the message type. The serializer deserializes the body into the type from the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes), and messages without a resolvable type fail to deserialize.
+The Protocol Buffers format does not contain the message type. The serializer deserializes the body into the type from the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes), and messages without a resolvable type fail to deserialize. The receiver must be able to resolve a class from the header: a receiver that knows only an interface the message implements cannot deserialize it.
 
 A message whose fields all have default values is written as an empty body. In NServiceBus version 10.3 and above, the serializer [deserializes an empty body](/nservicebus/serialization/custom-serializer.md#messages-with-an-empty-body), and the handler runs. In earlier versions, NServiceBus skips a message with an empty body, and no handler runs.
 
