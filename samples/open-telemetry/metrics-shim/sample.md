@@ -60,4 +60,4 @@ The shim converts the NServiceBus.Metrics data to OpenTelemetry metrics.
 snippet: metrics-shim
 
 > [!NOTE]
-> The shim passes `QueueName` as a custom dimension. This makes it possible to filter the graphs in Application Insights. Multi-dimensional metrics are not enabled by default. For instructions to enable this feature, see [the Azure Monitor documentation](https://learn.microsoft.com/azure/azure-monitor/app/get-metric#enable-multi-dimensional-metrics).
+> The shim passes `QueueName` as a custom dimension. This makes it possible to filter the graphs in Application Insights. Multi-dimensional metrics are not enabled by default. For instructions to enable this feature, see [the Azure Monitor documentation](https://learn.microsoft.com/azure/azure-monitor/app/metrics-overview#custom-metrics-dimensions-and-preaggregation).
