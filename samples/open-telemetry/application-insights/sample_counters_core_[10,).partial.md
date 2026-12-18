@@ -1,4 +1,4 @@
-To monitor the rate of messages that the endpoint processes, use the following metric:
+To monitor the rate of messages that the endpoint processes, use this metric:
 
 - `nservicebus.messaging.processing_attempts`
 

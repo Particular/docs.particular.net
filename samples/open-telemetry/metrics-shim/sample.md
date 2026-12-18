@@ -1,14 +1,15 @@
 ---
 title: Use a shim to expose NServiceBus.Metrics via OpenTelemetry
 summary: How to set up a shim to expose NServiceBus.Metrics via OpenTelemetry
-reviewed: 2026-05-13
+reviewed: 2026-12-18
 component: Core
 related:
   - nservicebus/operations/opentelemetry
 ---
 
-The Particular Service Platform has built-in support for [metrics](/monitoring/metrics), which are captured by the NServiceBus.Metrics package. These metrics can be exposed to an observability backend using OpenTelemetry.
-In NServiceBus versions prior to 9.1, there is no native OpenTelemetry support for the following [metrics](/monitoring/metrics/definitions.md):
+The Particular Service Platform has built-in support for [metrics](/monitoring/metrics). The NServiceBus.Metrics package captures these metrics. OpenTelemetry can expose them to an observability backend.
+
+NServiceBus version 9.0.x and below has no native OpenTelemetry support for the following [metrics](/monitoring/metrics/definitions.md):
 
 - Critical time
 - Processing time
@@ -16,46 +17,46 @@ In NServiceBus versions prior to 9.1, there is no native OpenTelemetry support f
 - Retries
 
 > [!NOTE]
-> Starting with version 9.1, NServiceBus natively exposes these metrics via OpenTelemetry.
+> NServiceBus version 9.1 and above exposes these metrics natively through OpenTelemetry.
 
-These metrics can be exposed via OpenTelemetry by using a shim.
+A shim can expose these metrics through OpenTelemetry.
 
-This sample shows how to set up a shim that exposes NServiceBus.Metrics in an OpenTelemetry format and exports them to Azure Application Insights.
+This sample shows how to set up a shim that exposes the NServiceBus.Metrics data in an OpenTelemetry format. The sample exports the data to Azure Application Insights.
 
 ## Prerequisites
 
 This sample requires an Azure Application Insights connection string.
 
 > [!NOTE]
-> Although the sample uses Azure Application Insights, the solution itself does not require an Azure message transport. This example uses the [Learning Transport](/transports/learning/) but could be modified to run on any [transport](/transports/).
+> The sample uses Azure Application Insights, but the solution does not require an Azure message transport. This example uses the [Learning Transport](/transports/learning/). To use a different [transport](/transports/), change the transport configuration.
 
 ## Running the sample
 
-1. Create an Application Insights resource in Azure
-2. Copy the connection string from the Azure portal dashboard into the sample
-3. Start the sample endpoint
-4. Press any key to send a message, or <kbd>ESC</kbd> to quit
+1. Create an Application Insights resource in Azure.
+2. Copy the connection string from the Azure portal dashboard into the sample.
+3. Start the sample endpoint.
+4. Press any key to send a message, or press <kbd>ESC</kbd> to stop the sample.
 
 ### Reviewing meters
 
-Navigate to _Monitoring_ → _Metrics_ on the Azure portal dashboard for the configured Application Insights instance to start creating graphs.
+To create graphs, go to _Monitoring_ → _Metrics_ on the Azure portal dashboard of the configured Application Insights instance.
 
 > [!NOTE]
-> It may take a few minutes for the meter data to populate in Azure. Meters will only appear on the dashboard once they have reported at least one value.
+> The metrics data can take a few minutes to arrive in Azure. A metric shows on the dashboard only after it reports its first value.
 
 ## Code walk-through
 
 partial: enableotel
 
-To enable metrics:
+The endpoint configures an OpenTelemetry meter provider to enable the metrics:
 
 snippet: enable-meters
 
 ### The shim
 
-The shim is responsible for converting NServiceBus.Metrics to OpenTelemetry metrics.
+The shim converts the NServiceBus.Metrics data to OpenTelemetry metrics.
 
 snippet: metrics-shim
 
 > [!NOTE]
-> The shim passes `QueueName` as a custom dimension, which allows filtering the graphs in Application Insights. Multi-dimensional metrics are not enabled by default. Check [the Azure Monitor documentation](https://learn.microsoft.com/azure/azure-monitor/app/get-metric#enable-multi-dimensional-metrics) for instructions on how to enable this feature.
+> The shim passes `QueueName` as a custom dimension. This makes it possible to filter the graphs in Application Insights. Multi-dimensional metrics are not enabled by default. For instructions to enable this feature, see [the Azure Monitor documentation](https://learn.microsoft.com/azure/azure-monitor/app/get-metric#enable-multi-dimensional-metrics).

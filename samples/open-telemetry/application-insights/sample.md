@@ -1,7 +1,7 @@
 ---
 title: Monitoring NServiceBus endpoints with Application Insights
 summary: How to configure NServiceBus to export OpenTelemetry traces and meters to Application Insights
-reviewed: 2026-04-28
+reviewed: 2026-12-18
 component: Core
 previewImage: trace-timeline.png
 related:
@@ -11,38 +11,38 @@ redirects:
   - samples/tracing
 ---
 
-[Azure Application Insights](https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview) (App Insights) provides monitoring and alerting capabilities that can be leveraged to monitor the health of NServiceBus endpoints.
+[Azure Application Insights](https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview) (App Insights) monitors applications and sends alerts. Use it to monitor the health of NServiceBus endpoints.
 
-This sample shows how to capture NServiceBus OpenTelemetry traces and export them to App Insights. The sample simulates message load as well as a 10% failure rate on processing messages.
+This sample shows how to capture NServiceBus OpenTelemetry traces and export them to App Insights. The sample simulates message load and a 10% failure rate for message processing.
 
 ## Prerequisites
 
 This sample requires an App Insights connection string.
 
 > [!NOTE]
-> Although the sample uses Azure Application Insights, the solution itself does not require an Azure message transport. This example uses the [Learning Transport](/transports/learning/) but could be modified to run on any [transport](/transports/).
+> The sample uses Azure Application Insights, but the solution does not require an Azure message transport. This example uses the [Learning Transport](/transports/learning/). To use a different [transport](/transports/), change the transport configuration.
 
 ## Running the sample
 
-1. Create an Application Insights resource in Azure
-2. Copy the connection string from the Azure portal dashboard into the sample
-3. Start the sample endpoint
-4. Press any key to send a message, or <kbd>ESC</kbd> to quit
+1. Create an Application Insights resource in Azure.
+2. Copy the connection string from the Azure portal dashboard into the sample.
+3. Start the sample endpoint.
+4. Press any key to send a message, or press <kbd>ESC</kbd> to stop the sample.
 
 ### Reviewing traces
 
-1. In the Azure portal Application Insights resource you just created, open the _Investigate_ → _Performance_ panel
-2. Drill into the samples
-3. Review the custom properties
+1. In the Azure portal, go to the new Application Insights resource and open the _Investigate_ → _Performance_ panel.
+2. Open the samples.
+3. Examine the custom properties.
 
 ![Timeline view of a trace in Application Insights](trace-timeline.png)
 
 ### Reviewing metrics
 
-Navigate to _Monitoring_ → _Metrics_ on the Azure portal dashboard for the configured Application Insights instance to start creating graphs.
+To create graphs, go to _Monitoring_ → _Metrics_ on the Azure portal dashboard of the configured Application Insights instance.
 
 > [!NOTE]
-> It may take a few minutes for the metrics data to populate to Azure. Metrics will only appear on the dashboard once they have reported at least one value.
+> The metrics data can take a few minutes to arrive in Azure. A metric shows on the dashboard only after it reports its first value.
 
 #### Message processing counters
 
@@ -50,7 +50,7 @@ partial: counters
 
 #### Recoverability
 
-To monitor [recoverability](/nservicebus/recoverability/) metrics use:
+To monitor [recoverability](/nservicebus/recoverability/), use these metrics:
 
 - `nservicebus.recoverability.immediate`
 - `nservicebus.recoverability.delayed`
@@ -60,7 +60,7 @@ To monitor [recoverability](/nservicebus/recoverability/) metrics use:
 
 #### Handler time, critical time, and processing time
 
-To monitor [handler time, processing time, and critical time](/monitoring/metrics/definitions.md#metrics-captured) (in seconds) for successfully processed messages, use:
+To monitor [handler time, processing time, and critical time](/monitoring/metrics/definitions.md#metrics-captured) for successfully processed messages, use these metrics. The unit of each metric is seconds.
 
 - `nservicebus.messaging.handler_time`
 - `nservicebus.messaging.processing_time`
@@ -74,13 +74,12 @@ partial: enableotel
 
 ### Tracing
 
-The endpoint configures an OpenTelemetry trace provider that includes all sources with a name that starts with `NServiceBus.Core` and exports collected traces to Azure Monitor.
+The endpoint configures an OpenTelemetry tracer provider. The provider includes all sources with a name that starts with `NServiceBus.Core`. It exports the collected traces to Azure Monitor.
 
 snippet: enable-tracing
 
 ### Meters
 
-The endpoint configures an OpenTelemetry meter provider that includes all meters with a name that starts with `NServiceBus.Core` and exports metric data to Azure Monitor.
+The endpoint configures an OpenTelemetry meter provider. The provider includes all meters with a name that starts with `NServiceBus.Core`. It exports the metric data to Azure Monitor.
 
 snippet: enable-meters
-

@@ -1,8 +1,8 @@
-In NServiceBus version 10 and above, the OpenTelemetry instrumentation is enabled by default.
+NServiceBus version 10 and above enables OpenTelemetry by default.
 
-This sample requires NServiceBus version 10.3 or above. It opts in to the [version 11 behavior](/nservicebus/operations/opentelemetry.md#traces-version-11-behavior-opt-in) of the OpenTelemetry instrumentation, which is the only behavior in NServiceBus version 11.
+This sample requires NServiceBus version 10.3 and above. The sample enables the [version 11 behavior](/nservicebus/operations/opentelemetry.md#traces-version-11-behavior-opt-in) of the OpenTelemetry instrumentation. NServiceBus version 11 has only this behavior.
 
-To opt in, set the `NServiceBus.Core.OpenTelemetry.UseV11Behavior` AppContext switch in one of the following ways:
+To enable the version 11 behavior, set the `NServiceBus.Core.OpenTelemetry.UseV11Behavior` AppContext switch in one of these ways:
 
 - **In the project file.** The sample uses this option. Its `Directory.Build.props` file sets the switch for all projects:
 
@@ -18,4 +18,7 @@ To opt in, set the `NServiceBus.Core.OpenTelemetry.UseV11Behavior` AppContext sw
   AppContext.SetSwitch("NServiceBus.Core.OpenTelemetry.UseV11Behavior", true);
   ```
 
-Without the switch, NServiceBus emits spans with different names, and the handler spans come from the `NServiceBus.Core` source.
+Without the switch, NServiceBus has the default behavior:
+
+- The span names are different.
+- The handler spans come from the `NServiceBus.Core` source.
