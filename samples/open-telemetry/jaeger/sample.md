@@ -11,18 +11,17 @@ Jaeger is a distributed tracing system. Use it to monitor and troubleshoot distr
 
 ## Prerequisites
 
-The sample requires a Jaeger instance to receive, process, and show the OpenTelemetry traces. For development and tests, use the [`All in one` Jaeger container image](https://www.jaegertracing.io/docs/1.53/getting-started/#all-in-one). Run this Docker command:
+The sample requires a Jaeger instance to receive, process, and show the OpenTelemetry traces. For development and tests, use the [all-in-one configuration of the Jaeger container image](https://www.jaegertracing.io/docs/latest/getting-started/#all-in-one). Run this Docker command:
 
 ```shell
-$ docker run --name jaeger \
-  -e COLLECTOR_OTLP_ENABLED=true \
+docker run --rm --name jaeger \
   -p 16686:16686 \
   -p 4317:4317 \
   -p 4318:4318 \
-  jaegertracing/all-in-one:latest
+  cr.jaegertracing.io/jaegertracing/jaeger:latest
 ```
 
-With this default configuration, the Jaeger UI is available at `http://localhost:16686`. The [OTEL Collector](https://opentelemetry.io/docs/collector/) listens on the default ports: 4317 (gRPC) and 4318 (HTTP).
+With this configuration, the Jaeger UI is available at `http://localhost:16686`. Jaeger receives [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/) data on the default ports: 4317 (gRPC) and 4318 (HTTP).
 
 ## Code overview
 
@@ -36,10 +35,7 @@ partial: enableotel
 
 1. Run the sample.
 2. In the `Publisher` endpoint, press <kbd>1</kbd> one or more times to publish events.
-3. Open the Jaeger UI at `http://localhost:16686` to examine the captured traces:
+3. Open the Jaeger UI at `http://localhost:16686`.
+4. Select the `Samples.OpenTelemetry.Publisher` service and click _Find Traces_.
 
-   ![jaeger search UI](jaeger-search-view.png)
-
-4. Select a trace to see the conversation flow between the `Publisher` endpoint and the `Subscriber` endpoint:
-
-   ![jaeger trace UI](jaeger-trace-view.png)
+partial: traces
