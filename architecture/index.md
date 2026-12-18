@@ -1,7 +1,7 @@
 ---
 title: Architecture
 summary: Guidance for building distributed systems using Particular Service Platform with messaging, recoverability, consistency, workflows, Azure, AWS, Google Cloud
-reviewed: 2025-06-29
+reviewed: 2026-12-17
 suppressRelated: true
 callsToAction: ['architecture-review']
 redirects:
@@ -20,7 +20,9 @@ Architectural concepts are generally applicable, regardless of which specific te
 - [Workflows](/architecture/workflows.md)
 - [Hybrid systems](/architecture/hybrid-systems.md)
 - [Polycloud systems](/architecture/polycloud.md)
+- [Observability](/architecture/observability.md)
 - [Data distribution](/architecture/data-distribution.md)
+- [High availability and disaster recovery](/architecture/high-availability-and-disaster-recovery.md)
 
 ## Azure
 
