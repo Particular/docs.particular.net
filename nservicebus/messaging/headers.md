@@ -73,12 +73,20 @@ In some cases, the `NServiceBus.Version` header may be useful for determining ho
 
 ### NServiceBus.EnclosedMessageTypes
 
-The fully qualified .NET type name of the enclosed message(s). The receiving endpoint will use this type when deserializing an incoming message. Depending on the [versioning strategy](/samples/versioning/) the type can be specified in the following ways:
+The .NET types of the enclosed message. The receiving endpoint uses them to deserialize the message body and to find the message handlers to invoke.
 
-* Full type name: `Namespace.ClassName`.
-* Assembly qualified name: `Namespace.ClassName, AssemblyName, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null`.
+NServiceBus sets the header to the [assembly-qualified name](https://learn.microsoft.com/en-us/dotnet/api/system.type.assemblyqualifiedname) of the message type, followed by the assembly-qualified names of its base types and interfaces that are message types. The names are separated by `;` with no spaces:
 
-See the [message type detection documentation](/nservicebus/messaging/message-type-detection.md) for more details.
+```text
+MyMessages.OrderPlaced, MyMessages, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null;MyMessages.IOrderEvent, MyMessages, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+```
+
+Code that sets the header itself, such as a [third-party integration](/nservicebus/messaging/third-party-integration.md) or an [envelope handler](/nservicebus/messaging/envelope-handlers.md), uses the same format. List the concrete message type first, so that receivers handle the message the same way as a message sent by NServiceBus. Depending on the [versioning strategy](/samples/versioning/), each type can be specified in the following ways:
+
+* Assembly-qualified name: `Namespace.ClassName, AssemblyName, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null`.
+* Full type name: `Namespace.ClassName`. NServiceBus matches a full type name only against message types that are registered with the receiving endpoint.
+
+See the [message type detection documentation](/nservicebus/messaging/message-type-detection.md) for how NServiceBus maps each type in the header to a message type.
 
 ## Messaging interaction headers
 
