@@ -11,7 +11,7 @@ This sample shows how to use pipeline behaviors to capture specific values from 
 
 ## Running the project
 
-The code has one endpoint that sends messages to itself. Press <kbd>S</kbd> to place an order. When the endpoint processes the message, the `OrderId`, `CustomerId`, and `Priority` values show as tags on the `process` span in the console output.
+The code has one endpoint that sends messages to itself. Press <kbd>S</kbd> to place an order. When the endpoint processes the message, the `OrderId`, `CustomerId`, and `Priority` values show as tags on the process span in the console output.
 
 ## Why use behaviors
 
@@ -42,7 +42,7 @@ Message body properties are available only after deserialization. The behavior r
 
 snippet: capture-message-property-tags
 
-The behavior casts the message instance to the expected type. If the cast is successful, the behavior adds specific properties as tags to the current span. The tags show on the `process` span in the trace.
+The behavior casts the message instance to the expected type. If the cast is successful, the behavior adds specific properties as tags to the current span. The tags show on the process span in the trace.
 
 ### Capturing header values
 
