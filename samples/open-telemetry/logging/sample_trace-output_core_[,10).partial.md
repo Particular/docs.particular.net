@@ -1,12 +1,12 @@
 ```text
-Activity.TraceId:            964b320925ab08cd2134c02d0abe920d
-Activity.SpanId:             066fce94c5438add
-Activity.TraceFlags:         Recorded
-Activity.ParentSpanId:       e595cc6a4d9b0768
+Activity.TraceId:            da9e0f7924b3bdb3a4d766d9a34590ac
+Activity.SpanId:             83032079d54c81e7
+Activity.TraceFlags:         Recorded, RandomTraceId
+Activity.ParentSpanId:       a8c529af816dac0c
 Activity.DisplayName:        MyMessageHandler
 Activity.Kind:               Internal
-Activity.StartTime:          2022-06-28T09:02:34.5322602Z
-Activity.Duration:           00:00:00.0017675
+Activity.StartTime:          2026-12-18T10:04:15.2005910Z
+Activity.Duration:           00:00:00.0001612
 Activity.Tags:
     nservicebus.handler.handler_type: MyMessageHandler
 StatusCode: Ok
@@ -15,8 +15,9 @@ Instrumentation scope (ActivitySource):
     Version: 0.1.0
 Resource associated with Activity:
     service.name: Samples.OpenTelemetry.MyEndpoint
-    service.instance.id: 93d66e53-7537-4e21-99f9-e62b579b5fa3
+    service.instance.id: 77781f42-0e49-4731-99dd-c3cad18eba14
     telemetry.sdk.name: opentelemetry
     telemetry.sdk.language: dotnet
-    telemetry.sdk.version: 1.15.3
+    telemetry.sdk.version: 1.22.0
+    Schema URL: https://opentelemetry.io/schemas/1.45.0
 ```
