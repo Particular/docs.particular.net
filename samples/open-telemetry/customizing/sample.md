@@ -15,6 +15,8 @@ The code has one endpoint project. The endpoint sends messages to itself.
 
 Press <kbd>O</kbd> to send a `CreateOrder` message with a random `OrderId`. The handler of this message sends two more messages: `BillOrder` and `ShipOrder`.
 
+Press <kbd>F</kbd> to send a `CreateOrder` message that fails. The handler throws a custom business exception, and NServiceBus retries the message.
+
 The sample exports trace data to the console when it sends and processes the messages. Some of the trace data comes from NServiceBus, and some comes from custom code in the sample.
 
 ## Code walkthrough
