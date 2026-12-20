@@ -68,9 +68,11 @@ snippet: cloudevents-configuration
 
 ### Type mapping
 
-`TypeMappings` configure how to match the incoming message content-type value with the class definition used in the NServiceBus message handler:
+`TypeMappings` maps the CloudEvent [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) to the message types that the message handlers use. Keys are case-insensitive.
 
 snippet: cloudevents-typemapping
+
+A `type` without a mapping is used as the message type name, and NServiceBus resolves it as described in [message type detection](/nservicebus/messaging/message-type-detection.md). When producers set `type` to the full name of the message type, such as `MyCompany.Orders.OrderPlaced`, no mapping is needed. Other names, such as `com.mycompany.order.placed`, need an entry in `TypeMappings`.
 
 ### Enabled unwrappers
 
