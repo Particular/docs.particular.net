@@ -72,7 +72,7 @@ snippet: cloudevents-configuration
 
 snippet: cloudevents-typemapping
 
-The package writes the mapped types to the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes), or the `type` itself when it has no mapping. NServiceBus resolves the header as described in [message type detection](/nservicebus/messaging/message-type-detection.md). When producers set `type` to the full name of the message type, such as `MyCompany.Orders.OrderPlaced`, no mapping is needed. Other names, such as `com.mycompany.order.placed`, need an entry in `TypeMappings`.
+The package writes the mapped types to the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes), or the `type` itself when it has no mapping, replacing any value the transport set from a native type property. NServiceBus resolves the header as described in [message type detection](/nservicebus/messaging/message-type-detection.md). When producers set `type` to the full name of the message type, such as `MyCompany.Orders.OrderPlaced`, no mapping is needed. Other names, such as `com.mycompany.order.placed`, need an entry in `TypeMappings`.
 
 ### Enabled unwrappers
 
