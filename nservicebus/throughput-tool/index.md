@@ -541,6 +541,8 @@ To produce the list of endpoints, log into a production server, click through Co
 
 <img width="699" height="285" alt="Private queues list in MSMQ" src="https://github.com/user-attachments/assets/80a30e67-d94f-43f7-8bdc-534442ca46d5" />
 
+Make sure to include the Windows Task Bar showing the date of the screenshot.
+
 ## Frequently Asked Questions
 
 ### What does the tool do
