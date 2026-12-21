@@ -21,7 +21,7 @@ related:
 
 Native integration means exchanging messages with systems that do not use NServiceBus, such as BizTalk, TIBCO, or an application that uses the queuing system's own SDK. Those systems put messages directly on an endpoint's queue or topic, and they read the messages that NServiceBus sends to them.
 
-This page covers what applies to every transport. Each transport's native integration page describes how that transport stores headers and which native properties it reads; see the [transport table](#how-transports-map-native-metadata).
+This page covers what applies to every transport. Each transport's native integration page describes how that transport stores headers and which native properties it reads; see [how transports map native metadata](#how-transports-map-native-metadata).
 
 When the producer wraps the payload in its own envelope format, for example [CloudEvents](/nservicebus/cloudevents.md), unwrap it with an [envelope handler](/nservicebus/messaging/envelope-handlers.md) in NServiceBus version 10.1 and later. The envelope handler takes the headers and body out of the envelope, so those headers must provide the information that the rest of this page describes, such as the message type and a unique message ID.
 
@@ -33,7 +33,7 @@ NServiceBus processes a message from its headers and body. A native producer mus
 
 NServiceBus needs the message type to deserialize the body and to find the message handlers. It reads the type from the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes) or, for some serializers, infers it from the body. See [message type detection](/nservicebus/messaging/message-type-detection.md) for the rules.
 
-Some transports set `NServiceBus.EnclosedMessageTypes` from a native property; see the [transport table](#how-transports-map-native-metadata).
+Some transports set `NServiceBus.EnclosedMessageTypes` from a native property; see the [transport pages](#how-transports-map-native-metadata).
 
 ### Content type
 
@@ -60,17 +60,17 @@ A native producer can set these headers to use more NServiceBus features:
 
 Each transport stores NServiceBus headers in a native form: application properties, message attributes, a database column, or an envelope around the body. A native producer can set headers in that form. Some transports also turn native message properties, such as a message type or content type property, into headers, so that the producer does not need to know the header names.
 
-| Transport | Native source of the message type | Native content type mapped to `NServiceBus.ContentType` | Limits for native producers |
-|---|---|---|---|
-| [Azure Service Bus](/transports/azure-service-bus/native-integration.md) | None; set the `NServiceBus.EnclosedMessageTypes` application property | Yes, from `ContentType` | None specific to native integration |
-| [Azure Queue Storage](/transports/azure-storage-queues/native-integration.md) | None; a message that is not in the transport's envelope format needs a custom envelope unwrapper | No | A message that the transport cannot unwrap moves to the error queue before it reaches the endpoint; 64 KB per message |
-| [Amazon SQS](/transports/sqs/native-integration.md) | `MessageTypeFullName` message attribute | No | At most 10 message attributes per message |
-| [RabbitMQ](/transports/rabbitmq/native-integration.md) | AMQP `type` property | Yes, from the AMQP content type | The AMQP `message-id` property is required unless a custom message ID strategy is configured |
-| [SQL Server](/transports/sql/native-integration.md) | None; set `NServiceBus.EnclosedMessageTypes` in the `Headers` column | No | The `Headers` column holds a JSON object and cannot be null |
-| [PostgreSQL](/transports/postgresql/) | None; set `NServiceBus.EnclosedMessageTypes` in the `Headers` column | No | The `Headers` column holds a JSON object and cannot be null; the `Id` column is the primary key |
-| [IBM MQ](/transports/ibmmq/native-integration.md) | None; set the `NServiceBus_x002EEnclosedMessageTypes` message property | No | Header names are escaped in property names |
-| [Google Cloud Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers) | None; set the `NServiceBus.EnclosedMessageTypes` attribute | No | At most 100 attributes, names up to 256 bytes, and values up to 1,024 bytes; attributes with empty values are not delivered |
-| [MSMQ](/transports/msmq/native-integration.md) | None; set `NServiceBus.EnclosedMessageTypes` in the headers stored in the `Extension` property | No | Native senders need `System.Messaging`, which is available only on .NET Framework |
+See each transport's page for its native form and the native properties it reads:
+
+- [Azure Service Bus](/transports/azure-service-bus/native-integration.md)
+- [Azure Queue Storage](/transports/azure-storage-queues/native-integration.md)
+- [Amazon SQS](/transports/sqs/native-integration.md)
+- [RabbitMQ](/transports/rabbitmq/native-integration.md)
+- [SQL Server](/transports/sql/native-integration.md)
+- [PostgreSQL](/transports/postgresql/)
+- [IBM MQ](/transports/ibmmq/native-integration.md)
+- [Google Cloud Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers)
+- [MSMQ](/transports/msmq/native-integration.md)
 
 ## Accessing the native incoming message
 
@@ -82,17 +82,7 @@ Some transports add the native message to the message processing context, so tha
 
 ## Telling NServiceBus messages from native messages
 
-An endpoint that receives native messages also receives messages from NServiceBus: messages from other endpoints, its own `SendLocal` messages, replies, events, saga timeouts, and delayed retries. Code that handles native messages differently, such as an envelope handler that recognizes its format from the body alone or a custom [pipeline behavior](/nservicebus/pipeline/manipulate-with-behaviors.md), must tell them apart.
-
-Use the [`NServiceBus.MessageIntent` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageintent):
-
-- NServiceBus sets it on every message that it sends, publishes, or replies with, including delayed messages such as saga timeouts, and on subscribe and unsubscribe messages.
-- Delayed retries and error queue copies keep the headers of the message they copy and do not add the header. A native message therefore has no intent even after NServiceBus retries it.
-- Treat a message that has the header as an NServiceBus message. An envelope handler should return `null` for it. The CloudEvents permissive mode does this.
-
-Do not use `NServiceBus.Version` or `NServiceBus.EnclosedMessageTypes`<sup>1</sup>. NServiceBus adds `NServiceBus.Version`, when it is missing, to delayed retries and error queue copies, so a native message has it after its first retry.
-
-A native producer can still set `NServiceBus.MessageIntent`, for example when it forwards the headers of a message it received from NServiceBus. Azure Queue Storage sets it on every message in the transport's envelope format, to `0` when the envelope has no intent. Treat such messages as NServiceBus messages.<sup>2</sup>
+An endpoint that receives native messages also receives messages from NServiceBus, such as replies, saga timeouts, and delayed retries. To tell them apart in an envelope handler or a pipeline behavior, check for the `NServiceBus.MessageIntent` header, as described in [recognizing messages that NServiceBus sent](/nservicebus/messaging/envelope-handlers.md#recognizing-messages-that-nservicebus-sent).
 
 ## When a native message fails
 
@@ -116,7 +106,3 @@ How a native consumer reads the headers, and how to change the outgoing native m
 - IBM MQ: [read NServiceBus headers from message properties](/transports/ibmmq/native-integration.md#receiving-messages-in-native-applications).
 - Google Cloud Pub/Sub: [read messages without NServiceBus](/transports/google-pub-sub/transaction-support.md#message-headers-reading-messages-without-nservicebus). Headers that do not fit in attributes travel in the message body.
 - MSMQ: headers are serialized as XML in the `Extension` property.
-
-<sup>1</sup> Native producers set `NServiceBus.EnclosedMessageTypes`, and RabbitMQ and Amazon SQS set it from native properties, so it is present on native messages too.
-
-<sup>2</sup> MSMQ also sets `NServiceBus.MessageIntent`, from the native `AppSpecific` property when that property is between 1 and 5. A native producer that uses `AppSpecific` for its own values can make its messages look like NServiceBus messages.
