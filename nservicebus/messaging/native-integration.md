@@ -88,15 +88,11 @@ Use the [`NServiceBus.MessageIntent` header](/nservicebus/messaging/headers.md#m
 
 - NServiceBus sets it on every message that it sends, publishes, or replies with, including delayed messages such as saga timeouts, and on subscribe and unsubscribe messages.
 - Delayed retries and error queue copies keep the headers of the message they copy and do not add the header. A native message therefore has no intent even after NServiceBus retries it.
-- Treat a message that has the header as an NServiceBus message. An envelope handler should return `null` for it. The CloudEvents permissive mode does this in version 1.0.3 and later.
+- Treat a message that has the header as an NServiceBus message. An envelope handler should return `null` for it. The CloudEvents permissive mode does this.
 
 Do not use `NServiceBus.Version` or `NServiceBus.EnclosedMessageTypes`<sup>1</sup>. NServiceBus adds `NServiceBus.Version`, when it is missing, to delayed retries and error queue copies, so a native message has it after its first retry.
 
 A native producer can still set `NServiceBus.MessageIntent`, for example when it forwards the headers of a message it received from NServiceBus. Azure Queue Storage sets it on every message in the transport's envelope format, to `0` when the envelope has no intent. Treat such messages as NServiceBus messages.<sup>2</sup>
-
-<sup>1</sup> Native producers set `NServiceBus.EnclosedMessageTypes`, and RabbitMQ and Amazon SQS set it from native properties, so it is present on native messages too.
-
-<sup>2</sup> MSMQ also sets `NServiceBus.MessageIntent`, from the native `AppSpecific` property when that property is between 1 and 5. A native producer that uses `AppSpecific` for its own values can make its messages look like NServiceBus messages.
 
 ## When a native message fails
 
@@ -120,3 +116,7 @@ How a native consumer reads the headers, and how to change the outgoing native m
 - IBM MQ: [read NServiceBus headers from message properties](/transports/ibmmq/native-integration.md#receiving-messages-in-native-applications).
 - Google Cloud Pub/Sub: [read messages without NServiceBus](/transports/google-pub-sub/transaction-support.md#message-headers-reading-messages-without-nservicebus). Headers that do not fit in attributes travel in the message body.
 - MSMQ: headers are serialized as XML in the `Extension` property.
+
+<sup>1</sup> Native producers set `NServiceBus.EnclosedMessageTypes`, and RabbitMQ and Amazon SQS set it from native properties, so it is present on native messages too.
+
+<sup>2</sup> MSMQ also sets `NServiceBus.MessageIntent`, from the native `AppSpecific` property when that property is between 1 and 5. A native producer that uses `AppSpecific` for its own values can make its messages look like NServiceBus messages.
