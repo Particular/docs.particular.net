@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Resolves vulnerabilities">
+    <PackageReference Include="System.Text.Json" Version="10.*" />
     <PackageReference Include="Azure.Identity" Version="1.*" />
     <PackageReference Include="Microsoft.Identity.Client" Version="4.*" />
   </ItemGroup>

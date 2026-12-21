@@ -10,4 +10,9 @@
     <PackageReference Include="NServiceBus.Heartbeat" Version="5.*" />
     <PackageReference Include="NServiceBus.Transport.PostgreSql" Version="8.*" />
   </ItemGroup>
+
+  <ItemGroup Label="Resolves vulnerabilities">
+    <PackageReference Include="System.Text.Json" Version="10.*" />
+  </ItemGroup>
+
 </Project>

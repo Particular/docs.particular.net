@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Resolves vulnerabilities">
+    <PackageReference Include="System.Text.Json" Version="10.*" />
     <PackageReference Include="Azure.Storage.Blobs" Version="12.*" />
     <PackageReference Include="Azure.Storage.Queues" Version="12.*" />    
   </ItemGroup>

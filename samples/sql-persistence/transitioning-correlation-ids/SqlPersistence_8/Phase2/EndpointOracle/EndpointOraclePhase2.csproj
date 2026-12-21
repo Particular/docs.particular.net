@@ -18,4 +18,9 @@
     <Compile Include="..\..\Phase1\EndpointOracle\Program.cs" />
   </ItemGroup>
 
+  <ItemGroup Label="Resolves vulnerabilities">
+    <PackageReference Include="System.Text.Json" Version="10.*" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.*" />
+  </ItemGroup>
+
 </Project>
