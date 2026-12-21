@@ -42,7 +42,7 @@ Fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.m
 
 #### Permissive mode
 
-In Permissive mode, the CloudEvents message [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) field must be present. The `Content-Type` header is not verified, and a payload deserialization attempt is always executed.
+In Permissive mode, the `Content-Type` header is not verified. Instead, the `NServiceBus.MessageIntent` header must be absent, and the CloudEvents message [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) field must be present. In that case, a payload deserialization attempt is executed.
 
 ### Binary Content Mode for HTTP and AMQP
 
