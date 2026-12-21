@@ -18,7 +18,14 @@ The patches update dependencies to address references to "Microsoft Security Adv
 |servicecontrol-audit|6.22.7|[Docker Hub](https://hub.docker.com/r/particular/servicecontrol-audit) or `docker pull particular/servicecontrol-audit:6.22.7`|
 |servicecontrol-monitoring|6.22.7|[Docker Hub](https://hub.docker.com/r/particular/servicecontrol-monitoring) or `docker pull particular/servicecontrol-monitoring:6.22.7`|
 |servicecontrol-ravendb|6.22.7|[Docker Hub](https://hub.docker.com/r/particular/servicecontrol-ravendb) or `docker pull particular/servicecontrol-ravendb:6.22.7`|
-
+|ServiceControl|7.1.0|[The Download Page](https://particular.net/downloads)|
+|Particular.ServiceControl.Management|7.1.0|Update-Module -Name Particular.ServiceControl.Management -RequiredVersion 7.1.0|
+|servicecontrol|7.1.0|[Docker Hub](https://hub.docker.com/r/particular/servicecontrol) or `docker pull particular/servicecontrol:6.22.7`|
+|servicecontrol-audit|7.1.0|[Docker Hub](https://hub.docker.com/r/particular/servicecontrol-audit) or `docker pull particular/servicecontrol-audit:7.1.0`|
+|servicecontrol-monitoring|7.1.0|[Docker Hub](https://hub.docker.com/r/particular/servicecontrol-monitoring) or `docker pull particular/servicecontrol-monitoring:7.1.0`|
+|servicecontrol-ravendb|7.1.0|[Docker Hub](https://hub.docker.com/r/particular/servicecontrol-ravendb) or `docker pull particular/servicecontrol-ravendb:7.1.0`|
+|ServicePulse|2.15.0|[The Download Page](https://particular.net/downloads)|
+|servicepulse|2.15.0|[Docker Hub](https://hub.docker.com/r/particular/servicepulse) or `docker pull particular/servicepulse:2.15.0`|
 
 ### How to know if you are affected
 
