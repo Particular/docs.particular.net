@@ -26,4 +26,8 @@
     <Compile Include="..\Publisher\ServiceCollectionExtensions.cs" />
   </ItemGroup>
 
+  <ItemGroup Label="Resolves vulnerabilities">
+    <PackageReference Include="System.Text.Json" Version="10.*" />
+  </ItemGroup>
+
 </Project>

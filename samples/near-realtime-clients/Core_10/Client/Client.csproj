@@ -8,4 +8,9 @@
     <ProjectReference Include="..\StockEvents\StockEvents.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.1" />
   </ItemGroup>
+
+  <ItemGroup Label="Resolves vulnerabilities">
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Common" Version="10.*" />
+  </ItemGroup>
+
 </Project>
