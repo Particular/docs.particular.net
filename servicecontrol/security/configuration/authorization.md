@@ -27,7 +27,7 @@ Access is granted through three built-in roles. Assign one or more of these role
 |----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `reader` | Read-only access to everything.                                                                                                                                                                                                |
 | `writer` | Everything `reader` can do, plus message and resource actions: retry, edit, archive, and unarchive/restore messages and recoverability groups; manage and delete endpoints; delete custom checks and queues; manage connections; delete monitoring endpoints. |
-| `admin`  | Everything `writer` can do, plus managing the configuration and administration areas (licensing, notifications, redirects, and throughput; throughput is visible only to `admin`).                                          |
+| `admin`  | Everything `writer` can do, plus managing the configuration and administration areas (licensing, notifications, redirects, and throughput; throughput is visible only to `admin`), and managing the [RavenDB to SQL data migration](/servicecontrol/migrations/ravendb-to-sql/error-instances.md#step-5-monitor-the-background-copy-the-data-migration-page). |
 
 The roles are cumulative: `admin` is the highest level and can do everything `writer` and `reader` can, and `writer` can do everything `reader` can. Role names are matched case-insensitively, and a user with none of these roles has no access to the affected areas.
 
