@@ -2,7 +2,7 @@
 title: CloudEvents
 summary: Provides details about CloudEvents support in NServiceBus and the platform
 component: CloudEvents
-reviewed: 2026-02-05
+reviewed: 2026-12-21
 versions: '[1,]'
 related:
 - nservicebus/messaging/envelope-handlers
