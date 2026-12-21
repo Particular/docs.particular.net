@@ -6,7 +6,7 @@ reviewed: 2026-10-05
 versions: '[10.1,)'
 related:
 - nservicebus/cloudevents
-- nservicebus/messaging/third-party-integration
+- nservicebus/messaging/native-integration
 - nservicebus/messaging/headers
 - nservicebus/operations/opentelemetry
 ---
