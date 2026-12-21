@@ -4,6 +4,8 @@ reviewed: 2026-07-31
 suppressRelated: true
 ---
 
+* [GHSA-jhxf-6qff-p2jg (2026-12-21)](ghsa-jhxf-6qff-p2jg.md)
+  * Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability
 * [GHSA-vmv3-wvjp-wqpj (2026-12-04)](ghsa-vmv3-wvjp-wqpj.md)
   * Microsoft Security Advisory CVE-2026-118747 - .NET Denial of Service Vulnerability
 * [GHSA-f7vh-h5g3-7jrh (2026-12-04)](ghsa-f7vh-h5g3-7jrh.md)
