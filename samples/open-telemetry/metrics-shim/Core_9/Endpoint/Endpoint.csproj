@@ -10,6 +10,7 @@
     <PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.*" />
     <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.*" />
     <PackageReference Include="NServiceBus" Version="9.*" />
+    <PackageReference Include="System.Text.Json" Version="10.*" />
   </ItemGroup>
 
 </Project>
