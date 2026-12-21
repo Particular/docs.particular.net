@@ -789,6 +789,15 @@
       ]
     },
     {
+      "PackageId": "NServiceBus.Serializer.ProtoBufNet",
+      "Versions": [
+        {
+          "Minor": "1.0",
+          "SupportLevel": "Mainstream"
+        }
+      ]
+    },
+    {
       "PackageId": "NServiceBus.ServicePlatform.Connector",
       "Versions": [
         {

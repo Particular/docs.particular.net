@@ -602,6 +602,12 @@
 | [~~1.1.x~~](https://www.nuget.org/packages/NServiceBus.Newtonsoft.Json/1.1.0)| ~~Unsupported~~ | ~~2017-03-21~~ | ~~2018-05-23~~    | ~~Ineligible~~ |
 | [~~1.0.x~~](https://www.nuget.org/packages/NServiceBus.Newtonsoft.Json/1.0.1)| ~~Unsupported~~ | ~~2016-10-11~~ | ~~2017-06-21~~    | ~~Ineligible~~ |
 
+#### [NServiceBus.Serializer.ProtoBufNet](/nuget/NServiceBus.Serializer.ProtoBufNet)
+
+| Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
+|:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
+| [1.0.x](https://www.nuget.org/packages/NServiceBus.Serializer.ProtoBufNet/1.0.0)| **Current** | 2026-12-17     | Active            | Active |
+
 ### DependencyInjection packages
 
 #### [NServiceBus.Autofac](/nuget/NServiceBus.Autofac)
