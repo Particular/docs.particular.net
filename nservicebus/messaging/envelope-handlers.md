@@ -90,18 +90,6 @@ public class MyFeature : Feature
 
 Handlers are instantiated once at endpoint startup and kept alive for the lifetime of the endpoint. Constructor dependencies are resolved from the endpoint's dependency injection container.
 
-## Recognizing messages that NServiceBus sent
-
-An envelope handler that recognizes its format from the message body alone also sees the messages from NServiceBus that the endpoint receives: messages from other endpoints, its own `SendLocal` messages, replies, events, saga timeouts, and delayed retries. Use the [`NServiceBus.MessageIntent` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageintent) to tell them apart:
-
-- NServiceBus sets it on every message that it sends, publishes, or replies with, including delayed messages such as saga timeouts, and on subscribe and unsubscribe messages.
-- Delayed retries and error queue copies keep the headers of the message they copy and do not add the header. A message from a [native producer](/nservicebus/messaging/native-integration.md) therefore has no intent even after NServiceBus retries it.
-- Treat a message that has the header as an NServiceBus message, and return `null` for it. The [CloudEvents](/nservicebus/cloudevents.md) permissive mode does this.
-
-Do not use `NServiceBus.Version` or `NServiceBus.EnclosedMessageTypes`<sup>1</sup>. NServiceBus adds `NServiceBus.Version`, when it is missing, to delayed retries and error queue copies, so a message from a native producer has it after its first retry.
-
-A native producer can still set `NServiceBus.MessageIntent`, for example when it forwards the headers of a message it received from NServiceBus. Azure Queue Storage sets it on every message in the transport's envelope format, to `0` when the envelope has no intent. Treat such messages as NServiceBus messages.<sup>2</sup>
-
 ## Use cases
 
 - **Third-party system integration** - messages from systems that wrap payloads in proprietary formats.
@@ -112,7 +100,3 @@ A native producer can still set `NServiceBus.MessageIntent`, for example when it
 ## Related
 
 For a production-ready implementation that handles the [CloudEvents](https://cloudevents.io/) specification, see the [NServiceBus.Envelope.CloudEvents](/nservicebus/cloudevents.md) package.
-
-<sup>1</sup> Native producers set `NServiceBus.EnclosedMessageTypes`, and RabbitMQ and Amazon SQS set it from native properties, so it is present on messages from native producers too.
-
-<sup>2</sup> MSMQ also sets `NServiceBus.MessageIntent`, from the native `AppSpecific` property when that property is between 1 and 5. A native producer that uses `AppSpecific` for its own values can make its messages look like NServiceBus messages.

@@ -80,10 +80,6 @@ Some transports add the native message to the message processing context, so tha
 - [Amazon SQS](/transports/sqs/native-integration.md#accessing-the-native-amazon-sqs-message)
 - [RabbitMQ](/transports/rabbitmq/native-integration.md#access-to-the-received-native-rabbitmq-message-details)
 
-## Telling NServiceBus messages from native messages
-
-An endpoint that receives native messages also receives messages from NServiceBus, such as replies, saga timeouts, and delayed retries. To tell them apart in an envelope handler or a pipeline behavior, check for the `NServiceBus.MessageIntent` header, as described in [recognizing messages that NServiceBus sent](/nservicebus/messaging/envelope-handlers.md#recognizing-messages-that-nservicebus-sent).
-
 ## When a native message fails
 
 [Recoverability](/nservicebus/recoverability/) works on the message as the transport received it, before any envelope handler unwraps it. Delayed retries and the error queue copy carry the native message's headers and body, with the recoverability headers added. When a message is retried from ServicePulse, NServiceBus sends those headers and that body back to the endpoint, which processes the message as it did the first time.
