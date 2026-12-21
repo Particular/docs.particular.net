@@ -23,7 +23,7 @@ Native integration means exchanging messages with systems that do not use NServi
 
 This page covers what applies to every transport. Each transport's native integration page describes how that transport stores headers and which native properties it reads; see the [transport table](#how-transports-map-native-metadata).
 
-When the producer wraps the payload in its own envelope format, for example [CloudEvents](/nservicebus/cloudevents.md), unwrap it with an [envelope handler](/nservicebus/messaging/envelope-handlers.md) in NServiceBus version 10.1 and later. An envelope handler returns the headers and body that the rest of this page describes.
+When the producer wraps the payload in its own envelope format, for example [CloudEvents](/nservicebus/cloudevents.md), unwrap it with an [envelope handler](/nservicebus/messaging/envelope-handlers.md) in NServiceBus version 10.1 and later. The envelope handler takes the headers and body out of the envelope, so those headers must provide the information that the rest of this page describes, such as the message type and a unique message ID.
 
 ## What a native message must provide
 
@@ -72,6 +72,14 @@ Each transport stores NServiceBus headers in a native form: application properti
 | [Google Cloud Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers) | None; set the `NServiceBus.EnclosedMessageTypes` attribute | No | At most 100 attributes, names up to 256 bytes, and values up to 1,024 bytes; attributes with empty values are not delivered |
 | [MSMQ](/transports/msmq/native-integration.md) | None; set `NServiceBus.EnclosedMessageTypes` in the headers stored in the `Extension` property | No | Native senders need `System.Messaging`, which is available only on .NET Framework |
 
+## Accessing the native incoming message
+
+Some transports add the native message to the message processing context, so that [pipeline behaviors](/nservicebus/pipeline/manipulate-with-behaviors.md) and message handlers can read native properties that the transport does not turn into headers:
+
+- [Azure Service Bus](/transports/azure-service-bus/native-message-access.md#access-to-the-native-azure-service-bus-incoming-message)
+- [Amazon SQS](/transports/sqs/native-integration.md#accessing-the-native-amazon-sqs-message)
+- [RabbitMQ](/transports/rabbitmq/native-integration.md#access-to-the-received-native-rabbitmq-message-details)
+
 ## Telling NServiceBus messages from native messages
 
 An endpoint that receives native messages also receives messages from NServiceBus: messages from other endpoints, its own `SendLocal` messages, replies, events, saga timeouts, and delayed retries. Code that handles native messages differently, such as an envelope handler that recognizes its format from the body alone or a custom [pipeline behavior](/nservicebus/pipeline/manipulate-with-behaviors.md), must tell them apart.
@@ -82,21 +90,19 @@ Use the [`NServiceBus.MessageIntent` header](/nservicebus/messaging/headers.md#m
 - Delayed retries and error queue copies keep the headers of the message they copy and do not add the header. A native message therefore has no intent even after NServiceBus retries it.
 - Treat a message that has the header as an NServiceBus message. An envelope handler should return `null` for it. The CloudEvents permissive mode does this in version 1.0.3 and later.
 
-Two headers look like signals but are not:
+Do not use `NServiceBus.Version` or `NServiceBus.EnclosedMessageTypes`<sup>1</sup>. NServiceBus adds `NServiceBus.Version`, when it is missing, to delayed retries and error queue copies, so a native message has it after its first retry.
 
-- `NServiceBus.Version`: NServiceBus adds it, when it is missing, to delayed retries and error queue copies. A native message has it after its first retry.
-- `NServiceBus.EnclosedMessageTypes`: native producers set it, and RabbitMQ and Amazon SQS set it from native properties.
+A native producer can still set `NServiceBus.MessageIntent`, for example when it forwards the headers of a message it received from NServiceBus. Azure Queue Storage sets it on every message in the transport's envelope format, to `0` when the envelope has no intent. Treat such messages as NServiceBus messages.<sup>2</sup>
 
-A native producer can still set `NServiceBus.MessageIntent`, for example when it forwards the headers of a message it received from NServiceBus. Some transports also set it:
+<sup>1</sup> Native producers set `NServiceBus.EnclosedMessageTypes`, and RabbitMQ and Amazon SQS set it from native properties, so it is present on native messages too.
 
-- Azure Queue Storage sets it on every message in the transport's envelope format, to `0` when the envelope has no intent. Treat such messages as NServiceBus messages.
-- MSMQ sets it from the native `AppSpecific` property when that property is between 1 and 5. A native producer that uses `AppSpecific` for its own values can make its messages look like NServiceBus messages.
+<sup>2</sup> MSMQ also sets `NServiceBus.MessageIntent`, from the native `AppSpecific` property when that property is between 1 and 5. A native producer that uses `AppSpecific` for its own values can make its messages look like NServiceBus messages.
 
 ## When a native message fails
 
 [Recoverability](/nservicebus/recoverability/) works on the message as the transport received it, before any envelope handler unwraps it. Delayed retries and the error queue copy carry the native message's headers and body, with the recoverability headers added. When a message is retried from ServicePulse, NServiceBus sends those headers and that body back to the endpoint, which processes the message as it did the first time.
 
-Native properties that the transport does not turn into headers might not be on the copy. For example, Amazon SQS does not keep native message attributes on a message retried from ServicePulse. In version 7 and later of the transport, their values are still available as headers; see [retrying failed messages](/transports/sqs/native-integration.md#retrying-failed-messages).
+A retry from ServicePulse sends headers and a body, not native properties. A native property is available on the retried message only when the transport turned it into a header when it first received the message. For example, Amazon SQS does not restore native message attributes on a retried message. Version 7 and later of the transport turns the attributes into headers on receive, so the retried message has their values as headers; see [retrying failed messages](/transports/sqs/native-integration.md#retrying-failed-messages).
 
 A message that NServiceBus cannot deserialize, for example because its type cannot be determined, fails with a `MessageDeserializationException`. That exception is [unrecoverable by default](/nservicebus/recoverability/#unrecoverable-exceptions), so the message moves to the error queue without retries.
 
@@ -104,12 +110,12 @@ A message that NServiceBus cannot deserialize, for example because its type cann
 
 A native consumer receives the body serialized with the endpoint's serializer, and all NServiceBus headers in the transport's native form. The headers include `NServiceBus.EnclosedMessageTypes`, `NServiceBus.ContentType`, `NServiceBus.MessageId`, and `NServiceBus.MessageIntent`. See [message headers](/nservicebus/messaging/headers.md) for the full list.
 
-To read or change the native message, use the transport's options:
+How a native consumer reads the headers, and how to change the outgoing native message, depends on the transport:
 
-- Azure Service Bus: [access the native incoming and outgoing message](/transports/azure-service-bus/native-message-access.md).
+- Azure Service Bus: headers are application properties. [Customize the outgoing native message](/transports/azure-service-bus/native-message-access.md#access-to-the-native-azure-service-bus-outgoing-message).
 - Azure Queue Storage: messages are wrapped in the transport's envelope format, which contains the headers and the body.
-- Amazon SQS: [do not wrap the message payload in a transport envelope](/transports/sqs/configuration-options.md#do-not-wrap-message-payload-in-a-transport-envelope), and [access the native incoming message](/transports/sqs/native-integration.md#accessing-the-native-amazon-sqs-message).
-- RabbitMQ: [access the native incoming message, and customize the outgoing message](/transports/rabbitmq/native-integration.md) in version 9 and later.
+- Amazon SQS: [do not wrap the message payload in a transport envelope](/transports/sqs/configuration-options.md#do-not-wrap-message-payload-in-a-transport-envelope), so that the body is the serialized message and the headers are in the `NServiceBus.AmazonSQS.Headers` message attribute.
+- RabbitMQ: headers are AMQP headers. In version 9 and later, [customize the outgoing native message](/transports/rabbitmq/native-integration.md#access-to-the-native-rabbitmq-message-details-prior-to-sending).
 - SQL Server and PostgreSQL: headers are a JSON object in the `Headers` column of the queue table.
 - IBM MQ: [read NServiceBus headers from message properties](/transports/ibmmq/native-integration.md#receiving-messages-in-native-applications).
 - Google Cloud Pub/Sub: [read messages without NServiceBus](/transports/google-pub-sub/transaction-support.md#message-headers-reading-messages-without-nservicebus). Headers that do not fit in attributes travel in the message body.
