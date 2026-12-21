@@ -18,7 +18,12 @@ var attributes = new Dictionary<string, object>
     ["service.instance.id"] = Guid.NewGuid().ToString(),
 };
 
-var appInsightsConnectionString = "<YOUR CONNECTION STRING HERE>";
+var appInsightsConnectionString = Environment.GetEnvironmentVariable("APPLICATIONINSIGHTS_CONNECTION_STRING");
+
+if (string.IsNullOrWhiteSpace(appInsightsConnectionString))
+{
+    throw new InvalidOperationException("Set the APPLICATIONINSIGHTS_CONNECTION_STRING environment variable to the connection string of the Application Insights resource.");
+}
 
 var resourceBuilder = ResourceBuilder.CreateDefault().AddAttributes(attributes);
 

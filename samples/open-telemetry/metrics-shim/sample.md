@@ -34,7 +34,7 @@ This sample requires an Azure Application Insights connection string.
 ## Running the sample
 
 1. Create an Application Insights resource in Azure.
-2. Copy the connection string from the Azure portal dashboard into the sample.
+2. Set the `APPLICATIONINSIGHTS_CONNECTION_STRING` environment variable to the connection string of the resource. The overview page of the resource in the Azure portal shows the connection string.
 3. Start the sample endpoint.
 4. Press any key to send a message, or press <kbd>ESC</kbd> to stop the sample.
 
