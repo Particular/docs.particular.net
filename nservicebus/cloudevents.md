@@ -47,9 +47,6 @@ Fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.m
 
 In Permissive mode, the `NServiceBus.ContentType` header is not verified. Instead, the `NServiceBus.MessageIntent` header must be absent, and the CloudEvents message [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) field must be present. In that case, a payload deserialization attempt is executed.
 
-> [!WARNING]
-> Permissive mode parses the body of every message the endpoint receives, including regular NServiceBus messages, saga timeouts, and delayed retries. A regular message whose JSON body has a top-level `type` property, such as a message class with a `Type` property, is unwrapped as a CloudEvent, and its message handlers might not run. This also applies to Binary Content Mode messages whose data has a top-level `type` property, because the Structured unwrapper runs before the Binary unwrappers. Use Permissive mode only on endpoints that receive no regular messages with such a property.
-
 ### Binary Content Mode for HTTP and AMQP
 
 NServiceBus supports the [HTTP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#31-binary-content-mode) and [AMQP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#31-binary-content-mode) content modes.
