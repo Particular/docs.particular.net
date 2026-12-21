@@ -253,7 +253,7 @@ This applies to the RavenDB container, RavenDB Cloud, and any other RavenDB serv
 
 1. Stop the instance and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md).
 1. [Turn off RavenDB document expiration](#step-3-copy-the-required-data-turn-off-ravendb-document-expiration-recommended).
-1. In `ServiceControl.exe.config`, make the changes prepared in [step 2](#step-2-prepare-the-sql-database-windows).
+1. In `ServiceControl.exe.config`, make the changes prepared in [step 2](#step-2-prepare-the-sql-database).
 1. Run setup from the installation folder:
 
    ```powershell
@@ -274,7 +274,7 @@ Each run logs to its own file, `migration-<yyyy-MM-dd-HHmmss>.txt`, in the insta
 
 1. Stop the Error container and every [ingestion worker](/servicecontrol/servicecontrol-instances/scaling-out-ingestion.md).
 1. [Turn off RavenDB document expiration](#step-3-copy-the-required-data-turn-off-ravendb-document-expiration-recommended) on the external RavenDB server.
-1. Run the migration command as a one-off container with the environment file and options from [step 2](#step-2-prepare-the-sql-database-containers), and answer its questions:
+1. Run the migration command as a one-off container with the environment file and options from [step 2](#step-2-prepare-the-sql-database), and answer its questions:
 
    ```bash
    docker run --rm -it {OPTIONS} --env-file servicecontrol-sql.env particular/servicecontrol:{TAG} --start-data-migration
@@ -400,15 +400,15 @@ Start the instance. Its configuration file already uses SQL storage.
 
 #tab Containers
 
-Replace the Error container with one that uses the environment file and options from [step 2](#step-2-prepare-the-sql-database-containers), and start it.
+Replace the Error container with one that uses the environment file and options from [step 2](#step-2-prepare-the-sql-database), and start it.
 
 #tab Kubernetes
 
-Change the Error Deployment's environment variables to the settings from [step 2](#step-2-prepare-the-sql-database-kubernetes), for example in its manifest or Helm values, apply the change, and scale it back to one replica. The Deployment is at zero replicas, so the change starts no Pod on RavenDB.
+Change the Error Deployment's environment variables to the settings from [step 2](#step-2-prepare-the-sql-database), for example in its manifest or Helm values, apply the change, and scale it back to one replica. The Deployment is at zero replicas, so the change starts no Pod on RavenDB.
 
 #tab Azure Container Apps
 
-Add the secrets from [step 2](#step-2-prepare-the-sql-database-azure-container-apps) to the Error container app, then change its environment variables. The change creates a [new revision](https://learn.microsoft.com/en-us/azure/container-apps/revisions#revision-scope-changes) on SQL storage and starts it. The RavenDB revision stays deactivated:
+Add the secrets from [step 2](#step-2-prepare-the-sql-database) to the Error container app, then change its environment variables. The change creates a [new revision](https://learn.microsoft.com/en-us/azure/container-apps/revisions#revision-scope-changes) on SQL storage and starts it. The RavenDB revision stays deactivated:
 
 ```bash
 az containerapp secret set --name servicecontrol-error --resource-group <resource-group> \
