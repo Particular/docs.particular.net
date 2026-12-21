@@ -31,7 +31,7 @@ This sample requires an App Insights connection string.
 ## Running the sample
 
 1. Create an Application Insights resource in Azure.
-2. Copy the connection string from the Azure portal dashboard into the sample.
+2. Set the `APPLICATIONINSIGHTS_CONNECTION_STRING` environment variable to the connection string of the resource. The overview page of the resource in the Azure portal shows the connection string.
 3. Start the sample endpoint. The endpoint simulates message load. About 5% of the messages fail, and about 10% of the messages need one immediate retry.
 4. Press any key to send one more message, or press <kbd>ESC</kbd> to stop the sample.
 
@@ -80,7 +80,7 @@ partial: enableotel
 
 ### Tracing
 
-The endpoint configures an OpenTelemetry tracer provider. The provider includes all sources with a name that starts with `NServiceBus.Core`. It exports the collected traces to Azure Monitor.
+The endpoint configures an OpenTelemetry tracer provider. The provider includes all sources with a name that starts with `NServiceBus.Core`. It exports the collected traces to Azure Monitor. The connection string comes from the environment variable.
 
 snippet: enable-tracing
 
