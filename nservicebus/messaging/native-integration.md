@@ -60,7 +60,7 @@ A native producer can set these headers to use more NServiceBus features:
 
 Each transport stores NServiceBus headers in a native form: application properties, message attributes, a database column, or an envelope around the body. A native producer can set headers in that form. Some transports also turn native message properties, such as a message type or content type property, into headers, so that the producer does not need to know the header names.
 
-See each transport's page for its native form and the native properties it reads:
+See each transport's page for its native form and the native properties it reads. Some pages also describe how to access the native incoming message and how to customize the outgoing one:
 
 - [Azure Service Bus](/transports/azure-service-bus/native-integration.md)
 - [Azure Queue Storage](/transports/azure-storage-queues/native-integration.md)
@@ -71,14 +71,6 @@ See each transport's page for its native form and the native properties it reads
 - [IBM MQ](/transports/ibmmq/native-integration.md)
 - [Google Cloud Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers)
 - [MSMQ](/transports/msmq/native-integration.md)
-
-## Accessing the native incoming message
-
-Some transports add the native message to the message processing context, so that [pipeline behaviors](/nservicebus/pipeline/manipulate-with-behaviors.md) and message handlers can read native properties that the transport does not turn into headers:
-
-- [Azure Service Bus](/transports/azure-service-bus/native-message-access.md#access-to-the-native-azure-service-bus-incoming-message)
-- [Amazon SQS](/transports/sqs/native-integration.md#accessing-the-native-amazon-sqs-message)
-- [RabbitMQ](/transports/rabbitmq/native-integration.md#access-to-the-received-native-rabbitmq-message-details)
 
 ## Detecting messages that NServiceBus sent
 
@@ -96,13 +88,4 @@ A message that NServiceBus cannot deserialize, for example because its type cann
 
 A native consumer receives the body serialized with the endpoint's serializer, and all NServiceBus headers in the transport's native form. The headers include `NServiceBus.EnclosedMessageTypes`, `NServiceBus.ContentType`, `NServiceBus.MessageId`, and `NServiceBus.MessageIntent`. See [message headers](/nservicebus/messaging/headers.md) for the full list.
 
-How a native consumer reads the headers, and how to change the outgoing native message, depends on the transport:
-
-- Azure Service Bus: headers are application properties. [Customize the outgoing native message](/transports/azure-service-bus/native-message-access.md#access-to-the-native-azure-service-bus-outgoing-message).
-- Azure Queue Storage: messages are wrapped in the transport's envelope format, which contains the headers and the body.
-- Amazon SQS: [do not wrap the message payload in a transport envelope](/transports/sqs/configuration-options.md#do-not-wrap-message-payload-in-a-transport-envelope), so that the body is the serialized message and the headers are in the `NServiceBus.AmazonSQS.Headers` message attribute.
-- RabbitMQ: headers are AMQP headers. In version 9 and later, [customize the outgoing native message](/transports/rabbitmq/native-integration.md#access-to-the-native-rabbitmq-message-details-prior-to-sending).
-- SQL Server and PostgreSQL: headers are a JSON object in the `Headers` column of the queue table.
-- IBM MQ: [read NServiceBus headers from message properties](/transports/ibmmq/native-integration.md#receiving-messages-in-native-applications).
-- Google Cloud Pub/Sub: [read messages without NServiceBus](/transports/google-pub-sub/transaction-support.md#message-headers-reading-messages-without-nservicebus). Headers that do not fit in attributes travel in the message body.
-- MSMQ: headers are serialized as XML in the `Extension` property.
+How a native consumer reads the headers, and how to customize the outgoing native message, depends on the transport; see the [transport pages](#how-transports-map-native-metadata).
