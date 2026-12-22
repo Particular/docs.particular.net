@@ -55,6 +55,7 @@ A native producer can set these headers to use more NServiceBus features:
 - [`NServiceBus.CorrelationId`](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-correlationid): the value that NServiceBus copies to replies, so that the producer can match a reply to its request.
 - [`NServiceBus.ConversationId`](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-conversationid): used by ServicePulse to show related messages in the flow diagram and the sequence diagram. Without it, the native message is not part of the conversation it starts, but NServiceBus generates a conversation ID for the messages that the handlers send.
 - [`NServiceBus.OriginatingEndpoint`](/nservicebus/messaging/headers.md#diagnostic-and-informational-headers-nservicebus-originatingendpoint): used in all ServicePulse views to show which logical endpoint sent the message. Set it to a name for the native sender, for example _BizTalk.ProcessOrder_.
+- `traceparent`: the producer's [W3C trace context](https://www.w3.org/TR/trace-context/). When [OpenTelemetry tracing](/nservicebus/operations/opentelemetry.md) is enabled, NServiceBus connects the processing of the message to the producer's trace.
 
 ## How transports map native metadata
 
@@ -78,12 +79,12 @@ Treat a message that has the [`NServiceBus.MessageIntent` header](/nservicebus/m
 
 ## When a native message fails
 
-[Recoverability](/nservicebus/recoverability/) works on the message as the transport received it, before any envelope handler unwraps it. Delayed retries and the error queue copy carry the native message's headers and body, with the recoverability headers added. When a message is retried from ServicePulse, NServiceBus sends those headers and that body back to the endpoint, which processes the message as it did the first time.
+[Recoverability](/nservicebus/recoverability/) works on the message as the transport received it, before any envelope handler unwraps it. Delayed retries and the error queue copy carry the message body and the headers that the transport read from the native message, with the recoverability headers added. When a message is retried from ServicePulse, NServiceBus sends those headers and that body back to the endpoint, which processes the message as it did the first time.
 
 A retry from ServicePulse sends headers and a body, not native properties. A native property is available on the retried message only when the transport turned it into a header when it first received the message.
 
 ## Sending to native consumers
 
-A native consumer receives the body serialized with the endpoint's serializer, and all NServiceBus headers in the transport's native form. The headers include `NServiceBus.EnclosedMessageTypes`, `NServiceBus.ContentType`, `NServiceBus.MessageId`, and `NServiceBus.MessageIntent`. See [message headers](/nservicebus/messaging/headers.md) for the full list.
+A native consumer receives the body serialized with the endpoint's serializer, and all NServiceBus headers, stored as described in [how transports map native metadata](#how-transports-map-native-metadata). The headers include `NServiceBus.EnclosedMessageTypes`, `NServiceBus.ContentType`, `NServiceBus.MessageId`, and `NServiceBus.MessageIntent`. See [message headers](/nservicebus/messaging/headers.md) for the full list.
 
 How a native consumer reads the headers, and how to customize the outgoing native message, depends on the transport; see the [transport pages](#how-transports-map-native-metadata).

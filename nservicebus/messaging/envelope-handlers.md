@@ -23,7 +23,7 @@ When a message arrives from the transport, NServiceBus passes it through all reg
 
 Unwrapping replaces only the transport-level envelope format. The unwrapped message then continues through the pipeline like any incoming message, so the returned headers must meet the [requirements for a native message](/nservicebus/messaging/native-integration.md#what-a-native-message-must-provide).
 
-An envelope handler that recognizes its format from the body alone also receives messages that NServiceBus sent, such as replies and saga timeouts. Return `null` for messages that have the `NServiceBus.MessageIntent` header; see [detecting messages that NServiceBus sent](/nservicebus/messaging/native-integration.md#detecting-messages-that-nservicebus-sent). A delayed retry of an envelope is still the envelope, without that header, so the envelope handler unwraps it again.
+An envelope handler that recognizes its format from the body alone also receives messages that NServiceBus sent, such as replies and saga timeouts. Return `null` for them; see [detecting messages that NServiceBus sent](/nservicebus/messaging/native-integration.md#detecting-messages-that-nservicebus-sent). A delayed retry of an envelope is still the envelope, so the envelope handler unwraps it again.
 
 Each unwrapping attempt is tracked via the `nservicebus.envelope.unwrapped` [OpenTelemetry metric](/nservicebus/operations/opentelemetry.md).
 
