@@ -38,7 +38,7 @@ functionsHostBuilder.UseNServiceBus(); // Will use the name MyEndpoint
 ```
 
 > [!NOTE]
-> The constructed instance of `NServiceBusTriggeredEndpointConfiguration` already contains a reference to an `IConfiguration` instance from the host environment. It is not required to pass one in.
+> The constructed instance of `ServiceBusTriggeredEndpointConfiguration` already contains a reference to an `IConfiguration` instance from the host environment. It is not required to pass one in.
 
 ### Routing
 

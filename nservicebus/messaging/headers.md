@@ -167,7 +167,7 @@ In the above example, the headers are for a Send operation, and hence, the `Mess
 When replying to a message:
 
 * The `MessageIntent` is `Reply`.
-* The `RelatedTo` will be the same as the initiating `MessageID`.
+* The `RelatedTo` will be the same as the initiating `MessageId`.
 * The `ConversationId` will be the same as the initiating `ConversationId`.
 * The `CorrelationId` will be the same as the initiating `CorrelationId`.
 
