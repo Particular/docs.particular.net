@@ -13,7 +13,7 @@ It is possible to change the enclosed message type header for all emitted messag
 
 To invoke the correct message handlers for incoming messages, NServiceBus must be able to map the incoming transport message to a [message type](/nservicebus/messaging/messages-events-commands.md).
 
-Disabling [assembly scanning](/nservicebus/hosting/assembly-scanning.md) does not by itself disable dynamic type loading. Scanning discovers message types at startup. Dynamic type loading lets NServiceBus resolve an unfamiliar type when a message arrives.
+Disabling [assembly scanning](/nservicebus/hosting/assembly-scanning.md) does not by itself disable [dynamic type loading](/nservicebus/serialization/index.md#security-dynamic-type-loading). Scanning discovers message types at startup. Dynamic type loading lets NServiceBus resolve an unfamiliar type when a message arrives.
 
 The mapping rules are as follows:
 
