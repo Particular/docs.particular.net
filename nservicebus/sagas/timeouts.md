@@ -10,7 +10,7 @@ related:
 
 Assumptions cannot be made in a message-driven environment regarding the order of received messages or exactly when they will arrive. While the connectionless nature of messaging prevents a system from consuming resources while waiting, there is usually an upper limit on the waiting period that the business dictates.
 
-The upper wait time is modeled in NServiceBus as a `Timeout`:
+The upper wait time is modeled in NServiceBus as a `nocref:Timeout`:
 
 snippet: saga-with-timeout
 

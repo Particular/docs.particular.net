@@ -269,9 +269,9 @@ topology.SubscribeTo<OrderDeclined>("Shipping.IOrderStatusChanged");
 
 ###### Filtering within a multiplexed topic
 
-Starting with version 6.4, the transport provides built-in support for filtering within multiplexed topics through the `TopicRoutingMode` enumeration. This eliminates the need for manual `OutgoingNativeMessageCustomization` when selective consumption is required.
+Starting with version 6.4, the transport provides built-in support for filtering within multiplexed topics through the `cref@6:TopicRoutingMode` enumeration. This eliminates the need for manual `OutgoingNativeMessageCustomization` when selective consumption is required.
 
-The `TopicRoutingMode` enumeration supports the following modes:
+The `cref@6:TopicRoutingMode` enumeration supports the following modes:
 
 - `NotMultiplexed` — The default mode. Events are published to individual topics without any multiplexing or filtering. No additional properties are stamped on published messages.
 - `CorrelationFilter` — The transport stamps the type names found in the `EnclosedMessageTypes` header as boolean application properties on published messages. On the subscriber side, correlation filter rules are created to match these properties.

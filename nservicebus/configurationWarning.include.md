@@ -1,2 +1,2 @@
 > [!WARNING]
-> Configuring this feature via `app.config`, `IConfigurationProvider`, or `IProvideConfiguration` is deprecated in Version 7.
+> Configuring this feature via `app.config`, `IConfigurationProvider`, or `cref@NServiceBus/7:IProvideConfiguration` is deprecated in Version 7.

@@ -28,4 +28,4 @@ snippet: DisablingImmediateRetriesConfiguration
 
 
 > [!NOTE]
-> Configuration through app.config, `IProvideConfiguration` or `IConfigurationSource` is not available in Versions 6 and above.
+> Configuration through app.config, `cref@7:IProvideConfiguration` or `cref@7:IConfigurationSource` is not available in Versions 6 and above.
