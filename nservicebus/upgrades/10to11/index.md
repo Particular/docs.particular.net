@@ -483,7 +483,7 @@ Dashboards, recording rules and alerts that select on the instrumentation scope 
 | `nservicebus.messaging.fetches` | Removed. Use `nservicebus.messaging.processing_attempts`. |
 | `nservicebus.envelope.unwrapped` | `nservicebus.envelope.unwrap_attempts` |
 
-`nservicebus.messaging.processing_attempts` counts each processing attempt once, when the receive pipeline completes or fails. A failed attempt has the `error.type` tag. A message that the outbox detects as a duplicate counts as an attempt without `error.type`. An attempt that is canceled through the receive cancellation token, typically at shutdown, counts with `error.type` set to `System.OperationCanceledException`.
+`nservicebus.messaging.processing_attempts` counts each processing attempt once, when the receive pipeline completes or fails. A failed attempt has the `error.type` tag. A message that the outbox detects as a duplicate counts as an attempt without `error.type`. An attempt that is canceled through the receive cancellation token, typically at shutdown, counts with `error.type` set to the type of the cancellation exception, for example `System.OperationCanceledException` or `System.Threading.Tasks.TaskCanceledException`.
 
 `nservicebus.messaging.fetches` counted the same attempts as `nservicebus.messaging.processing_attempts`, at the same point, with fewer tags.
 
