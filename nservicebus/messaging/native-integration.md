@@ -80,7 +80,7 @@ Treat a message that has the [`NServiceBus.MessageIntent` header](/nservicebus/m
 
 [Recoverability](/nservicebus/recoverability/) works on the message as the transport received it, before any envelope handler unwraps it. Delayed retries and the error queue copy carry the native message's headers and body, with the recoverability headers added. When a message is retried from ServicePulse, NServiceBus sends those headers and that body back to the endpoint, which processes the message as it did the first time.
 
-A retry from ServicePulse sends headers and a body, not native properties. A native property is available on the retried message only when the transport turned it into a header when it first received the message. For example, Amazon SQS does not restore native message attributes on a retried message. Version 7 and later of the transport turns the attributes into headers on receive, so the retried message has their values as headers; see [retrying failed messages](/transports/sqs/native-integration.md#retrying-failed-messages).
+A retry from ServicePulse sends headers and a body, not native properties. A native property is available on the retried message only when the transport turned it into a header when it first received the message.
 
 A message that NServiceBus cannot deserialize, for example because its type cannot be determined, fails with a `MessageDeserializationException`. That exception is [unrecoverable by default](/nservicebus/recoverability/#unrecoverable-exceptions), so the message moves to the error queue without retries.
 
