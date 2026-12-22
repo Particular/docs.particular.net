@@ -8,7 +8,7 @@ redirects:
 - nservicebus/handler-ordering
 ---
 
-In the past, message handlers used to be the only way to implement cross-cutting concerns like authentication, authorization, and certain kinds of validation. As those concerns needed to be applied before any other logic, it was necessary to run those handlers before all other message handlers. These message handler classes implemented `IHandleMessage<IMessage>` or `IHandleMessage<Object>` so that they would handle all incoming messages.
+In the past, message handlers used to be the only way to implement cross-cutting concerns like authentication, authorization, and certain kinds of validation. As those concerns needed to be applied before any other logic, it was necessary to run those handlers before all other message handlers. These message handler classes implemented `IHandleMessages<IMessage>` or `IHandleMessages<Object>` so that they would handle all incoming messages.
 
 > [!WARNING]
 > It is now recommended to plug into the [message handling pipeline](/nservicebus/pipeline/) to implement these cross-cutting concerns.

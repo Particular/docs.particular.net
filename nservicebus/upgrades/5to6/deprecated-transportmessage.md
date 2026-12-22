@@ -34,9 +34,9 @@ Both `IncomingMessage` and `OutgoingMessage` provide a message ID of the propert
 The correlation ID is no longer a strongly-typed property exposed. To get access to the correlation ID of a message use the `Headers.CorrelationId` key.
 
 
-## ReplyAddress
+## ReplyToAddress
 
-The `ReplyAddress` can only be accessed on an incoming message. Use the extension method `GetReplyAddress` on `IncomingMessage` to acquire the reply address.
+The `ReplyToAddress` can only be accessed on an incoming message. Use the extension method `GetReplyToAddress` on `IncomingMessage` to acquire the reply address.
 
 
 ## MessageIntent

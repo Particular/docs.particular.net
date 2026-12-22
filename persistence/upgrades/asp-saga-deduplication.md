@@ -138,7 +138,7 @@ This step will update Azure Storage to contain the conflicted sagas that were ma
 
 ## After the patch process
 
-Once the patch process has been completed there will be exceptions thrown, and logged, when duplicates are found in the course of normal message processing. The exception that is logged will be `DuplicateSagaFoundException` and will have the following message structure:
+Once the patch process has been completed there will be exceptions thrown, and logged, when duplicates are found in the course of normal message processing. The exception that is logged will be `DuplicatedSagaFoundException` and will have the following message structure:
 
 ```
 Sagas of type {sagaType.Name} with the following identifiers '<comma separated list of message identifiers>' are considered duplicates because of the violation of the Unique property {propertyName}.

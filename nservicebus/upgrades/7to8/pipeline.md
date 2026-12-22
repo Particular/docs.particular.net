@@ -11,9 +11,9 @@ upgradeGuideCoreVersions:
 
 This documentation provides information on breaking changes affecting maintainers of pipeline extensions such as pipeline behaviors and message mutators.
 
-## IManageUnitOfWork
+## IManageUnitsOfWork
 
-`IManageUnitOfWork` interface is no longer recommended. The unit of work pattern is more straightforward to implement in a pipeline behavior, where the using keyword and try/catch blocks can be used.
+`IManageUnitsOfWork` interface is no longer recommended. The unit of work pattern is more straightforward to implement in a pipeline behavior, where the using keyword and try/catch blocks can be used.
 
 [Custom unit of work sample](/samples/pipeline/unit-of-work/) is an example of the recommended approach.
 
