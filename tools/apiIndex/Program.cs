@@ -19,6 +19,7 @@ SourceRepository[] sources =
     Repository.Factory.GetCoreV3("https://f.feedz.io/particular-software/packages/nuget/index.json")
 ];
 NuGetFramework[] preferredFrameworks = [NuGetFramework.Parse("net10.0"), NuGetFramework.Parse("net48")];
+string[] ownedPrefixes = ["NServiceBus.", "Particular."];
 
 var aliases = File.ReadAllLines(nugetAliasFile)
     .Select(line => line.Split(':'))
@@ -42,31 +43,49 @@ if (Directory.Exists(apiDirectory))
 
 var skipped = new ConcurrentBag<string>();
 var written = 0;
+var known = new HashSet<(string Package, int Major)>(targets.Select(target => (target.Package.ToLowerInvariant(), target.Major)));
+var pending = targets;
 
-await Parallel.ForEachAsync(targets, new ParallelOptions { MaxDegreeOfParallelism = 8 }, async (target, cancellationToken) =>
+while (pending.Count > 0)
 {
-    var package = await FindPackage(target.Package, target.Major, cancellationToken);
-    if (package is null)
+    var dependencies = new ConcurrentBag<(string Package, int Major)>();
+
+    await Parallel.ForEachAsync(pending, new ParallelOptions { MaxDegreeOfParallelism = 8 }, async (target, cancellationToken) =>
     {
-        skipped.Add($"{target.Package} {target.Major}: no package version found");
-        return;
-    }
+        var package = await FindPackage(target.Package, target.Major, cancellationToken);
+        if (package is null)
+        {
+            skipped.Add($"{target.Package} {target.Major}: no package version found");
+            return;
+        }
 
-    var (source, version) = package.Value;
-    var symbols = await ReadSymbols(source, target.Package, version, cancellationToken);
-    if (symbols.Count == 0)
-    {
-        skipped.Add($"{target.Package} {version}: no public API found");
-        return;
-    }
+        var (source, version) = package.Value;
+        var content = await ReadPackage(source, target.Package, version, cancellationToken);
+        foreach (var dependency in content.Dependencies)
+        {
+            dependencies.Add(dependency);
+        }
 
-    var packageDirectory = Path.Combine(apiDirectory, target.Package);
-    Directory.CreateDirectory(packageDirectory);
-    await File.WriteAllLinesAsync(Path.Combine(packageDirectory, $"{target.Major}.txt"), symbols.Prepend($"# {target.Package} {version}"), cancellationToken);
-    Interlocked.Increment(ref written);
-});
+        if (content.Symbols.Count == 0)
+        {
+            skipped.Add($"{target.Package} {version}: no public API found");
+            return;
+        }
 
-Console.WriteLine($"Wrote {written} index files for {targets.Count} package versions.");
+        var packageDirectory = Path.Combine(apiDirectory, target.Package);
+        Directory.CreateDirectory(packageDirectory);
+        await File.WriteAllLinesAsync(Path.Combine(packageDirectory, $"{target.Major}.txt"), content.Symbols.Prepend($"# {target.Package} {version}"), cancellationToken);
+        Interlocked.Increment(ref written);
+    });
+
+    pending = [.. dependencies
+        .Distinct()
+        .Where(dependency => known.Add((dependency.Package.ToLowerInvariant(), dependency.Major)))
+        .OrderBy(dependency => dependency.Package)
+        .ThenBy(dependency => dependency.Major)];
+}
+
+Console.WriteLine($"Wrote {written} index files for {known.Count} package versions.");
 foreach (var message in skipped.Order())
 {
     Console.WriteLine($"Skipped {message}");
@@ -90,24 +109,33 @@ async Task<(SourceRepository Source, NuGetVersion Version)?> FindPackage(string 
     return null;
 }
 
-async Task<SortedSet<string>> ReadSymbols(SourceRepository source, string packageId, NuGetVersion version, CancellationToken cancellationToken)
+async Task<(SortedSet<string> Symbols, List<(string Package, int Major)> Dependencies)> ReadPackage(SourceRepository source, string packageId, NuGetVersion version, CancellationToken cancellationToken)
 {
     var symbols = new SortedSet<string>(StringComparer.Ordinal);
+    var dependencies = new List<(string Package, int Major)>();
     using var cache = new SourceCacheContext();
     var resource = await source.GetResourceAsync<FindPackageByIdResource>(cancellationToken);
     using var packageStream = new MemoryStream();
     if (!await resource.CopyNupkgToStreamAsync(packageId, version, packageStream, cache, NullLogger.Instance, cancellationToken))
     {
-        return symbols;
+        return (symbols, dependencies);
     }
 
     packageStream.Position = 0;
     using var reader = new PackageArchiveReader(packageStream);
-    var libraryGroups = (await reader.GetLibItemsAsync(cancellationToken)).ToList();
-    var group = SelectGroup(libraryGroups);
+    var dependencyGroup = SelectGroup((await reader.GetPackageDependenciesAsync(cancellationToken)).ToList());
+    if (dependencyGroup is not null)
+    {
+        dependencies.AddRange(dependencyGroup.Packages
+            .Where(dependency => ownedPrefixes.Any(prefix => dependency.Id.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+            .Where(dependency => dependency.VersionRange.HasLowerBound)
+            .Select(dependency => (dependency.Id, dependency.VersionRange.MinVersion.Major)));
+    }
+
+    var group = SelectGroup((await reader.GetLibItemsAsync(cancellationToken)).ToList());
     if (group is null)
     {
-        return symbols;
+        return (symbols, dependencies);
     }
 
     foreach (var item in group.Items.Where(item => item.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)))
@@ -124,10 +152,10 @@ async Task<SortedSet<string>> ReadSymbols(SourceRepository source, string packag
             AddSymbols(peReader.GetMetadataReader(), symbols);
         }
     }
-    return symbols;
+    return (symbols, dependencies);
 }
 
-FrameworkSpecificGroup SelectGroup(List<FrameworkSpecificGroup> groups)
+TGroup SelectGroup<TGroup>(List<TGroup> groups) where TGroup : class, IFrameworkSpecific
 {
     var reducer = new FrameworkReducer();
     foreach (var preferred in preferredFrameworks)
