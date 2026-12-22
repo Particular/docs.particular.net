@@ -82,8 +82,6 @@ Treat a message that has the [`NServiceBus.MessageIntent` header](/nservicebus/m
 
 A retry from ServicePulse sends headers and a body, not native properties. A native property is available on the retried message only when the transport turned it into a header when it first received the message.
 
-A message that NServiceBus cannot deserialize, for example because its type cannot be determined, fails with a `MessageDeserializationException`. That exception is [unrecoverable by default](/nservicebus/recoverability/#unrecoverable-exceptions), so the message moves to the error queue without retries.
-
 ## Sending to native consumers
 
 A native consumer receives the body serialized with the endpoint's serializer, and all NServiceBus headers in the transport's native form. The headers include `NServiceBus.EnclosedMessageTypes`, `NServiceBus.ContentType`, `NServiceBus.MessageId`, and `NServiceBus.MessageIntent`. See [message headers](/nservicebus/messaging/headers.md) for the full list.
