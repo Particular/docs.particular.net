@@ -19,7 +19,7 @@ The primary namespace is `NServiceBus`. Advanced APIs have been moved to `NServi
 
 ### Transactions
 
-The native transaction support has been split into two levels: `cref:ReceiveOnly` and `cref:SendAtomicWithReceive`. Both are supported. `cref:SendAtomicWithReceive` is equivalent to disabling distributed transactions in NServiceBus version 5.
+The native transaction support has been split into two levels: `cref:ReceiveOnly` and `cref:SendsAtomicWithReceive`. Both are supported. `cref:SendsAtomicWithReceive` is equivalent to disabling distributed transactions in NServiceBus version 5.
 
 ```csharp
 // For SQL Transport version 3.x

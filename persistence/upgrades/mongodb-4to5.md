@@ -67,7 +67,7 @@ BsonClassMap.RegisterClassMap<OrderSagaData>(m =>
 
 #### Overriding with attributes
 
-When using attributes, it is necessary to directly implement `cref:IContainSagaData` since `cref:ContainsSagaData` is persistence-agnostic and therefore doesn't contain the necessary attributes to mark the saga ID as a document ID.
+When using attributes, it is necessary to directly implement `cref:IContainSagaData` since `cref:ContainSagaData` is persistence-agnostic and therefore doesn't contain the necessary attributes to mark the saga ID as a document ID.
 
 ```csharp
 #pragma warning disable NSB0012
