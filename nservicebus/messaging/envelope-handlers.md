@@ -21,7 +21,7 @@ When a message arrives from the transport, NServiceBus passes it through all reg
 - If a handler returns `null` or throws an exception, the next handler is tried. Exceptions are logged as warnings; they do not fail the message.
 - If no handler successfully unwraps the message, NServiceBus treats it as a standard NServiceBus-formatted message.
 
-Unwrapping replaces only the transport-level envelope format. The unwrapped message then continues through the pipeline like any incoming message, so the returned headers must provide [what a native message must provide](/nservicebus/messaging/native-integration.md#what-a-native-message-must-provide).
+Unwrapping replaces only the transport-level envelope format. The unwrapped message then continues through the pipeline like any incoming message, so the returned headers must meet the [requirements for a native message](/nservicebus/messaging/native-integration.md#what-a-native-message-must-provide).
 
 An envelope handler that recognizes its format from the body alone also receives messages that NServiceBus sent, such as replies and saga timeouts. Return `null` for messages that have the `NServiceBus.MessageIntent` header; see [detecting messages that NServiceBus sent](/nservicebus/messaging/native-integration.md#detecting-messages-that-nservicebus-sent). A delayed retry of an envelope is still the envelope, without that header, so the envelope handler unwraps it again.
 

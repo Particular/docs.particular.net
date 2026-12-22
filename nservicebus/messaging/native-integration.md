@@ -23,7 +23,7 @@ Native integration means exchanging messages with systems that do not use NServi
 
 This page covers what applies to every transport. Each transport's native integration page describes how that transport stores headers and which native properties it reads; see [how transports map native metadata](#how-transports-map-native-metadata).
 
-When the producer wraps the payload in its own envelope format, for example [CloudEvents](/nservicebus/cloudevents.md), unwrap it with an [envelope handler](/nservicebus/messaging/envelope-handlers.md) in NServiceBus version 10.1 and later. The envelope handler takes the headers and body out of the envelope, so those headers must provide [what a native message must provide](#what-a-native-message-must-provide).
+When the producer wraps the payload in its own envelope format, for example [CloudEvents](/nservicebus/cloudevents.md), unwrap it with an [envelope handler](/nservicebus/messaging/envelope-handlers.md) in NServiceBus version 10.1 and later. The envelope handler takes the headers and body out of the envelope, and the headers it returns must meet the [requirements for a native message](#what-a-native-message-must-provide).
 
 ## What a native message must provide
 
