@@ -50,9 +50,9 @@ Symptoms:
 
 Mitigation:
 
-- Use [IAmStartedBy<>](/nservicebus/sagas/#starting-a-saga) instead of `IHandleMessages<>` for **any** message type which can originate from outside of the saga. No matter in which order messages are delivered, any message type processed first must create the saga instance.
+- Use [`cref:IAmStartedBy<>`](/nservicebus/sagas/#starting-a-saga) instead of `cref:IHandleMessages<>` for **any** message type which can originate from outside of the saga. No matter in which order messages are delivered, any message type processed first must create the saga instance.
 - Each message handler that can start the saga might need logic to check the saga state and see if it is time to take the following action.
-- Messages originating from a saga handler do not need to be mapped using `IAmStartedBy<>`. For example, a reply to a request made by a saga instance does not need to create a new instance.
+- Messages originating from a saga handler do not need to be mapped using `cref:IAmStartedBy<>`. For example, a reply to a request made by a saga instance does not need to create a new instance.
 
 ### Concurrency
 
