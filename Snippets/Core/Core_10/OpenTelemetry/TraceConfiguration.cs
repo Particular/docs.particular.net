@@ -19,18 +19,6 @@ public static class TraceConfiguration
         #endregion
     }
 
-    public static void ConfigurePublishTraceMode(EndpointConfiguration endpointConfiguration)
-    {
-        #region opentelemetry-trace-mode-publish
-
-        var options = endpointConfiguration.Tracing();
-        // Default: StartNew - subscribers start a new trace linked to the publish span.
-        // Set to ContinueExisting to continue the publisher's trace in the subscriber.
-        options.PublishTraceMode = TraceMode.ContinueExisting;
-
-        #endregion
-    }
-
     public static void ConfigurePublishTraceModeStartNew(EndpointConfiguration endpointConfiguration)
     {
         #region opentelemetry-trace-mode-publish-start-new
