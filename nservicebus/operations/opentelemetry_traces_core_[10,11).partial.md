@@ -114,6 +114,15 @@ flowchart LR;
   NSBM1-. link .-PRM1;
 ```
 
+In version 10.3 and later, the `SendTraceMode` option sets the default for all messages that the endpoint sends:
+
+```csharp
+var options = endpointConfiguration.Tracing();
+options.SendTraceMode = TraceMode.StartNew;
+```
+
+The default value is `TraceMode.ContinueExisting`. Delayed messages have separate options, see [delayed messages](#traces-delayed-messages).
+
 #### Publish operations
 
 A span is emitted for each message published by an NServiceBus endpoint. When the message is processed by a subscriber, a process span is created in a new trace, which is linked to the publish span.
@@ -152,6 +161,17 @@ flowchart LR;
   end
   NSBM1--child--> PRM1
 ```
+
+In version 10.3 and later, the `PublishTraceMode` option sets the default for all events that the endpoint publishes:
+
+```csharp
+var options = endpointConfiguration.Tracing();
+options.PublishTraceMode = TraceMode.ContinueExisting;
+```
+
+The default value is `TraceMode.StartNew`. Version 11 changes the default value to `TraceMode.ContinueExisting`, see the [version 10 to 11 upgrade guide](/nservicebus/upgrades/10to11/#opentelemetry-published-events-continue-the-trace).
+
+The per-message options `StartNewTraceOnReceive` and `ContinueExistingTraceOnReceive` take precedence over `SendTraceMode` and `PublishTraceMode`. These options are the same for both behaviors.
 
 #### Transport SDK spans
 
@@ -341,7 +361,7 @@ Read baggage with `Activity.Current.GetBaggageItem` and set it with `Activity.Cu
 The status of a span for an operation that completes without an error depends on the behavior:
 
 - **Default behavior**: NServiceBus sets the span status to `Ok`.
-- **Version 11 behavior**: NServiceBus leaves the span status unset, as the [OpenTelemetry trace API](https://opentelemetry.io/docs/specs/otel/trace/api/#set-status) asks instrumentation libraries to do.
+- **Version 11 behavior**: NServiceBus leaves the span status unset, as the [OpenTelemetry trace API](https://opentelemetry.io/docs/specs/otel/trace/api/#set-status) asks instrumentation libraries to do. A status that a handler or a behavior sets on the span is kept.
 
 Both behaviors set the status of a failed span to `Error`.
 
@@ -398,5 +418,27 @@ Any other value is ignored without a warning, and the `SpanAndLogs` mode is used
 ##### Version 11 behavior
 
 NServiceBus does not add an `exception` event. The mode is always `Logs`, and the environment variable has no effect. The failed spans have the `Error` status and the `error.type` tag only.
+
+### Startup diagnostics
+
+In version 10.3 and later, NServiceBus writes the effective instrumentation options to the `OpenTelemetry` section of the [startup diagnostics](/nservicebus/hosting/startup-diagnostics.md) file. Use this section to verify the trace modes, the exception recording mode, and the behavior of an endpoint.
+
+```json
+"OpenTelemetry": {
+  "SendTraceMode": "ContinueExisting",
+  "PublishTraceMode": "StartNew",
+  "ExceptionRecordingMode": "SpanAndLogs",
+  "Recoverability": {
+    "DelayedRetryTraceMode": "StartNew"
+  },
+  "DelayedDelivery": {
+    "SendOperationTraceMode": "StartNew",
+    "SagaTimeoutTraceMode": "StartNew"
+  },
+  "UseV11Behavior": false
+}
+```
+
+The example shows the default values. With the version 11 behavior, `UseV11Behavior` is `true` and `ExceptionRecordingMode` is `Logs`.
 
 See the [OpenTelemetry samples](/samples/open-telemetry/) for instructions on how to send trace information to different tools.
