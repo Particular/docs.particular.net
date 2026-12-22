@@ -80,6 +80,10 @@ Some transports add the native message to the message processing context, so tha
 - [Amazon SQS](/transports/sqs/native-integration.md#accessing-the-native-amazon-sqs-message)
 - [RabbitMQ](/transports/rabbitmq/native-integration.md#access-to-the-received-native-rabbitmq-message-details)
 
+## Detecting messages that NServiceBus sent
+
+Treat a message that has the [`NServiceBus.MessageIntent` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageintent) as a message that NServiceBus sent. NServiceBus sets the header on every message that it sends, publishes, or replies with, including saga timeouts. Delayed retries and error queue copies keep the headers of the message they copy, so a native message still has no intent after a retry.
+
 ## When a native message fails
 
 [Recoverability](/nservicebus/recoverability/) works on the message as the transport received it, before any envelope handler unwraps it. Delayed retries and the error queue copy carry the native message's headers and body, with the recoverability headers added. When a message is retried from ServicePulse, NServiceBus sends those headers and that body back to the endpoint, which processes the message as it did the first time.
