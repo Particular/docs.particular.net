@@ -29,11 +29,11 @@ When the producer wraps the payload in its own envelope format, for example [Clo
 
 NServiceBus processes a message from its headers and body. A native producer must supply the following information, either as headers or as native properties that the transport turns into headers.
 
-### Message type
+### A unique message ID
 
-NServiceBus needs the message type to deserialize the body and to find the message handlers. It reads the type from the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes) or, for some serializers, infers it from the body. See [message type detection](/nservicebus/messaging/message-type-detection.md) for the rules.
+When a message has no [`NServiceBus.MessageId` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageid), NServiceBus uses the native message ID as the [message identity](/nservicebus/messaging/message-identity.md). Message handlers, the [Outbox](/nservicebus/outbox/), and [auditing](/nservicebus/operations/auditing.md) all use that ID.
 
-Some transports set `NServiceBus.EnclosedMessageTypes` from a native property; see the [transport pages](#how-transports-map-native-metadata).
+Give every message a unique ID, and reuse an ID only when sending the same message again. The Outbox treats messages with the same ID as one message, so it drops a later message that reuses an ID as a duplicate.
 
 ### Content type
 
@@ -41,11 +41,11 @@ NServiceBus selects the deserializer from the [`NServiceBus.ContentType` header]
 
 A native producer can either send the body in the format of the endpoint's default serializer, or set `NServiceBus.ContentType` to match an [additional deserializer](/nservicebus/serialization/#specifying-additional-deserializers) of the endpoint. Only some transports set the header from the native content type.
 
-### A unique message ID
+### Message type
 
-When a message has no [`NServiceBus.MessageId` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageid), NServiceBus uses the native message ID as the [message identity](/nservicebus/messaging/message-identity.md). Message handlers, the [Outbox](/nservicebus/outbox/), and [auditing](/nservicebus/operations/auditing.md) all use that ID.
+NServiceBus needs the message type to deserialize the body and to find the message handlers. It reads the type from the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes) or, for some serializers, infers it from the body. See [message type detection](/nservicebus/messaging/message-type-detection.md) for the rules.
 
-Give every message a unique ID, and reuse an ID only when sending the same message again. The Outbox treats messages with the same ID as one message, so it drops a later message that reuses an ID as a duplicate.
+Some transports set `NServiceBus.EnclosedMessageTypes` from a native property; see the [transport pages](#how-transports-map-native-metadata).
 
 ### Optional headers
 
