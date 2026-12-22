@@ -422,7 +422,7 @@
 
 | Version   | Status         | Released     | [Mainstream Until](support-policy.md) | [Extended Until](support-policy.md#extended-support) |
 |:---------:|:--------------:|:------------:|:-------------------------------------:|:----------------------------------------------------:|
-| [1.0.x](https://www.nuget.org/packages/NServiceBus.Envelope.CloudEvents/1.0.2)| **Current** | 2026-02-06     | Active            | Active |
+| [1.0.x](https://www.nuget.org/packages/NServiceBus.Envelope.CloudEvents/1.0.3)| **Current** | 2026-02-06     | Active            | Active |
 
 #### [NServiceBus.Gateway](/nuget/NServiceBus.Gateway)
 
