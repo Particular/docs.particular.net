@@ -461,7 +461,7 @@ To retain custom trace state, ensure it is a comma-separated list of `key=value`
 
 #### Meter name and version
 
-In version 10, NServiceBus emits its metrics from the `NServiceBus.Core.Pipeline.Incoming` meter, version `0.4.0`. In version 11, it emits them from the `NServiceBus.Core` meter, version `1.0.0`. The instruments also cover outgoing, saga, outbox and persistence work, so the old name was misleading.
+In version 10, NServiceBus emits its metrics from the `NServiceBus.Core.Pipeline.Incoming` meter, version `0.3.0`. In version 11, it emits them from the `NServiceBus.Core` meter, version `1.0.0`. The instruments also cover outgoing, saga, outbox and persistence work, so the old name was misleading.
 
 NServiceBus emits only one of the two meters. A `MeterProvider` that subscribes to `NServiceBus.Core.Pipeline.Incoming` collects no NServiceBus metrics after the upgrade, and reports no error. Change the subscription in the same deployment that enables the switch or upgrades to version 11:
 

@@ -36,7 +36,7 @@ The switch changes all of the following together:
 | `exception` span event | Emitted on failures, unless turned off | Not emitted |
 | Outbox deduplication span tag | `nservicebus.outbox.deduplicate-message` | `nservicebus.outbox.deduplicated_message` |
 | `nservicebus.event_types` and `nservicebus.enclosed_message_types` span tags | Delimited string | Array of type names |
-| Meter name and version | `NServiceBus.Core.Pipeline.Incoming`, `0.4.0` | `NServiceBus.Core`, `1.0.0` |
+| Meter name and version | `NServiceBus.Core.Pipeline.Incoming`, `0.3.0` | `NServiceBus.Core`, `1.0.0` |
 | Metric instruments and tags | See [Meter name and version](#meters-meter-name-and-version) | See [Meter name and version](#meters-meter-name-and-version) |
 
 > [!WARNING]

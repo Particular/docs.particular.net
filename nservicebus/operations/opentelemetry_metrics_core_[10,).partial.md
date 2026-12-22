@@ -18,7 +18,7 @@ The meter and its instruments depend on whether the endpoint uses the default be
 
 #### Default behavior
 
-NServiceBus emits its core metrics from the `NServiceBus.Core.Pipeline.Incoming` meter, version `0.4.0`. Before version 10.3, the meter version is `0.2.0`.
+NServiceBus emits its core metrics from the `NServiceBus.Core.Pipeline.Incoming` meter, version `0.3.0`. Before version 10.3, the meter version is `0.2.0`.
 
 - `nservicebus.messaging.successes`, `nservicebus.messaging.failures`, and `nservicebus.messaging.fetches` count messages.
 - `nservicebus.envelope.unwrapped` adds 0 when an envelope handler succeeds and 1 when it fails.
@@ -82,7 +82,7 @@ NServiceBus metrics do not include an endpoint name tag. The endpoint is identif
 #if-version [10,11)
 The `nservicebus.messaging.active_messages`, `nservicebus.messaging.deserialize_time`, `nservicebus.messaging.serialize_time`, `nservicebus.sagas.fetch_time`, `nservicebus.outbox.duplicates`, `nservicebus.outbox.fetch_time`, `nservicebus.outbox.store_time`, and `nservicebus.persistence.commit_time` instruments are available in version 10.3 and later.
 
-Meter source `NServiceBus.Core.Pipeline.Incoming`, version `0.4.0`, with the default behavior, or `NServiceBus.Core`, version `1.0.0`, with the version 11 behavior.
+Meter source `NServiceBus.Core.Pipeline.Incoming`, version `0.3.0`, with the default behavior, or `NServiceBus.Core`, version `1.0.0`, with the version 11 behavior.
 
 Instruments that only the default behavior emits:
 
