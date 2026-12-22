@@ -51,7 +51,7 @@ Use `TestableMessageSession` to test message operations outside of handlers. The
 | `SentMessages` | A list of all messages sent by `session.Send()` |
 | `PublishedMessages` | A list of all messages published by `session.Publish()` |
 | `Subscriptions` | A list of all message types explicitly subscribed to using `session.Subscribe()` |
-| `Unsubscriptions` | A list of all message types explicitly unsubscribed to using `session.Unsubscribe()` |
+| `Unsubscription` | A list of all message types explicitly unsubscribed to using `session.Unsubscribe()` |
 
 ### Example
 

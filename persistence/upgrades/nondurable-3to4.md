@@ -12,7 +12,7 @@ upgradeGuideCoreVersions:
 
 ## Saga finders using `GetSagaData`
 
-In NServiceBus.Persistence.NonDurable version 3.3.0, the addition of pessimistic locking for saga concurrency required the method used by saga finders to locate sagas by a predicate to transition from a synchronous method to an asynchronous method, and was renamed from `GetSataData` to `FindSagaData`.
+In NServiceBus.Persistence.NonDurable version 3.3.0, the addition of pessimistic locking for saga concurrency required the method used by saga finders to locate sagas by a predicate to transition from a synchronous method to an asynchronous method, and was renamed from `GetSagaData` to `FindSagaData`.
 
 Prior to version 3.3.0, a saga finder would use the storage session's synchronous `GetSagaData` method to find a saga:
 

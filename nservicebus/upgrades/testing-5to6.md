@@ -38,7 +38,7 @@ Use `ExpectReply` instead of `ExpectReturn`.
 
 ### SendToSites methods
 
-`ExpectSendToSites` and `ExpectNotSendToSites` methods have been removed from the testing framework. Handlers using the gateway can still be tested using the `ExpectSend` overload which provides the `SendOption`:
+`ExpectSendToSites` and `ExpectNotSendToSites` methods have been removed from the testing framework. Handlers using the gateway can still be tested using the `ExpectSend` overload which provides the `SendOptions`:
 
 ```csharp
 // For Testing version 7.x

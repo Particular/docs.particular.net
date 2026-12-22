@@ -17,7 +17,7 @@ Examples include:
 - a storage session provided by a storage SDK client, like MongoDB, RavenDB, CosmosDB, etc.
 
 > [!NOTE]
-> This is the recommended approach for managing a unit of work; the `IManageUnitOfWork` interface is obsolete as of NServiceBus version 9.
+> This is the recommended approach for managing a unit of work; the `IManageUnitsOfWork` interface is obsolete as of NServiceBus version 9.
 
 Any information from the incoming message headers and body can be used to create or initialize the custom unit of work which is common in multi-tenant or partitioned environments
 
