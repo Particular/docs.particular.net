@@ -446,8 +446,8 @@
       Articles:
       - Url: nservicebus/messaging/header-manipulation
         Title: Header Manipulation
-      - Url: nservicebus/messaging/third-party-integration
-        Title: Third Party Integration
+      - Url: nservicebus/messaging/native-integration
+        Title: Native integration
     - Url: nservicebus/endpoints/specify-endpoint-name
       Title: Specify Endpoint Name
     - Url: nservicebus/messaging/routing

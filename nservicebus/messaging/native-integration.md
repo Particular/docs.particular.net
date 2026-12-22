@@ -1,0 +1,90 @@
+---
+title: Native integration
+summary: What NServiceBus expects from messages that non-NServiceBus systems send to an endpoint, and what those systems receive from NServiceBus
+component: Core
+reviewed: 2026-12-21
+redirects:
+- nservicebus/messaging/third-party-integration
+related:
+- nservicebus/messaging/message-type-detection
+- nservicebus/messaging/headers
+- nservicebus/messaging/envelope-handlers
+- nservicebus/cloudevents
+- transports/azure-service-bus/native-integration
+- transports/azure-storage-queues/native-integration
+- transports/sqs/native-integration
+- transports/rabbitmq/native-integration
+- transports/sql/native-integration
+- transports/ibmmq/native-integration
+- transports/msmq/native-integration
+---
+
+Native integration means exchanging messages with systems that do not use NServiceBus, such as BizTalk, TIBCO, or an application that uses the queuing system's own SDK. Those systems put messages directly on an endpoint's queue or topic, and they read the messages that NServiceBus sends to them.
+
+This page covers what applies to every transport. Each transport's native integration page describes how that transport stores headers and which native properties it reads; see [how transports map native metadata](#how-transports-map-native-metadata).
+
+When the producer wraps the payload in its own envelope format, for example [CloudEvents](/nservicebus/cloudevents.md), unwrap it with an [envelope handler](/nservicebus/messaging/envelope-handlers.md) in NServiceBus version 10.1 and later. The envelope handler takes the headers and body out of the envelope, and the headers it returns must meet the [requirements for a native message](#what-a-native-message-must-provide).
+
+## What a native message must provide
+
+NServiceBus processes a message from its headers and body. A native producer must supply the following information, either as headers or as native properties that the transport turns into headers.
+
+### A unique message ID
+
+When a message has no [`NServiceBus.MessageId` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageid), NServiceBus uses the native message ID as the [message identity](/nservicebus/messaging/message-identity.md). Message handlers, the [Outbox](/nservicebus/outbox/), and [auditing](/nservicebus/operations/auditing.md) all use that ID.
+
+Give every message a unique ID, and reuse an ID only when sending the same message again. The Outbox treats messages with the same ID as one message, so it drops a later message that reuses an ID as a duplicate.
+
+### Content type
+
+NServiceBus selects the deserializer from the [`NServiceBus.ContentType` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-contenttype). When the header is missing, or does not match a configured deserializer, NServiceBus uses the endpoint's default [serializer](/nservicebus/serialization/).
+
+A native producer can either send the body in the format of the endpoint's default serializer, or set `NServiceBus.ContentType` to match an [additional deserializer](/nservicebus/serialization/#specifying-additional-deserializers) of the endpoint. Only some transports set the header from the native content type.
+
+### Message type
+
+NServiceBus needs the message type to deserialize the body and to find the message handlers. It reads the type from the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes) or, for some serializers, infers it from the body. See [message type detection](/nservicebus/messaging/message-type-detection.md) for the rules.
+
+Some transports set `NServiceBus.EnclosedMessageTypes` from a native property; see the [transport pages](#how-transports-map-native-metadata).
+
+### Optional headers
+
+A native producer can set these headers to use more NServiceBus features:
+
+- [`NServiceBus.ReplyToAddress`](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-replytoaddress): the queue that receives the replies a message handler sends with `Reply`.
+- [`NServiceBus.CorrelationId`](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-correlationid): the value that NServiceBus copies to replies, so that the producer can match a reply to its request.
+- [`NServiceBus.ConversationId`](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-conversationid): used by ServicePulse to show related messages in the flow diagram and the sequence diagram. Without it, the native message is not part of the conversation it starts, but NServiceBus generates a conversation ID for the messages that the handlers send.
+- [`NServiceBus.OriginatingEndpoint`](/nservicebus/messaging/headers.md#diagnostic-and-informational-headers-nservicebus-originatingendpoint): used in all ServicePulse views to show which logical endpoint sent the message. Set it to a name for the native sender, for example _BizTalk.ProcessOrder_.
+- `traceparent`: the producer's [W3C trace context](https://www.w3.org/TR/trace-context/). When [OpenTelemetry tracing](/nservicebus/operations/opentelemetry.md) is enabled, NServiceBus connects the processing of the message to the producer's trace.
+
+## How transports map native metadata
+
+Each transport stores NServiceBus headers in a native form: application properties, message attributes, a database column, or an envelope around the body. A native producer can set headers in that form. Some transports also turn native message properties, such as a message type or content type property, into headers, so that the producer does not need to know the header names.
+
+See each transport's page for its native form and the native properties it reads. Some pages also describe how to access the native incoming message and how to customize the outgoing one:
+
+- [Azure Service Bus](/transports/azure-service-bus/native-integration.md)
+- [Azure Queue Storage](/transports/azure-storage-queues/native-integration.md)
+- [Amazon SQS](/transports/sqs/native-integration.md)
+- [RabbitMQ](/transports/rabbitmq/native-integration.md)
+- [SQL Server](/transports/sql/native-integration.md)
+- [PostgreSQL](/transports/postgresql/)
+- [IBM MQ](/transports/ibmmq/native-integration.md)
+- [Google Cloud Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers)
+- [MSMQ](/transports/msmq/native-integration.md)
+
+## Detecting messages that NServiceBus sent
+
+Treat a message that has the [`NServiceBus.MessageIntent` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageintent) as a message that NServiceBus sent. NServiceBus sets the header on every message that it sends, publishes, or replies with, including saga timeouts. Delayed retries and error queue copies keep the headers of the message they copy, so a native message still has no intent after a retry.
+
+## When a native message fails
+
+[Recoverability](/nservicebus/recoverability/) works on the message as the transport received it, before any envelope handler unwraps it. Delayed retries and the error queue copy carry the message body and the headers that the transport read from the native message, with the recoverability headers added. When a message is retried from ServicePulse, NServiceBus sends those headers and that body back to the endpoint, which processes the message as it did the first time.
+
+A retry from ServicePulse sends headers and a body, not native properties. A native property is available on the retried message only when the transport turned it into a header when it first received the message.
+
+## Sending to native consumers
+
+A native consumer receives the body serialized with the endpoint's serializer, and all NServiceBus headers, stored as described in [how transports map native metadata](#how-transports-map-native-metadata). The headers include `NServiceBus.EnclosedMessageTypes`, `NServiceBus.ContentType`, `NServiceBus.MessageId`, and `NServiceBus.MessageIntent`. See [message headers](/nservicebus/messaging/headers.md) for the full list.
+
+How a native consumer reads the headers, and how to customize the outgoing native message, depends on the transport; see the [transport pages](#how-transports-map-native-metadata).
