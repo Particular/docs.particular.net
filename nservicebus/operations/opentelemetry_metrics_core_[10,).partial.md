@@ -102,6 +102,8 @@ Instruments that both behaviors emit:
 
 #end-if
 #if-version [11,)
+The counters of the `NServiceBus.Core` meter declare a unit: `{message}`, `{retry}`, or `{attempt}`.
+
 Meter source `NServiceBus.Core`, version `1.0.0`:
 
 - [`nservicebus.messaging.processing_attempts`](/monitoring/metrics/definitions.md#metrics-captured-processing-attempts) - Total number of message processing attempts by the endpoint. Tags: `nservicebus.queue`, `nservicebus.discriminator`, `nservicebus.message_type`, `nservicebus.message_handler_types`, `error.type`
@@ -122,12 +124,6 @@ Meter source `NServiceBus.Core`, version `1.0.0`:
 - [`nservicebus.persistence.commit_time`](/monitoring/metrics/definitions.md#metrics-captured-storage-session-commit-time) - The time in seconds for completing the synchronized storage session. Tags: `nservicebus.queue`, `nservicebus.discriminator`, `nservicebus.message_type`, `nservicebus.message_handler_types`
 #if-version [11,)
 - [`nservicebus.envelope.unwrap_attempts`](/monitoring/metrics/definitions.md#metrics-captured-envelope-handling-metrics) - Total number of envelope handler invocations, with `error.type` on the failed ones
-
-#### Counters at startup
-
-When a receiving endpoint starts, it records 0 once on each counter above: `nservicebus.messaging.processing_attempts`, `nservicebus.messaging.active_messages`, `nservicebus.recoverability.immediate`, `nservicebus.recoverability.delayed`, `nservicebus.recoverability.error`, `nservicebus.outbox.duplicates`, and `nservicebus.envelope.unwrap_attempts`. A counter then exists in a metrics backend before its first real measurement, so it can be found and used in dashboards and alerts, and a counter that rarely fires, such as `nservicebus.recoverability.error`, reports 0 instead of no data.
-
-The recorded 0 carries only the `nservicebus.queue` and `nservicebus.discriminator` tags. Real measurements carry more tags and form their own series. Histograms are not seeded, because a 0 would be a real observation, and `error.type` is not seeded. Send-only endpoints record nothing at startup. A `MeterProvider` that subscribes after the endpoint has started does not see the recorded 0.
 #end-if
 
 Meter source `NServiceBus.TransactionalSession`:
@@ -142,6 +138,14 @@ Meter source `NServiceBus.Envelope.CloudEvents`:
 - [`nservicebus.envelope.cloud_events.received.unwrapping_attempt`](/monitoring/metrics/definitions.md#metrics-captured-envelope-handling-metrics-cloudevents-specific-metrics) - Total number of unwrapping attempts
 - [`nservicebus.envelope.cloud_events.received.invalid_message`](/monitoring/metrics/definitions.md#metrics-captured-envelope-handling-metrics-cloudevents-specific-metrics) - Total number of received messages not conforming to the specification
 - [`nservicebus.envelope.cloud_events.received.unexpected_version`](/monitoring/metrics/definitions.md#metrics-captured-envelope-handling-metrics-cloudevents-specific-metrics) - Total number of received messages with unexpected version field value
+
+#if-version [11,)
+#### Counters at startup
+
+When a receiving endpoint starts, it records 0 once on each counter of the `NServiceBus.Core` meter: `nservicebus.messaging.processing_attempts`, `nservicebus.messaging.active_messages`, `nservicebus.recoverability.immediate`, `nservicebus.recoverability.delayed`, `nservicebus.recoverability.error`, `nservicebus.outbox.duplicates`, and `nservicebus.envelope.unwrap_attempts`. A counter then exists in a metrics backend before its first real measurement, so it can be found and used in dashboards and alerts, and a counter that rarely fires, such as `nservicebus.recoverability.error`, reports 0 instead of no data.
+
+The recorded 0 carries only the `nservicebus.queue` and `nservicebus.discriminator` tags. Real measurements carry more tags and form their own series. Histograms are not seeded, because a 0 would be a real observation, and `error.type` is not seeded. Send-only endpoints record nothing at startup. A `MeterProvider` that subscribes after the endpoint has started does not see the recorded 0.
+#end-if
 
 ### Exporting metrics
 
