@@ -21,9 +21,9 @@ When a message arrives from the transport, NServiceBus passes it through all reg
 - If a handler returns `null` or throws an exception, the next handler is tried. Exceptions are logged as warnings; they do not fail the message.
 - If no handler successfully unwraps the message, NServiceBus treats it as a standard NServiceBus-formatted message.
 
-Unwrapping replaces only the transport-level envelope format. The unwrapped message then continues through the pipeline like any incoming message: NServiceBus deserializes its body using the configured deserializer. The deserializer is selected from the `NServiceBus.ContentType` header in the message headers (the headers returned by the handler, or the transport headers when no handler matched). If that header is missing or does not match a registered deserializer, NServiceBus uses the default serializer. For more information on deserializer selection, see [message serialization](/nservicebus/serialization/).
+Unwrapping replaces only the transport-level envelope format. The unwrapped message then continues through the pipeline like any incoming message, so the returned headers must provide [what a native message must provide](/nservicebus/messaging/native-integration.md#what-a-native-message-must-provide), such as the message type and a unique message ID.
 
-The returned headers also enable [message type mapping](/nservicebus/messaging/message-type-detection.md). Include the [`NServiceBus.EnclosedMessageTypes` header](/nservicebus/messaging/headers.md#serialization-headers-nservicebus-enclosedmessagetypes) or use a serializer that can infer the message type from the body.
+An envelope handler that recognizes its format from the body alone also receives messages that NServiceBus sent, such as replies, saga timeouts, and delayed retries. Return `null` for them; see [detecting messages that NServiceBus sent](/nservicebus/messaging/native-integration.md#detecting-messages-that-nservicebus-sent).
 
 Each unwrapping attempt is tracked via the `nservicebus.envelope.unwrapped` [OpenTelemetry metric](/nservicebus/operations/opentelemetry.md).
 
