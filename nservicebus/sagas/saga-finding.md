@@ -1,6 +1,6 @@
 ---
 title: Complex saga finding logic
-summary: Use IFindSaga to write custom code that resolves sagas.
+summary: Use a saga finder to write custom code that resolves sagas.
 reviewed: 2026-07-27
 component: Core
 related:
@@ -12,7 +12,7 @@ related:
 
 A saga can handle multiple messages. When NServiceBus receives a message that should be handled by a saga, it uses the [configured mapping information](/nservicebus/sagas/#correlating-messages-to-a-saga) to determine the correct saga instance that should handle the incoming message. In many cases, the correlation logic is simple and can be specified using the provided [mapping function](/nservicebus/sagas/#correlating-messages-to-a-saga), which is the recommended default approach. However, if the correlation logic is very complex, it might be necessary to define a custom saga finder.
 
-Custom Saga Finders are created by implementing `IFindSagas`.
+partial: interface
 
 snippet: saga-finder
 
