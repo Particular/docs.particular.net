@@ -58,7 +58,10 @@ flowchart LR;
 
 The `SendTraceMode` option sets the default for all messages that the endpoint sends:
 
-snippet: opentelemetry-trace-mode-send
+```csharp
+var options = endpointConfiguration.Tracing();
+options.SendTraceMode = TraceMode.StartNew;
+```
 
 The default value is `TraceMode.ContinueExisting`. Delayed messages have separate options, see [delayed messages](#traces-delayed-messages).
 
@@ -82,7 +85,11 @@ flowchart LR;
 
 The default trace behavior for publishes is to continue the existing trace: the process span of each subscriber is a child of the publish span. To override this for a specific event, use `PublishOptions`:
 
-snippet: opentelemetry-publishoptions-start-new-trace
+```csharp
+var options = new PublishOptions();
+options.StartNewTraceOnReceive();
+await context.Publish(new MyEvent(), options);
+```
 
 This creates a new trace on each subscriber and links the publish and process spans:
 
@@ -102,7 +109,10 @@ flowchart LR;
 
 The `PublishTraceMode` option sets the default for all events that the endpoint publishes:
 
-snippet: opentelemetry-trace-mode-publish-start-new
+```csharp
+var options = endpointConfiguration.Tracing();
+options.PublishTraceMode = TraceMode.StartNew;
+```
 
 The default value is `TraceMode.ContinueExisting`.
 
@@ -139,7 +149,14 @@ When a message is delayed - whether by explicit delay (`SendOptions.DelayDeliver
 
 The trace behavior for each category of delayed message is configurable independently:
 
-snippet: opentelemetry-trace-mode-delayed
+```csharp
+var options = endpointConfiguration.Tracing();
+// Default for all three is StartNew (new linked trace at delivery time).
+// Set to ContinueExisting to continue the originating trace instead.
+options.DelayedDelivery.SendOperationTraceMode = TraceMode.ContinueExisting;
+options.DelayedDelivery.SagaTimeoutTraceMode = TraceMode.ContinueExisting;
+options.Recoverability.DelayedRetryTraceMode = TraceMode.ContinueExisting;
+```
 
 | Option | Default | Applies to |
 |---|---|---|
