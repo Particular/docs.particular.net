@@ -79,6 +79,8 @@ An OpenTelemetry view on the `MeterProvider` overrides these boundaries.
 
 NServiceBus metrics do not include an endpoint name tag. The endpoint is identified by the `service.name` attribute of the OpenTelemetry resource, which the application sets when it configures the OpenTelemetry SDK. The resource applies to the whole process, so this identifies the endpoint only when the process hosts a single endpoint. The `nservicebus.queue` tag correlates measurements with the queue that the endpoint receives from. See the [Prometheus and Grafana sample](/samples/open-telemetry/prometheus-grafana/#code-walk-through-identifying-the-endpoint) for an example.
 
+Where a metric carries an `error.type` tag, the value is the full name of the exception type, for example `System.InvalidOperationException`.
+
 #if-version [10,11)
 The `nservicebus.messaging.active_messages`, `nservicebus.messaging.deserialize_time`, `nservicebus.messaging.serialize_time`, `nservicebus.sagas.fetch_time`, `nservicebus.outbox.duplicates`, `nservicebus.outbox.fetch_time`, `nservicebus.outbox.store_time`, and `nservicebus.persistence.commit_time` instruments are available in version 10.3 and later.
 
@@ -135,5 +137,80 @@ Meter source `NServiceBus.Envelope.CloudEvents`:
 - [`nservicebus.envelope.cloud_events.received.invalid_message`](/monitoring/metrics/definitions.md#metrics-captured-envelope-handling-metrics-cloudevents-specific-metrics) - Total number of received messages not conforming to the specification
 - [`nservicebus.envelope.cloud_events.received.unexpected_version`](/monitoring/metrics/definitions.md#metrics-captured-envelope-handling-metrics-cloudevents-specific-metrics) - Total number of received messages with unexpected version field value
 
+### Exporting metrics
+
+How a backend stores metrics affects which data survives the export. The following sections describe settings that avoid losing data and limit cost.
+
+#### Temporality
+
+The OpenTelemetry .NET SDK exports metrics with cumulative temporality by default: every export reports a running total, and the backend derives increments from consecutive points. The first point of a new series has no predecessor, so some backends treat it as a baseline and discard it. For example, the first failure with a new `error.type` value is lost with the Amazon CloudWatch EMF exporter and with Datadog in cumulative mode, and the Prometheus `increase()` function undercounts it.
+
+With delta temporality, every point reports only what happened during the export interval, so no point needs a baseline and nothing is discarded.
+
+- **Amazon CloudWatch (EMF exporter) and Datadog:** use delta temporality. Datadog recommends it, and the CloudWatch EMF exporter does not convert cumulative histograms, so their count and sum would be reported as totals since the process started.
+- **Azure Monitor:** the Azure Monitor exporter always uses delta temporality. No configuration is needed.
+- **Prometheus:** keep cumulative temporality. Prometheus is built around cumulative counters.
+
+Delta temporality is configured on the exporter, for example by setting the `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE` environment variable to `delta`, or in code:
+
+```csharp
+Sdk.CreateMeterProviderBuilder()
+    .AddMeter("NServiceBus.*")
+    .AddOtlpExporter((exporterOptions, metricReaderOptions) =>
+        metricReaderOptions.TemporalityPreference = MetricReaderTemporalityPreference.Delta)
+    .Build();
+```
+
+#### Histogram buckets
+
+See [histogram bucket boundaries](#meters-histogram-bucket-boundaries) for the bucket boundaries of the duration histograms.
+
+Bucket boundaries only matter on backends that keep the buckets, such as Prometheus-compatible backends and Datadog, where they determine the accuracy of percentiles. The Azure Monitor exporter and the Amazon CloudWatch EMF exporter reduce a histogram to its count, sum, minimum, and maximum.
+
+Values above the highest boundary are counted in an overflow bucket. Datadog reports them at the highest boundary, so with the boundaries that NServiceBus specifies a critical time above 300 seconds appears as 300 seconds in percentiles. To use different boundaries, configure a view:
+
+```csharp
+Sdk.CreateMeterProviderBuilder()
+    .AddMeter("NServiceBus.*")
+    .AddView("nservicebus.messaging.critical_time", new ExplicitBucketHistogramConfiguration
+    {
+        Boundaries = [0.01, 0.1, 1, 10, 60, 300, 900, 3600]
+    })
+    .Build();
+```
+
+Views and the base2 exponential histogram aggregation take precedence over the boundaries that NServiceBus specifies.
+
+#### Tag cardinality
+
+Every unique combination of tag values creates a separate time series, and most backends bill or limit the number of series. Datadog bills each combination as a custom metric, and a histogram counts as five. Amazon CloudWatch creates a billed metric for each dimension combination. Azure Monitor limits the number of dimension values when dimensions are enabled for custom metrics.
+
+The tags `nservicebus.message_type`, `nservicebus.message_handler_types`, `nservicebus.message_handler_type`, `nservicebus.saga_type`, and `nservicebus.enclosed_message_types` have one value per message, handler, or saga type. On endpoints that handle many message types, they create many series. To keep only some tags, configure a view:
+
+```csharp
+Sdk.CreateMeterProviderBuilder()
+    .AddMeter("NServiceBus.*")
+    .AddView("nservicebus.recoverability.error", new MetricStreamConfiguration
+    {
+        TagKeys = ["nservicebus.queue", "nservicebus.discriminator", "error.type"]
+    })
+    .Build();
+```
+
+#### Error rates
+
+#if-version [10,11)
+`nservicebus.messaging.failures` does not count attempts canceled because the endpoint is stopping. With the version 11 behavior, `nservicebus.messaging.processing_attempts` records them with `error.type` set to the type of the cancellation exception, for example `System.OperationCanceledException` or `System.Threading.Tasks.TaskCanceledException`.
+#end-if
+
+Every deployment or restart therefore records some canceled attempts. Exclude these values from error-rate queries and alerts that should report processing failures only. For example, in PromQL with the default name translation:
+
+```text
+sum by (nservicebus_queue) (rate(nservicebus_messaging_processing_attempts_total{error_type!="", error_type!~"System.OperationCanceledException|System.Threading.Tasks.TaskCanceledException"}[5m]))
+/
+sum by (nservicebus_queue) (rate(nservicebus_messaging_processing_attempts_total{error_type!~"System.OperationCanceledException|System.Threading.Tasks.TaskCanceledException"}[5m]))
+```
+
+The `error.type` tag does not show why an operation was canceled. A failure with one of these exception types that has another cause, for example a timeout of an HTTP call, is excluded too.
 
 See the [OpenTelemetry samples](/samples/open-telemetry/) for instructions on how to send metric information to different tools.
