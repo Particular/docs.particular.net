@@ -4,6 +4,8 @@ reviewed: 2026-07-31
 suppressRelated: true
 ---
 
+* [GHSA-r5w3-c3gf-w53h (2026-12-24)](ghsa-r5w3-c3gf-w53h.md)
+  * YamlDotNet: recursive node hashing can cause stack exhaustion
 * [GHSA-jhxf-6qff-p2jg (2026-12-21)](ghsa-jhxf-6qff-p2jg.md)
   * Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability
 * [GHSA-vmv3-wvjp-wqpj (2026-12-04)](ghsa-vmv3-wvjp-wqpj.md)
