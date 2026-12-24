@@ -310,9 +310,34 @@ The NServiceBus version number.
 
 These headers are added when [OpenTelemetry](/nservicebus/operations/opentelemetry.md) is enabled for an endpoint, in accordance with the [W3C Trace Context specification](https://www.w3.org/TR/trace-context):
 
+#if-version [10,)
+* `NServiceBus.TraceParent` - in version 10.3 and later
+* [`traceparent`](https://www.w3.org/TR/trace-context/#traceparent-header) - in version 10.3 and later, used by the receiver only when a message lacks the `NServiceBus.TraceParent` header
+#end-if
+#if-version [,10)
 * [`traceparent`](https://www.w3.org/TR/trace-context/#traceparent-header)
+#end-if
 * [`tracestate`](https://www.w3.org/TR/trace-context/#tracestate-header)
-* [`baggage`](https://www.w3.org/TR/baggage/#baggage-http-header-format)
+* [`baggage`](https://www.w3.org/TR/baggage/#baggage-http-header-format) - the baggage of the activity that sent the message
+
+#if-version [10,)
+In version 10.3 and later:
+
+* The headers are written for messages sent through the outgoing pipeline. Messages forwarded to the error queue, the audit queue, or a delayed retry keep the values of the original message.
+* Receivers read `tracestate` and `baggage` only from a message that also carries `NServiceBus.TraceParent` or `traceparent`.
+
+The format of the `baggage` value and the validation of the `tracestate` value depend on whether the endpoint uses the default behavior or the version 11 behavior. See [context propagation](/nservicebus/operations/opentelemetry.md#traces-context-propagation) for details.
+#end-if
+
+#if-version [10,)
+### NServiceBus.TraceParent
+
+_Added in version 10.3._
+
+The span ID value of the NServiceBus send or publish operation in the same format as W3C `traceparent` header.
+
+Introduced to ensure that the transport SDKs do not override the trace information with their own OpenTelemetry instrumentation data.
+#end-if
 
 #if-version [9,)
 
@@ -326,8 +351,15 @@ The value is `True` for:
 * Messages sent with `SendOptions.StartNewTraceOnReceive()`
 * Delayed messages and delayed retries that have a `traceparent` header
 
+#end-if
+#if-version [9,10)
 Other sends have the value `False`.
+#end-if
+#if-version [10,)
+In version 10.3 and later:
 
+* Other sends do not have the header. Earlier versions add the value `False`. In both cases, the receiving endpoint continues the sender's trace.
+* The value is not `True` for delayed messages and delayed retries when the related [trace mode option](/nservicebus/operations/opentelemetry.md#traces-delayed-messages) is set to `ContinueExisting`.
 #end-if
 
 ## Audit headers

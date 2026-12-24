@@ -1,16 +1,13 @@
-version: '3'
-
 services:
   prometheus:
-    image: prom/prometheus:v2.21.0
+    image: prom/prometheus:v3
     ports:
       - 9000:9090
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
-      - ./prometheus:/etc/prometheus
-      - ./data-prometheus:/prometheus
-    command: --web.enable-lifecycle --config.file=/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    # startcode prometheus-otlp-receiver
+    command: --config.file=/etc/prometheus/prometheus.yml --web.enable-otlp-receiver
+    # endcode
 
   grafana:
       image: grafana/grafana-oss:latest
@@ -19,7 +16,7 @@ services:
       restart: unless-stopped
       volumes:
         - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
-        - ./data-grafana:/var/lib/grafana
+        - grafana-data:/var/lib/grafana
 
 volumes:
   prometheus-data:

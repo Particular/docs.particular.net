@@ -6,5 +6,6 @@ related:
 - samples/aspire/platform-asb
 - samples/aspire/platform-rabbitmq
 - samples/aspire/platform-sqlserver
+- samples/open-telemetry/aspire
 ---
 
