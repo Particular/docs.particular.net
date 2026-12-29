@@ -58,6 +58,11 @@ snippet: MutatorRegistration
 > Mutators are non-deterministic in terms of order of execution. If more fine-grained control is required over the pipeline see [Pipeline Introduction](/nservicebus/pipeline/manipulate-with-behaviors.md).
 
 
+## Infrastructure messages
+
+In version 10.3 and later, incoming mutators do not run for [infrastructure messages](/nservicebus/pipeline/infrastructure-messages.md), which are sent by Particular Platform components such as ServiceControl and are not business messages.
+
+
 ## When a mutator throws an exception
 
 If an incoming mutator throws an exception, the message aborts, rolls back to the queue, and [recoverability](/nservicebus/recoverability/) is applied.

@@ -150,6 +150,10 @@ Message intent can have one of the following values:
 
 Indicates that the message is a control message, i.e., it has no body, and the intent of the message and any data are transmitted in the message headers.
 
+### NServiceBus.InfrastructureMessage
+
+Indicates that the message was sent by a Particular Platform component, such as ServiceControl, to be processed by NServiceBus itself and not by business code. Unlike a control message, an infrastructure message has a body. Available in version 10.3 and later. See [Infrastructure messages](/nservicebus/pipeline/infrastructure-messages.md).
+
 ### NServiceBus.ReplyToAddress
 
 Downstream message [handlers](/nservicebus/handlers) or [sagas](/nservicebus/sagas) use this value as the reply queue address when replying or returning a message.

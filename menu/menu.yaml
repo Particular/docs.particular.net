@@ -582,6 +582,8 @@
       Title: Unit of Work
     - Url: nservicebus/pipeline/aborting
       Title: Abort execution
+    - Url: nservicebus/pipeline/infrastructure-messages
+      Title: Infrastructure messages
     - Url: nservicebus/pipeline/events
       Title: Subscribing to notification events
     - Url: nservicebus/pipeline/features
