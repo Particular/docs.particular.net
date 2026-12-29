@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>      
+        <TargetFramework>net9.0</TargetFramework>
         <LangVersion>13.0</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
@@ -15,6 +15,10 @@
       <PackageReference Include="Neuroglia.AsyncApi.FluentBuilders" Version="3.0.6" />
       <PackageReference Include="Neuroglia.AsyncApi.Generation" Version="3.0.6" />
       <PackageReference Include="Neuroglia.AsyncApi.Validation" Version="3.0.6" />
+    </ItemGroup>
+
+    <ItemGroup Label="Direct references to transitive dependencies to avoid versions with CVE">
+      <PackageReference Include="YamlDotNet" Version="18.1.2" />
     </ItemGroup>
 
 </Project>

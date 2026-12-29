@@ -17,4 +17,8 @@
       <PackageReference Include="Neuroglia.AsyncApi.Validation" Version="3.0.6" />
     </ItemGroup>
 
+    <ItemGroup Label="Direct references to transitive dependencies to avoid versions with CVE">
+      <PackageReference Include="YamlDotNet" Version="18.1.2" />
+    </ItemGroup>
+
 </Project>
