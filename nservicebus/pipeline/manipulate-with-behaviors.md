@@ -76,6 +76,8 @@ To skip serialization, implement a behavior that targets `IOutgoingLogicalMessag
 
 snippet: SkipSerialization
 
+The behavior also sets the `NServiceBus.ControlMessage` header. A message sent with `SkipSerialization` has an empty body and no `NServiceBus.EnclosedMessageTypes` header. In NServiceBus version 10.3 and above, a receiver whose serializer [supports zero-length messages](/nservicebus/serialization/custom-serializer.md#messages-with-an-empty-body) tries to deserialize such a message and moves it to the error queue, unless the message is marked as a control message.
+
 On the receiving side, this header can then be extracted, and decisions on the incoming message processing pipeline can be made based on it.
 
 ## Sharing data between behaviors
