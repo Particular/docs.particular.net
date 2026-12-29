@@ -34,15 +34,18 @@ NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/
 - Strict
 - Permissive
 
+> [!NOTE]
+> Strict and Permissive are NServiceBus modes, not part of the CloudEvents specification. Strict mode follows the specification's rule that the content type identifies a structured CloudEvent. Permissive mode is for producers that cannot set that content type.
+
 #### Strict mode
 
-In Strict mode, the CloudEvents message `Content-Type` header must be equal to or contain `application/cloudevents+json`. The implementation will not attempt to deserialize the payload if the `Content-Type` header does not meet the requirements.
+In Strict mode, the `NServiceBus.ContentType` header must be equal to or contain `application/cloudevents+json`. The implementation will not attempt to deserialize the payload if the header does not meet the requirements. [Transports](#transports) describes how each transport sets this header.
 
 Fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type), and at least one of `data` or `data_base64` must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) is not required to be present or to equal to `1.0`.
 
 #### Permissive mode
 
-In Permissive mode, the `Content-Type` header is not verified. Instead, the `NServiceBus.MessageIntent` header must be absent, and the CloudEvents message [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) field must be present. In that case, a payload deserialization attempt is executed.
+In Permissive mode, the `NServiceBus.ContentType` header is not verified. Instead, the `NServiceBus.MessageIntent` header must be absent, and the CloudEvents message [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) field must be present. In that case, a payload deserialization attempt is executed.
 
 ### Binary Content Mode for HTTP and AMQP
 
@@ -50,11 +53,20 @@ NServiceBus supports the [HTTP Binary](https://github.com/cloudevents/spec/blob/
 
 To recognize the CloudEvents message, the fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), and [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) field is not required to be present or to equal to `1.0`.
 
-Field names must be encoded according to the binding specification (e.g. `ce-id` for the `id` field when using HTTP).
+Field names and values follow the binding specification, for example `ce-id` for the `id` field in HTTP Binary and `cloudEvents:id` in AMQP Binary.
 
 The implementation will not attempt to deserialize the payload if the headers do not meet the requirements.
 
-The [HTTP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#311-http-content-type) and [AMQP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#321-amqp-content-type) headers are not validated.
+The [HTTP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#311-http-content-type) and [AMQP Content-Type](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#321-amqp-content-type) headers are not validated. The deserializer is selected from the `NServiceBus.ContentType` header, which only some transports set from the native content type. See [Transports](#transports).
+
+## Transports
+
+The unwrappers read header names, whatever the transport, and only the enabled unwrappers decide which names are recognized. Each transport describes on its native integration page how it turns the native message into headers, for example [Azure Service Bus](/transports/azure-service-bus/native-integration.md), [RabbitMQ](/transports/rabbitmq/native-integration.md), [Amazon SQS](/transports/sqs/native-integration.md), and [Google Pub/Sub](/transports/google-pub-sub/transaction-support.md#message-headers).
+
+These transport details affect CloudEvents:
+
+- Azure Service Bus and RabbitMQ set `NServiceBus.ContentType` from the native content type of the message, so Strict mode works when the producer sets the content type. On other transports, Strict mode requires the producer to set a header or attribute named `NServiceBus.ContentType`.
+- On Amazon SQS, a message has at most 10 [attributes](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-metadata.html), which limits how many CloudEvents attributes a Binary Content Mode message can carry. Use Structured Content Mode for events with more attributes.
 
 ## Configuration
 
