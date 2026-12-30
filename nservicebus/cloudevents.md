@@ -29,10 +29,14 @@ This section describes [CloudEvents bindings](https://github.com/cloudevents/spe
 
 ### Structured Content Mode for HTTP and AMQP
 
-NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#32-structured-content-mode) and [AMQP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#32-structured-content-mode) content modes. For each content mode, two implementations are provided:
+NServiceBus supports [HTTP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#32-structured-content-mode) and [AMQP Structured](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#32-structured-content-mode) content modes. A single JSON structured unwrapper handles both bindings, because the payload carries the JSON event format in either case. The unwrapper works in one of two modes:
 
 - Strict
 - Permissive
+
+The mode is a single setting on that unwrapper, so the same mode applies to HTTP and AMQP structured messages. It is not possible to run Strict mode for one binding and Permissive mode for the other.
+
+The same unwrapper handles the [Google Cloud Pub/Sub structured content mode](https://github.com/googleapis/google-cloudevents/blob/main/docs/spec/pubsub.md#32-structured-content-mode), which sets the Pub/Sub `content-type` attribute to the event format media type, for example `application/cloudevents+json; charset=utf-8`, and puts the whole event envelope in the Pub/Sub message data. The message is recognized when the transport surfaces that attribute under one of the configured [`ContentTypeHeaders`](/nservicebus/cloudevents.md#configuration-content-type-headers) names.
 
 #### Strict mode
 
@@ -45,7 +49,9 @@ The `data` attribute is optional, as the [CloudEvents specification](https://git
 - Both `data` and a non-null `data_base64` are present.
 - A non-null `data_base64` is not a valid Base64 string.
 - A non-null `datacontenttype` is not a string.
-- `data` is not a string and a non-null `datacontenttype` is present but does not declare JSON. A media type declares JSON when its subtype, with any parameters stripped, is `json` or ends with `+json`, such as `application/json; charset=utf-8` or `application/vnd.example+json`.
+- `data` is not a string, and a non-null `datacontenttype` is present but does not declare JSON.
+
+A media type declares JSON when its subtype, with any parameters stripped, is `json` or ends with `+json`, such as `application/json; charset=utf-8` or `application/vnd.example+json`.
 
 See [how envelope handlers behave](/nservicebus/messaging/envelope-handlers.md#how-it-works) for what happens next.
 
@@ -61,11 +67,11 @@ In Permissive mode, the content type headers are not verified. Instead, the unwr
 
 NServiceBus supports the [HTTP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#31-binary-content-mode) and [AMQP Binary](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/amqp-protocol-binding.md#31-binary-content-mode) content modes.
 
-To recognize the CloudEvents message, the fields [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), and [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) field is not required to be present or to equal `1.0`.
+The HTTP binary unwrapper also handles the [Google Cloud Pub/Sub binary content mode](https://github.com/googleapis/google-cloudevents/blob/main/docs/spec/pubsub.md#31-binary-content-mode), which maps each CloudEvents attribute to its own lower-case Pub/Sub attribute prefixed with `ce-`, for example `ce-type` and `ce-specversion`, and carries the event data as the Pub/Sub message data. The Pub/Sub `content-type` attribute maps to `datacontenttype`. The message is recognized when the transport surfaces those attributes as message headers.
+
+To recognize a CloudEvent, the [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), and [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) fields must be present. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) field is not required to be present or to equal `1.0`.
 
 Field names must be encoded according to the binding specification: `ce-id` for the `id` field over HTTP, and `cloudEvents:id` or `cloudEvents_id` over AMQP. The AMQP unwrapper looks up each field under both prefixes and tries `cloudEvents:` first, so a message that mixes the two is still recognized, and the `cloudEvents:` value wins when the same field is present under both.
-
-The implementation will not attempt to deserialize the payload if the headers do not meet the requirements.
 
 The HTTP unwrapper decodes every `ce-` header value after it recognizes the message and before it reads any field. It removes the quotes and backslash escapes of double-quoted strings, then percent-decodes the result. The unwrapped headers carry the decoded values, so `ce-subject: my%20file.jpg` arrives as `my file.jpg`. Headers other than `ce-` ones, including `Content-Type`, are not decoded, because the [binding](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md#3132-http-header-values) encodes only attribute headers. A `ce-` value that is not valid percent-encoded UTF-8 makes the unwrapper throw; see [how envelope handlers behave](/nservicebus/messaging/envelope-handlers.md#how-it-works) for what happens next.
 
@@ -77,7 +83,7 @@ This section describes the configuration options.
 
 ### Enabling CloudEvents
 
-To enable the CloudEvents support:
+To enable CloudEvents support:
 
 snippet: cloudevents-configuration
 
@@ -165,6 +171,18 @@ A predicate that always returns `true` makes the unwrapper parse every body, so 
 
 The CloudEvent [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id) becomes the [message identity](/nservicebus/messaging/message-identity.md) of the unwrapped message, in every content mode. Features that use the message identity, such as the [Outbox](/nservicebus/outbox/) and [auditing](/nservicebus/operations/auditing.md), see the CloudEvent `id`.
 
+The unwrapper writes the CloudEvent `id` to the [`NServiceBus.MessageId` header](/nservicebus/messaging/headers.md#messaging-interaction-headers-nservicebus-messageid), so every component that reads that header uses the CloudEvent `id`. Recoverability is the exception: it works on the message as the transport received it, and a CloudEvent carries no `NServiceBus.MessageId` header, so recoverability falls back to the native message ID.
+
+| Component | ID used |
+| ---- | ---- |
+| Incoming pipeline, message handlers, and sagas | CloudEvent `id` |
+| Outbox deduplication | CloudEvent `id` |
+| Auditing | CloudEvent `id` |
+| Delayed retries and the error queue | Native message ID |
+| Recoverability log entries and notifications | Native message ID |
+
+Because the two groups read different IDs, a recoverability log entry or notification for a failed CloudEvent does not carry the CloudEvent `id` that the message handlers saw. A delayed retry carries the original CloudEvent, so the message is unwrapped again on delivery and the pipeline sees the CloudEvent `id` again.
+
 > [!WARNING]
 > The CloudEvents specification requires only the combination of [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1) and `id` to be unique, so two producers can send different events with the same `id`, for example, when they use a counter or a business key as the `id`. NServiceBus expects message identities to be globally unique and uses the `id` as the message identity. Therefore, **the CloudEvent `id` must be globally unique**. If your system needs non-unique `id` values, [describe the use case on issue #189](https://github.com/Particular/NServiceBus.Envelope.CloudEvents/issues/189).
 
@@ -176,7 +194,7 @@ Messages that share an identity have these effects:
 
 ## Metrics and logging
 
-The package provides metrics and logs insights into every stage of receiving a message. It records three counters, each tagged with the endpoint name and with the envelope type, which is one of `JSON_structured_strict`, `JSON_structured_permissive`, `HTTP_binary`, or `AMQP_binary`:
+The package emits metrics and logs that give insight into every stage of receiving a message. It records three counters, each tagged with the endpoint name and with the envelope type, which is one of `JSON_structured_strict`, `JSON_structured_permissive`, `HTTP_binary`, or `AMQP_binary`:
 
 - `nservicebus.envelope.cloud_events.received.unwrapping_attempt` — the unwrapper took the message as a CloudEvent candidate.
 - `nservicebus.envelope.cloud_events.received.invalid_message` — a message is missing required binary headers, has invalid HTTP binary attribute encoding, or fails Strict structured validation. Missing binary headers can also occur on non-CloudEvents messages.
@@ -210,12 +228,12 @@ Binary Content Mode produces the following signals:
 To troubleshoot the mechanism, examine the metrics and logs to understand why messages are not unwrapped as CloudEvents. A non-exhaustive list of elements to check includes:
 
 - Is the mechanism enabled?
-- Are correct unwrappers registered?
+- Are the correct unwrappers registered?
 - Is the mode for Structured Content Mode messages configured correctly?
 - For Strict mode, does the content type arrive under one of the header names in `ContentTypeHeaders`?
 - For Permissive mode, does the `ShouldUnwrapInPermissiveMode` predicate accept the message?
 - For AMQP binary, does the producer use the `cloudEvents:` or the `cloudEvents_` prefix?
 - For HTTP binary, are the `ce-` header values valid percent-encoded UTF-8?
-- Is the JSON deserializer configured to handle lowercase/uppercase letters correctly?
-- Do the incoming messages have all required headers and fields? Pay special attention to lowercase/uppercase letters.
+- Is the JSON deserializer configured for the casing the producer sends?
+- Do the incoming messages have all required headers and fields? Names are matched case-insensitively, but the `type` value must name a type the endpoint can resolve.
 - Is the type mapping configured correctly? If `MessageTypeAttributes` is used, does each name include the prefix the producer sends?
