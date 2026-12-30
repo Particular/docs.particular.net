@@ -43,11 +43,11 @@ The [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#i
 The `data` attribute is optional, as the [CloudEvents specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#event-data) defines it. The unwrapper throws when the data content is invalid; see [how envelope handlers behave](/nservicebus/messaging/envelope-handlers.md#how-it-works) for what happens next:
 
 - Both `data` and a non-null `data_base64` are present.
-- `data_base64` is not a valid Base64 string.
-- `datacontenttype` is present and is not a string.
-- `data` is not a string and `datacontenttype` is present but does not declare JSON. A media type declares JSON when its subtype, with any parameters stripped, is `json` or ends with `+json`, such as `application/json; charset=utf-8` or `application/vnd.example+json`.
+- A non-null `data_base64` is not a valid Base64 string.
+- A non-null `datacontenttype` is not a string.
+- `data` is not a string and a non-null `datacontenttype` is present but does not declare JSON. A media type declares JSON when its subtype, with any parameters stripped, is `json` or ends with `+json`, such as `application/json; charset=utf-8` or `application/vnd.example+json`.
 
-The unwrapped body comes from the decoded `data_base64` when it is present, and from `data` otherwise. When `datacontenttype` declares JSON, the raw JSON of `data` is used; otherwise the `data` string is written as UTF-8 text. An event with neither `data` nor a non-null `data_base64` produces an empty body.
+The unwrapped body comes from the decoded `data_base64` when it is non-null, and from `data` otherwise. When `datacontenttype` is absent, is JSON `null`, or declares JSON, the raw JSON of `data` is used. When it explicitly declares a non-JSON media type, the `data` string is written as UTF-8 text. An event with neither `data` nor a non-null `data_base64` produces an empty body.
 
 #### Permissive mode
 
@@ -172,8 +172,8 @@ Messages that share an identity have these effects:
 The package provides metrics and logs insights into every stage of receiving a message. It records three counters, each tagged with the endpoint name and with the envelope type, which is one of `JSON_structured_strict`, `JSON_structured_permissive`, `HTTP_binary`, or `AMQP_binary`:
 
 - `nservicebus.envelope.cloud_events.received.unwrapping_attempt` — the unwrapper took the message as a CloudEvent candidate.
-- `nservicebus.envelope.cloud_events.received.invalid_message` — the message was recognized as a CloudEvent but is malformed.
-- `nservicebus.envelope.cloud_events.received.unexpected_version` — the `specversion` attribute is missing or is not `1.0`. The unexpected value is carried in the `nservicebus.envelope.cloud_events.received.version` tag, or `missing` when the attribute is absent.
+- `nservicebus.envelope.cloud_events.received.invalid_message` — a message is missing required binary headers, has invalid HTTP binary attribute encoding, or fails Strict structured validation. Missing binary headers can also occur on non-CloudEvents messages.
+- `nservicebus.envelope.cloud_events.received.unexpected_version` — the `specversion` attribute is not `1.0`, or is missing in Strict structured or binary mode. The unexpected value is carried in the `nservicebus.envelope.cloud_events.received.version` tag, or `missing` when the attribute is absent.
 
 NServiceBus records its own `nservicebus.envelope.unwrapped` metric for every unwrapping attempt, as described in [How it works](/nservicebus/messaging/envelope-handlers.md#how-it-works).
 
@@ -188,7 +188,7 @@ Structured Content Mode in Permissive Mode produces the following signals:
 
 - A message that the `ShouldUnwrapInPermissiveMode` predicate rejects records nothing.
 - Every other message records an unwrapping attempt.
-- A message that cannot be parsed, that has no `type` attribute, or whose data content is invalid is passed to the next unwrapper and records nothing.
+- A message that cannot be parsed, that has no non-null `type` attribute, or whose data content is invalid is passed to the next unwrapper and records no additional metric.
 - An unexpected `specversion` records an unexpected version and logs a warning. A missing `specversion` is logged at the Debug level only.
 
 Binary Content Mode produces the following signals:
