@@ -40,14 +40,18 @@ In Strict mode, a header listed in [`ContentTypeHeaders`](/nservicebus/cloudeven
 
 The [`id`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id), [`source`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#source-1), and [`type`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#type) attributes must be present. A JSON `null` value counts as missing. The [`specversion`](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#specversion) is not required to be present or to equal `1.0`.
 
-The `data` attribute is optional, as the [CloudEvents specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#event-data) defines it. The unwrapper throws when the data content is invalid; see [how envelope handlers behave](/nservicebus/messaging/envelope-handlers.md#how-it-works) for what happens next:
+The `data` attribute is optional, as the [CloudEvents specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#event-data) defines it. The unwrapper throws when the data content is invalid:
 
 - Both `data` and a non-null `data_base64` are present.
 - A non-null `data_base64` is not a valid Base64 string.
 - A non-null `datacontenttype` is not a string.
 - `data` is not a string and a non-null `datacontenttype` is present but does not declare JSON. A media type declares JSON when its subtype, with any parameters stripped, is `json` or ends with `+json`, such as `application/json; charset=utf-8` or `application/vnd.example+json`.
 
+See [how envelope handlers behave](/nservicebus/messaging/envelope-handlers.md#how-it-works) for what happens next.
+
 The unwrapped body comes from the decoded `data_base64` when it is non-null, and from `data` otherwise. When `datacontenttype` is absent, is JSON `null`, or declares JSON, the raw JSON of `data` is used. When it explicitly declares a non-JSON media type, the `data` string is written as UTF-8 text. An event with neither `data` nor a non-null `data_base64` produces an empty body.
+
+A JSON `null` `data` produces the body `null`, which keeps it distinct from a missing `data`. NServiceBus deserializes an empty body only when the serializer it selects sets `IMessageSerializer.SupportsZeroLengthMessages`. Otherwise deserialization is skipped, so an event without data reaches no handler.
 
 #### Permissive mode
 
@@ -100,7 +104,7 @@ The unwrapper matches each name as given and adds no prefix, so the attribute do
 
 | Content mode | The name is matched against |
 | ---- | ---- |
-| JSON structured | A top-level envelope property name |
+| JSON structured | A top-level envelope property name, used when its value is a JSON string |
 | HTTP binary | A header name, for example `ce-fullyqualifiedtype` |
 | AMQP binary | An application property name, for example `cloudEvents:fullyqualifiedtype` |
 
@@ -128,7 +132,10 @@ Strict mode reads the content type from the headers listed in `ContentTypeHeader
 var jsonStructured = cloudEventsConfiguration.EnvelopeUnwrappers
     .Find<CloudEventJsonStructuredEnvelopeUnwrapper>();
 
-jsonStructured?.ContentTypeHeaders.Add("X-Content-Type");
+if (jsonStructured != null)
+{
+    jsonStructured.ContentTypeHeaders.Add("X-Content-Type");
+}
 ```
 
 Permissive mode does not inspect these headers. The list is read when the endpoint starts, so later changes have no effect.
@@ -152,7 +159,7 @@ if (jsonStructured != null)
 }
 ```
 
-A predicate that always returns `true` makes the unwrapper parse every body, so those false matches come back. The predicate is read when the endpoint starts, so later changes have no effect.
+A predicate that always returns `true` makes the unwrapper parse every body, so the false matches the default predicate avoids come back. The predicate is read when the endpoint starts, so later changes have no effect.
 
 ## Message identity
 
@@ -182,13 +189,13 @@ Structured Content Mode in Strict Mode produces the following signals:
 - A message whose content type headers do not match records nothing and is passed to the next unwrapper.
 - A message that passes the content type gate records an unwrapping attempt.
 - A message whose body cannot be parsed, that is missing a required attribute, or whose data content is invalid records an invalid message and logs a warning.
-- A missing or unexpected `specversion` records an unexpected version and logs a warning.
+- A missing or unexpected `specversion` records an unexpected version and logs a warning. The version is checked last, so a message that fails an earlier check records an invalid message only.
 
 Structured Content Mode in Permissive Mode produces the following signals:
 
 - A message that the `ShouldUnwrapInPermissiveMode` predicate rejects records nothing.
 - Every other message records an unwrapping attempt.
-- A message that cannot be parsed, that has no non-null `type` attribute, or whose data content is invalid is passed to the next unwrapper and records no additional metric.
+- A message that cannot be parsed, that has no non-null `type` attribute, or whose data content is invalid is passed to the next unwrapper and records no additional metric. These failures are logged at the Debug level, unlike the Strict failures above, so a declined message leaves no trace at the default log levels.
 - An unexpected `specversion` records an unexpected version and logs a warning. A missing `specversion` is logged at the Debug level only.
 
 Binary Content Mode produces the following signals:
