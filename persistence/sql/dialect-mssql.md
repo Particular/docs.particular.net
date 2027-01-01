@@ -13,6 +13,8 @@ reviewed: 2026-06-17
 
 SQL persistence supports SQL Server 2012 or later. It does not work with lower versions due to the use of the [THROW functionality](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql).
 
+When upgrading older deployments from SQL Server 2016 to 2022, see this [SQL Server 2016 to 2022 compatibility level checklist](https://quorumproof.com/blog/sql-server-2016-to-2022-compatibility-level-checklist/) for separating engine upgrades from compatibility level 160 changes.
+
 
 ## Usage
 
