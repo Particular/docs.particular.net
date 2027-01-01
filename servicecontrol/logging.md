@@ -126,7 +126,7 @@ When forwarding to Elasticsearch through the [OpenTelemetry Collector](https://o
 
 ## RavenDB Logging
 
-This section applies only to instances using RavenDB storage.
+chip[warning]: RavenDB only
 
 When using an embedded RavenDB database, the database generates its own log messages into a different log file. This file is co-located with the ServiceControl logs. From ServiceControl 5, which embeds RavenDB 5 or later, the RavenDB log files are named `yyyy-MM-dd-HH-mm.###.log`, where `###` is a three-digit sequence number that starts at `000`.
 

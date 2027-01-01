@@ -1,6 +1,6 @@
 ### ServiceControl.Audit/DatabaseMaintenancePort
 
-_Applies only to RavenDB storage_
+chip[warning]: RavenDB only
 
 The port to expose the RavenDB database.
 

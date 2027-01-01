@@ -58,10 +58,9 @@ The Monitoring URL points to the ServiceControl Monitoring instance URL. Service
 
 ### Monitoring URL array
 
-> [!NOTE]
-> This setting is deprecated. The [Monitoring URL setting](#settings-monitoring-url) (singular) is preferred and will be used if present.
+chip[caution]: Deprecated
 
-A JSON array of URLs to monitoring instances.
+A JSON array of URLs to monitoring instances. Use the [Monitoring URL setting](#settings-monitoring-url) instead. When both are set, the Monitoring URL setting is used.
 
 | | |
 |-|-|
