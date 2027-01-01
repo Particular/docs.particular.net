@@ -19,6 +19,11 @@ var tracerProvider = Sdk.CreateTracerProviderBuilder()
 #endregion
 
 var endpointConfiguration = new EndpointConfiguration(EndpointName);
+
+#region jaeger-publish-trace-mode
+endpointConfiguration.Tracing().PublishTraceMode = TraceMode.ContinueExisting;
+#endregion
+
 endpointConfiguration.UseSerialization<SystemJsonSerializer>();
 endpointConfiguration.UseTransport(new LearningTransport());
 

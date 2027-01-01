@@ -16,7 +16,7 @@ builder.Services.AddOpenTelemetry()
         // In Kubernetes, the machine name is the pod name
         serviceInstanceId: Environment.MachineName))
     .WithMetrics(metrics => metrics
-        .AddMeter("NServiceBus.Core.Pipeline.Incoming")
+        .AddMeter("NServiceBus.Core*")
         .AddView("nservicebus.messaging.critical_time", new ExplicitBucketHistogramConfiguration
         {
             // In seconds
